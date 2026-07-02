@@ -1,0 +1,1766 @@
+
+  ┌─────────────────────────────────────────────────────┐
+  │  PQC-FUSE v0.1 — Authenticated Encrypted Storage   │
+  │  CPU data plane; optional batch GPU helpers         │
+  └─────────────────────────────────────────────────────┘
+
+[PQC-FUSE 2026-07-02 12:54:38.345] ════════════════════════════════════════════════════════════
+[PQC-FUSE 2026-07-02 12:54:38.345]   PQC-FUSE Session Started
+[PQC-FUSE 2026-07-02 12:54:38.345]   Storage dir : /tmp/aegis_keyplane_gpu_batch_dec_v_s8/store
+[PQC-FUSE 2026-07-02 12:54:38.345]   Mount point : /tmp/aegis_keyplane_gpu_batch_dec_v_s8/mnt
+[PQC-FUSE 2026-07-02 12:54:38.345] ════════════════════════════════════════════════════════════
+[PQC] Admission controller initialized: trace=/home/thor/skim/pqc_encrpyted_fs/artifacts/validation/keyplane_rekey_phase_map/files_1024/rep_02/gpu_batch/admission_trace.jsonl
+[PQC-FUSE 2026-07-02 12:54:38.347] KEM algorithm : ML-KEM-768
+[PQC-FUSE 2026-07-02 12:54:38.347]   public key  : 1184 bytes
+[PQC-FUSE 2026-07-02 12:54:38.347]   secret key  : 2400 bytes
+[PQC-FUSE 2026-07-02 12:54:38.347]   ciphertext  : 1088 bytes
+[PQC-FUSE 2026-07-02 12:54:38.347]   shared secret: 32 bytes
+[PQC-FUSE 2026-07-02 12:54:38.348] Keypair generated in 1504.30 µs
+[PQC-FUSE 2026-07-02 12:54:38.408] Master Key derived successfully (scrypt)
+[PQC-FUSE 2026-07-02 12:54:38.408] Scheduler policy: gpu_min_bytes=131072 coherence_penalty_ns=25000
+[PQC-FUSE 2026-07-02 12:54:38.408] QoS monitor startup skipped for this mount
+[PQC-FUSE 2026-07-02 12:54:38.409] Freshness anchor worker started
+[PQC-FUSE 2026-07-02 12:54:38.409] PQC background rekey worker started
+[PQC-FUSE 2026-07-02 12:54:38.409] Starting FUSE main loop...
+Ignoring invalid max threads value 4294967295 > max (100000).
+[PQC-FUSE 2026-07-02 12:54:38.449] REKEY WORKER: batched 2 files 177.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.449] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.449] REKEY WORKER: batched 2 files 57.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.449] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.449] REKEY WORKER: batched 2 files 51.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.449] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.449] REKEY WORKER: batched 2 files 53.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.449] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.450] REKEY WORKER: batched 2 files 54.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.450] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.450] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.450] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.450] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.450] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.450] REKEY WORKER: batched 2 files 51.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.450] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.451] REKEY WORKER: batched 2 files 52.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.451] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.485] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.485] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.485] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.485] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.485] REKEY WORKER: batched 2 files 52.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.485] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.485] REKEY WORKER: batched 2 files 52.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.485] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.486] REKEY WORKER: batched 2 files 51.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.486] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.486] REKEY WORKER: batched 2 files 52.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.486] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.486] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.486] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.486] REKEY WORKER: batched 2 files 47.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.486] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.487] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.487] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.487] REKEY WORKER: batched 2 files 47.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.487] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.487] REKEY WORKER: batched 2 files 50.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.487] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.513] REKEY WORKER: batched 2 files 55.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.513] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.513] REKEY WORKER: batched 2 files 50.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.513] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.513] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.513] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.513] REKEY WORKER: batched 2 files 48.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.513] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.514] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.514] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.514] REKEY WORKER: batched 2 files 50.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.514] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.514] REKEY WORKER: batched 2 files 47.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.514] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.514] REKEY WORKER: batched 2 files 47.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.514] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.515] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.515] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.515] REKEY WORKER: batched 2 files 50.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.515] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.515] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.515] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.515] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.515] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.516] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.516] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.516] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.516] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.516] REKEY WORKER: batched 2 files 50.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.516] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.516] REKEY WORKER: batched 2 files 55.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.516] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.517] REKEY WORKER: batched 2 files 52.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.517] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.517] REKEY WORKER: batched 2 files 49.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.517] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.517] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.517] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.517] REKEY WORKER: batched 2 files 50.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.517] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.518] REKEY WORKER: batched 2 files 50.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.518] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.568] REKEY WORKER: batched 2 files 51.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.568] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.569] REKEY WORKER: batched 2 files 49.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.569] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.569] REKEY WORKER: batched 2 files 50.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.569] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.569] REKEY WORKER: batched 2 files 47.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.569] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.569] REKEY WORKER: batched 2 files 52.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.569] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.570] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.570] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.570] REKEY WORKER: batched 2 files 51.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.570] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.570] REKEY WORKER: batched 2 files 48.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.570] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.570] REKEY WORKER: batched 2 files 47.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.570] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.571] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.571] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.571] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.571] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.571] REKEY WORKER: batched 2 files 48.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.571] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.571] REKEY WORKER: batched 2 files 47.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.571] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.572] REKEY WORKER: batched 2 files 52.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.572] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.572] REKEY WORKER: batched 2 files 50.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.572] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.572] REKEY WORKER: batched 2 files 47.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.572] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.573] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.573] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.573] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.573] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.573] REKEY WORKER: batched 2 files 48.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.573] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.573] REKEY WORKER: batched 2 files 48.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.573] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.574] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.574] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.574] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.574] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.574] REKEY WORKER: batched 2 files 48.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.574] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.574] REKEY WORKER: batched 2 files 49.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.574] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.575] REKEY WORKER: batched 2 files 47.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.575] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.575] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.575] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.575] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.575] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.575] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.575] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.576] REKEY WORKER: batched 2 files 52.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.576] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.576] REKEY WORKER: batched 2 files 49.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.576] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.576] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.576] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.576] REKEY WORKER: batched 2 files 47.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.576] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.577] REKEY WORKER: batched 2 files 50.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.577] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.577] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.577] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.577] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.577] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.577] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.577] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.578] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.578] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.578] REKEY WORKER: batched 2 files 49.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.578] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.578] REKEY WORKER: batched 2 files 49.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.578] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.578] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.578] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.579] REKEY WORKER: batched 2 files 50.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.579] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.579] REKEY WORKER: batched 2 files 50.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.579] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.579] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.579] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.609] REKEY WORKER: batched 2 files 47.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.609] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.609] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.609] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.609] REKEY WORKER: batched 2 files 50.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.609] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.609] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.609] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.610] REKEY WORKER: batched 2 files 50.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.610] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.610] REKEY WORKER: batched 2 files 48.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.610] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.610] REKEY WORKER: batched 2 files 52.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.610] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.610] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.610] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.611] REKEY WORKER: batched 2 files 47.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.611] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.611] REKEY WORKER: batched 2 files 52.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.611] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.611] REKEY WORKER: batched 2 files 51.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.611] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.611] REKEY WORKER: batched 2 files 50.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.611] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.612] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.612] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.612] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.612] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.612] REKEY WORKER: batched 2 files 49.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.612] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.612] REKEY WORKER: batched 2 files 48.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.612] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.613] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.613] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.613] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.613] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.613] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.613] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.613] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.613] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.614] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.614] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.614] REKEY WORKER: batched 2 files 50.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.614] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.614] REKEY WORKER: batched 2 files 47.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.614] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.614] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.614] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.615] REKEY WORKER: batched 2 files 48.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.615] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.615] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.615] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.615] REKEY WORKER: batched 2 files 47.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.615] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.616] REKEY WORKER: batched 2 files 49.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.616] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.616] REKEY WORKER: batched 2 files 47.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.616] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.616] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.616] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.616] REKEY WORKER: batched 2 files 47.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.616] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.617] REKEY WORKER: batched 2 files 50.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.617] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.617] REKEY WORKER: batched 2 files 46.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.617] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.617] REKEY WORKER: batched 2 files 48.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.617] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.617] REKEY WORKER: batched 2 files 48.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.617] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.618] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.618] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.618] REKEY WORKER: batched 2 files 48.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.618] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.618] REKEY WORKER: batched 2 files 49.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.618] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.619] REKEY WORKER: batched 2 files 49.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.619] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.619] REKEY WORKER: batched 2 files 50.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.619] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.619] REKEY WORKER: batched 2 files 49.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.619] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.619] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.619] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.620] REKEY WORKER: batched 2 files 49.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.620] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.620] REKEY WORKER: batched 2 files 50.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.620] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.620] REKEY WORKER: batched 2 files 54.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.620] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.620] REKEY WORKER: batched 2 files 47.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.620] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.621] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.621] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.621] REKEY WORKER: batched 2 files 52.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.621] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.621] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.621] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.621] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.621] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.622] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.622] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.622] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.622] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.622] REKEY WORKER: batched 2 files 49.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.622] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.622] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.622] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.623] REKEY WORKER: batched 2 files 51.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.623] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.623] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.623] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.623] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.623] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.623] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.623] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.624] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.624] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.624] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.624] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.624] REKEY WORKER: batched 2 files 48.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.624] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.624] REKEY WORKER: batched 2 files 47.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.624] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.625] REKEY WORKER: batched 2 files 50.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.625] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.625] REKEY WORKER: batched 2 files 47.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.625] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.625] REKEY WORKER: batched 2 files 47.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.625] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.626] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.626] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.626] REKEY WORKER: batched 2 files 47.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.626] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.626] REKEY WORKER: batched 2 files 50.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.626] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.626] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.626] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.627] REKEY WORKER: batched 2 files 48.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.627] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.627] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.627] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.627] REKEY WORKER: batched 2 files 50.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.627] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.627] REKEY WORKER: batched 2 files 48.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.627] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.628] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.628] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.628] REKEY WORKER: batched 2 files 48.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.628] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.628] REKEY WORKER: batched 2 files 50.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.628] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.628] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.628] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.629] REKEY WORKER: batched 2 files 48.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.629] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.629] REKEY WORKER: batched 2 files 50.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.629] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.629] REKEY WORKER: batched 2 files 50.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.629] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.630] REKEY WORKER: batched 2 files 47.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.630] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.630] REKEY WORKER: batched 2 files 50.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.630] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.630] REKEY WORKER: batched 2 files 49.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.630] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.630] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.630] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.631] REKEY WORKER: batched 2 files 47.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.631] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.660] REKEY WORKER: batched 2 files 46.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.660] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.661] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.661] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.661] REKEY WORKER: batched 2 files 48.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.661] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.661] REKEY WORKER: batched 2 files 47.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.661] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.662] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.662] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.662] REKEY WORKER: batched 2 files 47.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.662] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.662] REKEY WORKER: batched 2 files 51.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.662] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.662] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.662] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.663] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.663] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.663] REKEY WORKER: batched 2 files 50.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.663] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.663] REKEY WORKER: batched 2 files 47.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.663] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.663] REKEY WORKER: batched 2 files 49.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.663] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.664] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.664] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.664] REKEY WORKER: batched 2 files 48.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.664] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.664] REKEY WORKER: batched 2 files 52.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.664] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.664] REKEY WORKER: batched 2 files 54.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.664] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.665] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.665] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.665] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.665] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.665] REKEY WORKER: batched 2 files 50.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.665] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.665] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.665] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.666] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.666] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.666] REKEY WORKER: batched 2 files 47.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.666] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.666] REKEY WORKER: batched 2 files 49.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.666] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.666] REKEY WORKER: batched 2 files 48.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.666] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.667] REKEY WORKER: batched 2 files 47.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.667] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.667] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.667] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.667] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.667] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.667] REKEY WORKER: batched 2 files 50.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.667] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.668] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.668] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.668] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.668] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.668] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.668] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.669] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.669] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.669] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.669] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.669] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.669] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.669] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.669] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.670] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.670] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.670] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.670] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.670] REKEY WORKER: batched 2 files 47.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.670] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.670] REKEY WORKER: batched 2 files 48.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.670] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.671] REKEY WORKER: batched 2 files 49.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.671] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.671] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.671] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.671] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.671] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.671] REKEY WORKER: batched 2 files 49.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.671] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.672] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.672] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.672] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.672] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.672] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.672] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.672] REKEY WORKER: batched 2 files 49.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.672] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.673] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.673] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.673] REKEY WORKER: batched 2 files 47.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.673] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.673] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.673] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.674] REKEY WORKER: batched 2 files 47.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.674] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.674] REKEY WORKER: batched 2 files 50.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.674] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.674] REKEY WORKER: batched 2 files 48.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.674] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.674] REKEY WORKER: batched 2 files 47.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.674] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.675] REKEY WORKER: batched 2 files 50.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.675] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.675] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.675] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.675] REKEY WORKER: batched 2 files 47.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.675] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.675] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.675] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.676] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.676] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.676] REKEY WORKER: batched 2 files 48.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.676] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.676] REKEY WORKER: batched 2 files 47.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.676] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.676] REKEY WORKER: batched 2 files 50.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.676] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.677] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.677] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.677] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.677] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.677] REKEY WORKER: batched 2 files 50.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.677] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.677] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.677] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.678] REKEY WORKER: batched 2 files 47.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.678] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.678] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.678] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.679] REKEY WORKER: batched 2 files 46.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.679] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.679] REKEY WORKER: batched 2 files 50.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.679] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.679] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.679] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.679] REKEY WORKER: batched 2 files 50.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.679] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.680] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.680] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.680] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.680] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.680] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.680] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.681] REKEY WORKER: batched 2 files 47.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.681] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.681] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.681] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.681] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.681] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.682] REKEY WORKER: batched 2 files 48.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.682] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.682] REKEY WORKER: batched 2 files 50.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.682] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.682] REKEY WORKER: batched 2 files 49.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.682] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.682] REKEY WORKER: batched 2 files 50.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.682] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.683] REKEY WORKER: batched 2 files 48.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.683] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.683] REKEY WORKER: batched 2 files 47.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.683] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.683] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.683] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.683] REKEY WORKER: batched 2 files 48.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.683] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.684] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.684] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.684] REKEY WORKER: batched 2 files 50.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.684] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.684] REKEY WORKER: batched 2 files 47.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.684] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.684] REKEY WORKER: batched 2 files 47.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.684] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.685] REKEY WORKER: batched 2 files 46.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.685] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.685] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.685] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.685] REKEY WORKER: batched 2 files 50.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.685] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.686] REKEY WORKER: batched 2 files 50.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.686] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.686] REKEY WORKER: batched 2 files 46.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.686] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.686] REKEY WORKER: batched 2 files 49.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.686] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.686] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.686] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.687] REKEY WORKER: batched 2 files 52.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.687] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.687] REKEY WORKER: batched 2 files 48.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.687] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.687] REKEY WORKER: batched 2 files 46.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.687] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.688] REKEY WORKER: batched 2 files 48.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.688] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.688] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.688] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.688] REKEY WORKER: batched 2 files 47.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.688] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.689] REKEY WORKER: batched 2 files 48.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.689] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.689] REKEY WORKER: batched 2 files 50.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.689] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.689] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.689] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.689] REKEY WORKER: batched 2 files 48.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.689] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.690] REKEY WORKER: batched 2 files 47.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.690] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.690] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.690] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.690] REKEY WORKER: batched 2 files 49.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.690] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.691] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.691] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.691] REKEY WORKER: batched 2 files 51.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.691] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.691] REKEY WORKER: batched 2 files 47.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.691] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.691] REKEY WORKER: batched 2 files 48.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.691] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.692] REKEY WORKER: batched 2 files 48.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.692] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.692] REKEY WORKER: batched 2 files 46.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.692] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.692] REKEY WORKER: batched 2 files 48.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.692] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.692] REKEY WORKER: batched 2 files 50.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.692] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.693] REKEY WORKER: batched 2 files 50.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.693] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.693] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.693] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.693] REKEY WORKER: batched 2 files 48.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.693] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.694] REKEY WORKER: batched 2 files 49.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.694] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.694] REKEY WORKER: batched 2 files 47.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.694] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.694] REKEY WORKER: batched 2 files 47.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.694] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.694] REKEY WORKER: batched 2 files 49.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.694] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.695] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.695] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.695] REKEY WORKER: batched 2 files 46.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.695] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.695] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.695] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.695] REKEY WORKER: batched 2 files 47.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.695] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.696] REKEY WORKER: batched 2 files 47.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.696] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.696] REKEY WORKER: batched 2 files 48.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.696] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.696] REKEY WORKER: batched 2 files 48.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.696] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.696] REKEY WORKER: batched 2 files 48.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.696] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.697] REKEY WORKER: batched 2 files 48.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.697] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.697] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.697] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.697] REKEY WORKER: batched 2 files 47.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.697] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.698] REKEY WORKER: batched 2 files 47.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.698] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.698] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.698] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.698] REKEY WORKER: batched 2 files 48.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.698] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.698] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.698] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.699] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.699] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.699] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.699] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.699] REKEY WORKER: batched 2 files 46.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.699] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.699] REKEY WORKER: batched 2 files 50.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.699] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.700] REKEY WORKER: batched 2 files 50.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.700] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.700] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.700] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.700] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.700] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.700] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.700] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.701] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.701] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.701] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.701] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.701] REKEY WORKER: batched 2 files 47.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.701] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.702] REKEY WORKER: batched 2 files 49.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.702] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.702] REKEY WORKER: batched 2 files 48.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.702] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.702] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.702] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.702] REKEY WORKER: batched 2 files 47.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.702] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.703] REKEY WORKER: batched 2 files 47.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.703] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.703] REKEY WORKER: batched 2 files 51.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.703] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.703] REKEY WORKER: batched 2 files 48.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.703] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.703] REKEY WORKER: batched 2 files 48.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.703] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.704] REKEY WORKER: batched 2 files 48.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.704] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.704] REKEY WORKER: batched 2 files 48.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.704] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.704] REKEY WORKER: batched 2 files 50.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.704] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.704] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.704] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.705] REKEY WORKER: batched 2 files 50.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.705] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.705] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.705] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.705] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.705] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.706] REKEY WORKER: batched 2 files 48.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.706] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.706] REKEY WORKER: batched 2 files 50.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.706] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.706] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.706] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.706] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.706] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.707] REKEY WORKER: batched 2 files 48.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.707] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.733] REKEY WORKER: batched 2 files 47.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.733] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.733] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.733] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.733] REKEY WORKER: batched 2 files 50.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.733] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.733] REKEY WORKER: batched 2 files 48.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.733] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.734] REKEY WORKER: batched 2 files 48.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.734] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.734] REKEY WORKER: batched 2 files 48.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.734] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.734] REKEY WORKER: batched 2 files 48.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.734] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.734] REKEY WORKER: batched 2 files 47.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.734] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.735] REKEY WORKER: batched 2 files 48.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.735] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.735] REKEY WORKER: batched 2 files 49.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.735] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.735] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.735] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.736] REKEY WORKER: batched 2 files 48.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.736] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.736] REKEY WORKER: batched 2 files 48.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.736] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:38.855] REKEY WORKER: batched 5 files 118383.6µs (target=GPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:38.855] REKEY WORKER DETAIL: work_bytes=5600 budget_ns=100000000 decision_reason=4 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:39.964] REKEY WORKER: batched 313 files 109030.7µs (target=GPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:39.964] REKEY WORKER DETAIL: work_bytes=350560 budget_ns=100000000 decision_reason=4 deferral_reason=0
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+cudaMalloc d_in failed: an illegal memory access was encountered (700)
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.464] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.465] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.466] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.467] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.468] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.469] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.470] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.471] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.472] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.473] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.474] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.475] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.476] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.477] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.478] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.478] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.478] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.478] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.478] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.478] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.478] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.478] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.478] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:42.478] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:43.209] Shutting down PQC-FUSE filesystem...
+[PQC-FUSE 2026-07-02 12:54:43.209] PQC background rekey worker stopped
+[PQC-FUSE 2026-07-02 12:54:43.209] Rekey queue stats: accepted=1024 duplicate=0 invalid_fd=0 queue_full=0
+[PQC-FUSE 2026-07-02 12:54:43.209] Scheduler stats: submitted=1535 cpu=1535 gpu=0 bytes_cpu=2093056 bytes_gpu=0 migration_ns=0
+[PQC-FUSE 2026-07-02 12:54:43.209] Durability sync stats: fdatasync=0 failures=0 total_ns=0 fsync=0 failures=0 total_ns=0 syncfs=0 failures=0 total_ns=0 user_file=0 data_sidecar=0 journal_sidecar=0 epoch_log=0 anchor_file=0 marker_metadata=0 keyring_metadata=0 parent_dir=0 other=0
+[PQC-FUSE 2026-07-02 12:54:43.209] Durability mounted-operation sync stats: fdatasync=0 failures=0 total_ns=0 fsync=0 failures=0 total_ns=0 syncfs=0 failures=0 total_ns=0 user_file=0 data_sidecar=0 journal_sidecar=0 epoch_log=0 anchor_file=0 marker_metadata=0 keyring_metadata=0 parent_dir=0 other=0
+[PQC] Admission stats: total=2, gpu=2, cpu=0, ai_exhausted=0, deadline=0, size_small=0, stale=0

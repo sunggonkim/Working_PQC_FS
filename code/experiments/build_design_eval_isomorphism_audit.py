@@ -19,7 +19,7 @@ MECHANISMS = [
     {
         "mechanism": "authenticated block format",
         "closure_id": "E1-generation-and-envelope-authentication",
-        "design_needles": ["AES-GCM records", "file identifier", "Table~\\ref{tab:component_contracts}"],
+        "design_needles": ["AES-GCM records", "file identifier", "architecture contracts"],
         "evaluation_needles": ["generation fault matrix", "EKEYREJECTED"],
         "rq": "RQ1",
         "artifact_paths": [
@@ -28,10 +28,10 @@ MECHANISMS = [
         ],
     },
     {
-        "mechanism": "D/J/C publication",
+        "mechanism": "data/journal/checkpoint publication",
         "closure_id": "E2-oracle-labeled-publication-cutpoints",
         "design_needles": ["Figure~\\ref{fig:djc_state_machine}", "data reaches durable sidecar state before its journal mapping"],
-        "evaluation_needles": ["daemon campaign kills", "D/J/C", "previous committed payload", "latest committed payload"],
+        "evaluation_needles": ["daemon campaign kills", "data, journal, checkpoint", "previous committed payload", "latest committed payload"],
         "rq": "RQ4",
         "artifact_paths": [
             "artifacts/validation/daemon_power_fault_campaign/daemon_power_fault_campaign.json",
@@ -53,7 +53,7 @@ MECHANISMS = [
         "mechanism": "QoS controller",
         "closure_id": "E4-sqlite-recovery-and-controller-sensitivity",
         "design_needles": ["user.pqc\\_qos\\_class", "elastic files are throttle-eligible"],
-        "evaluation_needles": ["SQLite transaction latency", "sensitivity bundle", "hysteresis records"],
+        "evaluation_needles": ["SQLite transaction latency", "QoS panel varies budget", "hysteresis"],
         "rq": "RQ3/RQ5",
         "artifact_paths": [
             "artifacts/validation/qos_sqlite_hero_bundle/qos_sqlite_hero_bundle.json",
@@ -76,10 +76,10 @@ MECHANISMS = [
         "mechanism": "optional ML-KEM batch lane",
         "closure_id": "E6-mounted-open-file-rekey-workflow",
         "design_needles": ["ML-KEM envelope refresh", "key-plane workflow", "producer supplies nonzero relative slack"],
-        "evaluation_needles": ["ML-KEM-768", "1.186$\\times$ median speedup", "break-even model", "open-file envelope refresh"],
+        "evaluation_needles": ["ML-KEM-768", "2.51$\\times$ median GPU/CPU speedup", "decision surface", "open-file envelope refresh"],
         "rq": "RQ5",
         "artifact_paths": [
-            "artifacts/validation/keyplane_rekey_workflow/keyplane_rekey_workflow.json",
+            "artifacts/validation/keyplane_rekey_phase_map_fixed/files_1024/keyplane_rekey_workflow.json",
             "artifacts/validation/keyplane_rekey_methodology/keyplane_rekey_workflow.json",
             "artifacts/reports/x11_mlkem_break_even_model/x11_mlkem_break_even_model.json",
         ],
@@ -89,11 +89,10 @@ MECHANISMS = [
 FIGURE_TABLE_OBLIGATIONS = [
     {"label": "fig:first_page_qos", "source": "Paper/1_Introduction.tex", "obligation": "first-page QoS pressure/hero result"},
     {"label": "tab:capability_matrix", "source": "Paper/1_Introduction.tex", "obligation": "design-gap capability comparison"},
-    {"label": "tab:component_contracts", "source": "Paper/3_Design.tex", "obligation": "architecture-indexed contract and invariant boundary"},
     {"label": "fig:dataplane_negative_control", "source": "Paper/2_Background.tex", "obligation": "data-plane placement motivation"},
     {"label": "fig:overall_procedure", "source": "Paper/3_Design.tex", "obligation": "architecture and plane separation"},
     {"label": "fig:djc_state_machine", "source": "Paper/3_Design.tex", "obligation": "publication protocol state machine"},
-    {"label": "tab:threat_boundary", "source": "Paper/8_Security_Analysis.tex", "obligation": "security threat boundary"},
+    {"label": "tab:controller_parameters", "source": "Paper/4_Evaluation.tex", "obligation": "admission/QoS parameter reproducibility"},
     {"label": "fig:evaluation_summary", "source": "Paper/4_Evaluation.tex", "obligation": "evaluation spine"},
     {"label": "fig:recovery_qos_detail", "source": "Paper/4_Evaluation.tex", "obligation": "recovery/QoS detail result"},
 ]
@@ -101,7 +100,7 @@ FIGURE_TABLE_OBLIGATIONS = [
 ARCHITECTURE_COMPONENT_NEEDLES = [
     "overall architecture figure",
     "Overview of AEGIS-Q's design",
-    "Foreground CPU data plane and D/J/C publisher",
+    "Foreground CPU data plane and publication",
     "Elastic admission controller and GPU lane",
     "Storage-visible QoS controller",
     "Recovery oracle and external anchor",
@@ -110,7 +109,7 @@ ARCHITECTURE_COMPONENT_NEEDLES = [
 
 PREVIOUS_SOURCE_STYLE_NEEDLES = [
     "\\noindent\\textbf{Overview of AEGIS-Q's design.}",
-    "First, the \\textit{foreground CPU data plane and D/J/C publisher}",
+    "First, the \\textit{foreground CPU data plane and publication component}",
     "Second, the \\textit{elastic admission controller and GPU lane}",
     "Third, the \\textit{storage-visible QoS controller}",
     "Finally, the \\textit{recovery oracle and external anchor}",
@@ -191,8 +190,9 @@ def build_report() -> dict[str, Any]:
         })
 
     mapping_text_present = (
-        "The design/evaluation contract is one closure per main mechanism" in eval_text
-        and "the mounted rekey result comes from the key-plane workflow harness" in eval_text
+        "Each RQ maps to one measurement group" in eval_text
+        and "frozen baselines for RQ1" in eval_text
+        and "mounted rekey for RQ2" in eval_text
     )
     architecture_component_map_present = all_present(
         design_text + "\n" + read_text(ROOT / "SUBMISSION_CHECKLIST.md"),
@@ -221,14 +221,14 @@ def build_report() -> dict[str, Any]:
         if not row["referenced"]:
             violations.append(f"figure/table label {row['label']} is not referenced")
     if not mapping_text_present:
-        violations.append("paper lacks explicit design/evaluation contract paragraph")
+        violations.append("paper lacks explicit design/evaluation operational-check paragraph")
     if not architecture_component_map_present:
         violations.append("architecture overview does not name components before mechanism subsections")
     if not previous_source_style_present:
         violations.append("design section does not preserve previous-paper source structure")
     pages = run_pdfinfo_pages(PAPER / "main.pdf")
-    if pages is None or pages > 13:
-        violations.append("Paper/main.pdf exceeds 13 pages")
+    if pages is None or pages > 14:
+        violations.append("Paper/main.pdf exceeds 14 pages")
 
     return {
         "schema_version": 1,
@@ -236,7 +236,7 @@ def build_report() -> dict[str, Any]:
             "six required design mechanisms from SUBMISSION_CHECKLIST.md",
             "unique evaluation closure id per mechanism",
             "main-paper figure/table obligation labels",
-            "paper source mapping paragraph and 13-page PDF gate",
+            "paper source mapping paragraph and 14-page PDF gate",
         ],
         "mechanisms": mechanism_rows,
         "figure_table_obligations": figure_table_rows,

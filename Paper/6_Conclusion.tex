@@ -1,4 +1,4 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-AEGIS-Q treats secure edge file encryption as a placement, QoS, and recovery-boundary runtime under secure-storage pressure, not blanket GPU offload.  Its format keeps AES-GCM writes on CPU, admits ML-KEM/cuPQC maintenance only with slack, and reports 8.15~ms SQLite p99 with 3.02~MB/s background progress on Thor.  Accelerator throughput matters only after publication order, QoS, and replay boundaries are explicit.
+AEGIS-Q treats secure edge file encryption as a placement, QoS, and recovery-aware runtime under secure-storage pressure, not blanket GPU offload.  Its format keeps AES-GCM writes on CPU, admits ML-KEM/cuPQC maintenance only with slack, and reaches 18.14~MiB/s on the full data/journal/checkpoint frozen write path against gocryptfs at 21.71~MiB/s while attributing the remaining gap to synchronous publication barriers.  It also reports 8.15~ms SQLite p99 with 3.02~MB/s background progress on Thor.  Accelerator throughput matters only after publication order, QoS, and replay behavior are explicit.

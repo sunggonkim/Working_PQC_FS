@@ -72,6 +72,8 @@ typedef struct {
     OQS_KEM *kem;
     uint8_t *public_key;
     size_t   public_key_len;
+    uint8_t *pk_batch;
+    size_t   pk_batch_capacity;
     uint8_t *ct_batch;
     size_t   ct_batch_capacity;
     uint8_t *ss_batch;
@@ -160,6 +162,10 @@ static void rekey_worker_ctx_free(pqc_rekey_worker_ctx_t *ctx)
     if (ctx->public_key) {
         OPENSSL_cleanse(ctx->public_key, ctx->public_key_len);
         free(ctx->public_key);
+    }
+    if (ctx->pk_batch) {
+        OPENSSL_cleanse(ctx->pk_batch, ctx->pk_batch_capacity);
+        free(ctx->pk_batch);
     }
     if (ctx->ct_batch) {
         OPENSSL_cleanse(ctx->ct_batch, ctx->ct_batch_capacity);
@@ -250,7 +256,8 @@ static pqc_rekey_worker_ctx_t *rekey_worker_ctx_new(
     if (!kem || !public_key || kem->length_public_key == 0 ||
         kem->length_ciphertext == 0 || kem->length_shared_secret == 0)
         return NULL;
-    if (kem->length_ciphertext > SIZE_MAX / PQC_REKEY_QUEUE_MAX ||
+    if (kem->length_public_key > SIZE_MAX / PQC_REKEY_QUEUE_MAX ||
+        kem->length_ciphertext > SIZE_MAX / PQC_REKEY_QUEUE_MAX ||
         kem->length_shared_secret > SIZE_MAX / PQC_REKEY_QUEUE_MAX ||
         MLKEM768_ENCAPS_SEED_BYTES > SIZE_MAX / PQC_REKEY_QUEUE_MAX)
         return NULL;
@@ -267,16 +274,29 @@ static pqc_rekey_worker_ctx_t *rekey_worker_ctx_new(
     }
     memcpy(ctx->public_key, public_key, kem->length_public_key);
     ctx->public_key_len = kem->length_public_key;
+    ctx->pk_batch_capacity = kem->length_public_key * PQC_REKEY_QUEUE_MAX;
     ctx->ct_batch_capacity = kem->length_ciphertext * PQC_REKEY_QUEUE_MAX;
     ctx->ss_batch_capacity = kem->length_shared_secret * PQC_REKEY_QUEUE_MAX;
     ctx->seed_batch_capacity =
         MLKEM768_ENCAPS_SEED_BYTES * PQC_REKEY_QUEUE_MAX;
+    ctx->pk_batch = rekey_scratch_alloc(ctx->pk_batch_capacity);
     ctx->ct_batch = rekey_scratch_alloc(ctx->ct_batch_capacity);
     ctx->ss_batch = rekey_scratch_alloc(ctx->ss_batch_capacity);
     ctx->seed_batch = rekey_scratch_alloc(ctx->seed_batch_capacity);
-    if (!ctx->ct_batch || !ctx->ss_batch || !ctx->seed_batch) {
+    if (!ctx->pk_batch || !ctx->ct_batch || !ctx->ss_batch ||
+        !ctx->seed_batch) {
         rekey_worker_ctx_free(ctx);
         return NULL;
+    }
+    size_t max_key_work_bytes =
+        ctx->policy.max_batch *
+        (kem->length_ciphertext + kem->length_shared_secret);
+    if (ctx->policy.gpu_min_batch <= (int)ctx->policy.max_batch &&
+        max_key_work_bytes >= ctx->policy.gpu_min_work_bytes &&
+        skim_cuda_pqc_available()) {
+        int warmup_rc = skim_cuda_mlkem768_encaps_warmup(ctx->public_key);
+        if (warmup_rc != 0 && rekey_verbose_enabled())
+            pqc_log("REKEY WORKER DETAIL: gpu_warmup_failed");
     }
     return ctx;
 }
@@ -582,20 +602,20 @@ static void *rekey_worker_main(void *arg)
 
         long collect_ms = policy->collect_ms;
         if (collect_ms > 0 && batch_size < configured_max_batch) {
+            struct timespec deadline;
+            rekey_collect_wait_deadline(&deadline, collect_ms);
             rekey_queue_lock(&queue_scope, __func__);
-            if (g_rekey_queue.count == 0 && !rekey_stop_requested()) {
-                struct timespec deadline;
-                rekey_collect_wait_deadline(&deadline, collect_ms);
-                while (g_rekey_queue.count == 0 &&
-                       !rekey_stop_requested()) {
+            while (batch_size < configured_max_batch &&
+                   !rekey_stop_requested()) {
+                if (g_rekey_queue.count == 0) {
                     int wait_rc = rekey_queue_timedwait(
                         &queue_scope, __func__, &deadline);
                     if (wait_rc == ETIMEDOUT)
                         break;
                 }
+                rekey_queue_collect_locked(fds, &batch_size,
+                                           configured_max_batch);
             }
-            rekey_queue_collect_locked(fds, &batch_size,
-                                       configured_max_batch);
             rekey_queue_unlock(&queue_scope, __func__);
         }
 
@@ -642,9 +662,11 @@ static void *rekey_worker_main(void *arg)
             admission_deferral_reason = (unsigned)admission_ctx.deferral_reason;
         }
 
+        size_t pk_required = 0;
         size_t ct_required = 0;
         size_t ss_required = 0;
         size_t seed_required = 0;
+        uint8_t *pk_batch = worker_ctx->pk_batch;
         uint8_t *ct_batch = worker_ctx->ct_batch;
         uint8_t *ss_batch = worker_ctx->ss_batch;
         uint8_t *seed_batch = worker_ctx->seed_batch;
@@ -655,9 +677,11 @@ static void *rekey_worker_main(void *arg)
             batch_size <= SIZE_MAX / kem->length_ciphertext &&
             batch_size <= SIZE_MAX / kem->length_shared_secret;
         if (scratch_ready) {
+            pk_required = kem->length_public_key * batch_size;
             ct_required = kem->length_ciphertext * batch_size;
             ss_required = kem->length_shared_secret * batch_size;
-            scratch_ready = ct_batch && ss_batch &&
+            scratch_ready = pk_batch && ct_batch && ss_batch &&
+                            pk_required <= worker_ctx->pk_batch_capacity &&
                             ct_required <= worker_ctx->ct_batch_capacity &&
                             ss_required <= worker_ctx->ss_batch_capacity;
         }
@@ -678,11 +702,17 @@ static void *rekey_worker_main(void *arg)
                                                    UINT32_MAX : key_work_bytes));
                 int rc = RAND_bytes(seed_batch, (int)seed_required) == 1 ?
                     0 : -1;
+                if (rc == 0) {
+                    for (size_t i = 0; i < batch_size; i++) {
+                        memcpy(pk_batch + i * kem->length_public_key,
+                               public_key, kem->length_public_key);
+                    }
+                }
                 int burn_iters = policy->gpu_burn_iters;
                 if (rc == 0) {
                     for (int iter = 0; iter < burn_iters; iter++) {
                         rc = skim_cuda_mlkem768_encaps_batch(
-                            public_key, seed_batch, ct_batch, ss_batch,
+                            pk_batch, seed_batch, ct_batch, ss_batch,
                             batch_size);
                         if (rc != 0)
                             break;
@@ -790,6 +820,7 @@ static void *rekey_worker_main(void *arg)
 
         rekey_queue_batch_done(fds, batch_size);
         if (scratch_ready) {
+            OPENSSL_cleanse(pk_batch, pk_required);
             OPENSSL_cleanse(ct_batch, ct_required);
             OPENSSL_cleanse(ss_batch, ss_required);
         }

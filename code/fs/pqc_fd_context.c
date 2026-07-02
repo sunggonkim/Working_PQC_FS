@@ -230,6 +230,13 @@ fd_context_visible_state_snapshot(file_state_t *state)
     return snapshot;
 }
 
+static int fd_context_store_journal_mapping(const block_mapping_t *mapping,
+                                            void *opaque)
+{
+    file_state_t *state = (file_state_t *)opaque;
+    return pqc_file_state_mapping_cache_store_locked(state, mapping, 1);
+}
+
 static int fd_context_same_syncfs_domain(int first_fd, int second_fd,
                                          int *same_domain)
 {
@@ -762,6 +769,15 @@ int pqc_fd_context_set(int fd,
             (ckpt_rc != 0 || ckpt.max_generation == 0)) {
             pqc_file_state_mapping_cache_mark_complete_empty_locked(
                 setup.state);
+        } else if (!journal_empty && journal_max_generation > 0) {
+            pqc_file_state_mapping_cache_mark_complete_empty_locked(
+                setup.state);
+            int cache_rc = pqc_journal_for_each_committed_mapping(
+                setup.journal_fd, setup.state->committed_generation,
+                fd_context_store_journal_mapping, setup.state);
+            if (cache_rc != 0)
+                pqc_file_state_mapping_cache_mark_unknown_locked(
+                    setup.state);
         } else {
             pqc_file_state_mapping_cache_mark_unknown_locked(setup.state);
         }

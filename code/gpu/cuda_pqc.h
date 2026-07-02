@@ -112,6 +112,13 @@ int skim_cuda_mlkem768_encaps_batch(const uint8_t *pk,
                                     size_t count);
 
 /*
+ * Initialize the cuPQC/CUDA context with a single ML-KEM-768 encapsulation.
+ * Long-lived mounted runtimes use this before the first elastic batch so that
+ * one-time CUDA module loading is not charged to the first admitted job.
+ */
+int skim_cuda_mlkem768_encaps_warmup(const uint8_t *pk);
+
+/*
  * skim_cuda_mlkem768_decaps_batch()
  *   Decapsulate `count` ciphertexts in parallel.
  *

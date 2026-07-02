@@ -5,7 +5,7 @@
       "hits": {
         "tab:applicability_boundary": [
           {
-            "line": 34,
+            "line": 63,
             "path": "Paper/1_Introduction.tex",
             "text": "\\label{tab:applicability_boundary}"
           }
@@ -20,36 +20,46 @@
       "hits": {
         "free storage path": [
           {
-            "line": 5,
-            "path": "Paper/5_Related_Works.tex",
-            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  fscrypt and dm-crypt are mature kernel baselines~\\cite{fscrypt, dmcrypt}, and gocryptfs is the closest user-space encrypted-filesystem comparison point~\\c"
+            "line": 4,
+            "path": "Paper/10_Discussion_and_Limitations.tex",
+            "text": "The useful result is asymmetry, not aggregate ``GPU speedup.''  CPU/OpenSSL fits AES-GCM data writes, while GPU/cuPQC helps slack-tolerant ML-KEM maintenance for independent slack batches such as group rotation, credential rollover, and inc"
           }
         ],
         "gocryptfs": [
           {
-            "line": 24,
+            "line": 40,
             "path": "Paper/1_Introduction.tex",
-            "text": "gocryptfs & \\cmark & \\xmark & \\xmark & User-space encryption baseline\\\\"
+            "text": "\\Description{Log-scale bar chart comparing write throughput for plaintext, gocryptfs, dm-crypt, and AEGIS-Q full data/journal/checkpoint publication under the same frozen mixed-write contract; each bar includes p99 latency annotation.}"
           },
           {
-            "line": 7,
+            "line": 9,
             "path": "Paper/2_Background.tex",
-            "text": "Secure-storage systems choose a protection boundary as well as a cipher.  Kernel filesystem encryption, user-space encrypted filesystems, block encryption, and TEEs occupy different boundaries and trust assumptions~\\cite{fscrypt, gocryptfs,"
+            "text": "layers and trust assumptions~\\cite{gocryptfs, dmcrypt, optee}.  These systems"
           },
           {
-            "line": 50,
+            "line": 69,
+            "path": "Paper/3_Design.tex",
+            "text": "AEGIS-Q intentionally chooses a mounted-workload compatibility envelope rather than a full POSIX envelope.  The supported path is ordinary read/write/\\texttt{fsync} for encrypted regular files, scoped rename and directory \\texttt{fsync}, no"
+          },
+          {
+            "line": 11,
             "path": "Paper/4_Evaluation.tex",
-            "text": "RQ5 Frozen contract & Plain/gocryptfs/dm-crypt/AEGIS-Q warm; fscrypt unavailable by env. proof & fscrypt throughput and cold-cache rows remain unavailable\\\\"
+            "text": "The benchmark suite has five groups.  First, a frozen fio row measures 4~KiB \\texttt{fdatasync} cost against plaintext, gocryptfs, dm-crypt, and AEGIS-Q.  Second, Jetson data-intensive rows write GStreamer frames, FFmpeg/SVT-AV1 output, Ope"
           },
           {
             "line": 5,
             "path": "Paper/5_Related_Works.tex",
-            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  fscrypt and dm-crypt are mature kernel baselines~\\cite{fscrypt, dmcrypt}, and gocryptfs is the closest user-space encrypted-filesystem comparison point~\\c"
+            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  dm-crypt is the mature kernel baseline~\\cite{dmcrypt}, gocryptfs is the closest user-space encrypted-filesystem comparison point~\\cite{gocryptfs}, and eCr"
           },
           {
-            "line": 8,
+            "line": 4,
+            "path": "Paper/6_Conclusion.tex",
+            "text": "AEGIS-Q treats secure edge file encryption as a placement, QoS, and recovery-aware runtime under secure-storage pressure, not blanket GPU offload.  Its format keeps AES-GCM writes on CPU, admits ML-KEM/cuPQC maintenance only with slack, and"
+          },
+          {
+            "line": 4,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The primitive measurements cannot establish steady-state throughput, energy efficiency, or portability beyond one Jetson-class accelerated UMA stack.  The frozen matrix covers plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is environm"
+            "text": "The useful result is asymmetry, not aggregate ``GPU speedup.''  CPU/OpenSSL fits AES-GCM data writes, while GPU/cuPQC helps slack-tolerant ML-KEM maintenance for independent slack batches such as group rotation, credential rollover, and inc"
           }
         ]
       },
@@ -63,9 +73,9 @@
       "hits": {
         "Jetson/CUDA/TPM dependencies": [
           {
-            "line": 19,
+            "line": 8,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The evaluated envelope is local: SQLite, elastic writes, append-log/cache-manifest remounts, authenticated FUSE, and Jetson/CUDA/TPM dependencies.  The SQLite point is the storage-pressure case in Figure~\\ref{fig:first_page_qos} and Table~\\"
+            "text": "Deployment scope is narrow.  The measured rows are plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is unavailable with proof on the test kernel/root ext4 image.  AEGIS-Q covers the measured edge-file suite and scoped POSIX rows, not ar"
           }
         ]
       },
@@ -78,36 +88,41 @@
       "hits": {
         "authenticated FUSE": [
           {
-            "line": 98,
-            "path": "Paper/4_Evaluation.tex",
-            "text": "The ablation manifest then attributes cost to the authenticated FUSE format, SQLite recovery to elastic-write throttling, key-plane speedup to slack-gated GPU maintenance, and replay refusal to the external anchor."
-          },
-          {
-            "line": 19,
+            "line": 4,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The evaluated envelope is local: SQLite, elastic writes, append-log/cache-manifest remounts, authenticated FUSE, and Jetson/CUDA/TPM dependencies.  The SQLite point is the storage-pressure case in Figure~\\ref{fig:first_page_qos} and Table~\\"
+            "text": "The useful result is asymmetry, not aggregate ``GPU speedup.''  CPU/OpenSSL fits AES-GCM data writes, while GPU/cuPQC helps slack-tolerant ML-KEM maintenance for independent slack batches such as group rotation, credential rollover, and inc"
           }
         ],
         "mounted runtime": [
           {
-            "line": 11,
+            "line": 27,
+            "path": "Paper/1_Introduction.tex",
+            "text": "accelerated edge devices: a mounted runtime must preserve one durable"
+          },
+          {
+            "line": 23,
             "path": "Paper/2_Background.tex",
             "text": "\\subsection{Why a mounted runtime?}"
           },
           {
-            "line": 11,
+            "line": 14,
             "path": "Paper/3_Design.tex",
             "text": "\\Description{Layered architecture diagram of the application boundary, mounted runtime, persistence and recovery layer, backing directory, optional GPU lane, optional TPM anchor, and non-claimed mechanisms.}"
           },
           {
-            "line": 87,
+            "line": 14,
             "path": "Paper/4_Evaluation.tex",
-            "text": "Recovery/replay outcomes support the mounted runtime boundary; they are not the paper's central QoS/placement result."
+            "text": "RQ1 asks how much strict authenticated publication costs relative to the available lowerfs, gocryptfs, and dm-crypt rows.  RQ2 asks when CPU, GPU, and PQC work should be placed on each lane.  RQ3 asks whether the mounted runtime handles Jet"
           },
           {
-            "line": 9,
+            "line": 11,
             "path": "Paper/5_Related_Works.tex",
-            "text": "Linux storage QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler study."
+            "text": "Kernel QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\allowbreak\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler st"
+          },
+          {
+            "line": 4,
+            "path": "Paper/10_Discussion_and_Limitations.tex",
+            "text": "The useful result is asymmetry, not aggregate ``GPU speedup.''  CPU/OpenSSL fits AES-GCM data writes, while GPU/cuPQC helps slack-tolerant ML-KEM maintenance for independent slack batches such as group rotation, credential rollover, and inc"
           }
         ]
       },
@@ -123,7 +138,7 @@
           {
             "line": 6,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The trust model is kernel/FUSE-daemon trust plus backing-format checks.  The mount password remains the root credential; there is no hardware-backed credential release, audited rotation, privileged-attacker defense, or side-channel evaluati"
+            "text": "The trust model remains kernel/FUSE-daemon trust plus backing-format checks.  The mount password remains the root credential; privileged-local attacks, GPU side channels, no hardware-backed credential release, sealed mount-key release, and "
           }
         ]
       },
@@ -136,63 +151,68 @@
       "hits": {
         "PCR-bound": [
           {
-            "line": 53,
+            "line": 108,
             "path": "Paper/1_Introduction.tex",
-            "text": "The claim boundary excludes \\texttt{O\\_DIRECT} NVMe-to-UVM DMA, \\texttt{io\\_uring}/eBPF completion bypass, GPU constant-time execution, persistent PCR-bound freshness, physical power-loss certification, and portability outside Jetson-style "
+            "text": "and no \\texttt{io\\_uring}/eBPF completion bypass.  It also does not provide persistent PCR-bound"
           },
           {
-            "line": 135,
+            "line": 132,
             "path": "Paper/3_Design.tex",
-            "text": "External-anchor replay condition & \\texttt{checkpoint\\_store()} propagates hardware-anchor failures and \\texttt{checkpoint\\_load()} rejects mismatched anchor state & TPM NV replay-after-advance run fails closed; file-anchor replay is retain"
+            "text": "The external-anchor path is optional and narrower than full rollback protection.  The file anchor is an authenticated on-disk record; restoring the backing directory restores the witness, so the harness treats file-backed rollback as a nega"
           },
           {
-            "line": 26,
+            "line": 10,
             "path": "Paper/7_Implementation_Details.tex",
             "text": "The older \\texttt{pqc\\_file\\_key.*} epoch/grace helper remains source-only and is not linked into \\texttt{pqc\\_fuse}; evaluated epochs are open-file refresh bookkeeping, not stale-handle, rollback, or TPM/PCR-bound rollback proof."
           },
           {
             "line": 6,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The trust model is kernel/FUSE-daemon trust plus backing-format checks.  The mount password remains the root credential; there is no hardware-backed credential release, audited rotation, privileged-attacker defense, or side-channel evaluati"
+            "text": "The trust model remains kernel/FUSE-daemon trust plus backing-format checks.  The mount password remains the root credential; privileged-local attacks, GPU side channels, no hardware-backed credential release, sealed mount-key release, and "
           }
         ],
         "not a general POSIX": [
           {
-            "line": 10,
+            "line": 11,
+            "path": "Paper/5_Related_Works.tex",
+            "text": "Kernel QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\allowbreak\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler st"
+          },
+          {
+            "line": 8,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "AEGIS-Q is not a general POSIX filesystem: read/write/\\texttt{fsync}, scoped rename, directory \\texttt{fsync}, no-open hard links, symlinks, and bounded writer races are evaluated; shared \\texttt{mmap}, full link lifecycle, open-subtree ret"
+            "text": "Deployment scope is narrow.  The measured rows are plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is unavailable with proof on the test kernel/root ext4 image.  AEGIS-Q covers the measured edge-file suite and scoped POSIX rows, not ar"
           }
         ],
         "power-loss": [
           {
-            "line": 49,
+            "line": 109,
             "path": "Paper/1_Introduction.tex",
-            "text": "\\item \\textbf{C3: Recovery and replay boundary.}  AEGIS-Q separates replayable file witnesses from externally anchored replay-after-advance checks and labels clean-remount, tamper, stale-replay, selected app-crash, and non-claimed power-los"
+            "text": "freshness, comprehensive rollback resistance, physical power-loss"
           },
           {
-            "line": 49,
+            "line": 44,
             "path": "Paper/3_Design.tex",
-            "text": "\\caption{D/J/C/xattr publication protocol.  D is the durable ciphertext sidecar state, J is the journal mapping state, and C is the authenticated checkpoint/logical-size exposure state.  The bottom row is the claim boundary: tails without J"
+            "text": "\\caption{Data/journal/checkpoint (D/J/C)/xattr publication protocol.  D is the durable ciphertext sidecar state, J is the journal mapping state, and C is the authenticated checkpoint/logical-size exposure state.  The bottom row gives the op"
           },
           {
-            "line": 12,
+            "line": 179,
             "path": "Paper/4_Evaluation.tex",
-            "text": "\\item \\textbf{RQ4: Replay and recovery oracle.} Which daemon/app crash and TPM replay-after-advance outcomes are supported, and which rollback or power-loss claims remain outside scope?"
+            "text": "Figure~\\ref{fig:resource_contention_closeout} isolates the resource/telemetry rows.  On the same 4~KiB 70/30 mounted workload, 20~ms polling reports 17.98~MiB/s and 27.26~\\(\\mu\\)s p99 versus 17.78~MiB/s and 27.01~\\(\\mu\\)s without telemetry;"
           },
           {
-            "line": 34,
+            "line": 20,
             "path": "Paper/7_Implementation_Details.tex",
             "text": "The layout also creates concrete assumptions.  AEGIS-Q relies on the lower filesystem to honor completed \\texttt{fdatasync} order for data then metadata sidecars and to preserve checkpoint xattrs according to documented semantics.  The remo"
           },
           {
-            "line": 23,
+            "line": 13,
             "path": "Paper/8_Security_Analysis.tex",
-            "text": "Crash during update & Ordered publication plus selected daemon/app cutpoint tests & Physical power-loss and drive-cache certification remain open\\\\"
+            "text": "The accepted state is a validated DEK envelope, complete journal mapping, and referenced ciphertext records.  Tag failures reject reads; malformed envelopes/checkpoints reject opens.  AES-GCM covers backing-store reads under the mount crede"
           },
           {
-            "line": 12,
+            "line": 8,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The crash story retains daemon crashes, SQLite/dbm recovery, append-log/cache-manifest remounts, syscall-exact app-crash, and loopback ext4/device-mapper recovery.  It assumes lower-filesystem \\texttt{fdatasync} ordering for \\texttt{.pqcdat"
+            "text": "Deployment scope is narrow.  The measured rows are plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is unavailable with proof on the test kernel/root ext4 image.  AEGIS-Q covers the measured edge-file suite and scoped POSIX rows, not ar"
           }
         ]
       },
@@ -317,77 +337,77 @@
     "bibliography_competitor_set_present": true,
     "checklist_competitor_strategy_present": true,
     "dangerous_claims_guarded": true,
-    "paper_pdf_pages_le_13": true,
+    "paper_pdf_pages_le_14": true,
     "systems_literature_gate_passes": true,
     "technique_transfer_matrix_passes": true,
     "win_loss_nonapply_language_present": true
   },
   "dangerous_claim_hits": [],
   "overall_pass": true,
-  "paper_pages": 13,
+  "paper_pages": 14,
   "related_topics": {
     "gpu_crypto_storage_staging": {
       "complete": true,
       "hits": {
         "Fastensor": [
           {
-            "line": 32,
+            "line": 76,
             "path": "Paper/2_Background.tex",
-            "text": "GPU acceleration is useful only when it amortizes launch, placement, and synchronization costs.  Prior out-of-core systems such as FlashNeuron and Fastensor focus on moving large GPU workloads through storage hierarchies~\\cite{flashneuron, "
+            "text": "Fastensor focus on moving large GPU workloads through storage hierarchies~\\cite{flashneuron, fastensor};"
           },
           {
-            "line": 7,
+            "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption and fscrypt-GPU optimize t"
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           }
         ],
         "FlashNeuron": [
           {
-            "line": 32,
+            "line": 75,
             "path": "Paper/2_Background.tex",
-            "text": "GPU acceleration is useful only when it amortizes launch, placement, and synchronization costs.  Prior out-of-core systems such as FlashNeuron and Fastensor focus on moving large GPU workloads through storage hierarchies~\\cite{flashneuron, "
+            "text": "synchronization costs.  Prior out-of-core systems such as FlashNeuron and"
           },
           {
-            "line": 7,
+            "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption and fscrypt-GPU optimize t"
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           }
         ],
         "GPU": [
           {
-            "line": 4,
+            "line": 17,
             "path": "Paper/1_Introduction.tex",
-            "text": "Edge devices increasingly run local databases, encrypted logs, cache-manifest updates, and encrypted storage on shared DRAM/storage.  Confidentiality and integrity remain mandatory, but a daemon that treats the integrated GPU as a free acce"
+            "text": "GPU slack; a block layer sees sectors but not file-level publication state; a"
           },
           {
-            "line": 13,
+            "line": 21,
             "path": "Paper/2_Background.tex",
-            "text": "AEGIS-Q distinguishes itself by making placement and recovery policy visible at the same boundary as file encryption.  It is not merely gocryptfs/fscrypt plus CUDA/TPM scripts: the research question is whether one mounted runtime can keep a"
+            "text": "The operational reason for a batched key plane is edge lifecycle maintenance, not per-write encryption.  A gateway may refresh envelopes after device enrollment, tenant or camera-group rotation, model-cache credential rollover, or incident "
           },
           {
-            "line": 11,
+            "line": 8,
             "path": "Paper/3_Design.tex",
-            "text": "\\Description{Layered architecture diagram of the application boundary, mounted runtime, persistence and recovery layer, backing directory, optional GPU lane, optional TPM anchor, and non-claimed mechanisms.}"
+            "text": "Figure~\\ref{fig:overall_procedure} is the overall architecture figure and summarizes the four mechanisms that implement the edge-runtime thesis.  First, the \\textit{foreground CPU data plane and publication component} turns mounted writes i"
           },
           {
-            "line": 9,
+            "line": 8,
             "path": "Paper/4_Evaluation.tex",
-            "text": "\\item \\textbf{RQ1: CPU/GPU/PQC placement.} When should a UMA edge runtime keep AES-GCM file encryption on the CPU, and when can ML-KEM/cuPQC key-plane maintenance use the GPU?"
+            "text": "The platform is an NVIDIA Jetson AGX Thor Developer Kit with 14 ARM CPU cores, 1~TB NVMe, Linux~6.8.12-tegra, CUDA~13.0.48, TensorRT~10.13.3.9, cuPQC, GStreamer~1.24, FFmpeg/SVT-AV1, OpenCV~4.8, and MCAP~1.4.0.  This Jetson-class UMA platfo"
           },
           {
             "line": 5,
             "path": "Paper/5_Related_Works.tex",
-            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  fscrypt and dm-crypt are mature kernel baselines~\\cite{fscrypt, dmcrypt}, and gocryptfs is the closest user-space encrypted-filesystem comparison point~\\c"
+            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  dm-crypt is the mature kernel baseline~\\cite{dmcrypt}, gocryptfs is the closest user-space encrypted-filesystem comparison point~\\cite{gocryptfs}, and eCr"
           },
           {
             "line": 4,
             "path": "Paper/6_Conclusion.tex",
-            "text": "AEGIS-Q treats secure edge file encryption as a placement, QoS, and recovery-boundary runtime under secure-storage pressure, not blanket GPU offload.  Its format keeps AES-GCM writes on CPU, admits ML-KEM/cuPQC maintenance only with slack, "
+            "text": "AEGIS-Q treats secure edge file encryption as a placement, QoS, and recovery-aware runtime under secure-storage pressure, not blanket GPU offload.  Its format keeps AES-GCM writes on CPU, admits ML-KEM/cuPQC maintenance only with slack, and"
           },
           {
             "line": 6,
             "path": "Paper/7_Implementation_Details.tex",
-            "text": "Table~\\ref{tab:impl_boundaries} summarizes choices that are easy to misread.  Publication is a strict data/journal/checkpoint path plus opt-in epoch-redo-log grouping, not an accelerator path.  GPU AES-GCM is format-compatible and falls bac"
+            "text": "The implementation boundaries are intentionally narrow.  Publication is a strict data/journal/checkpoint path plus opt-in epoch-redo-log grouping, not an accelerator path.  The CUDA storage path uses executor-local managed allocation with e"
           },
           {
             "line": 7,
@@ -397,38 +417,33 @@
           {
             "line": 4,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The useful result is asymmetry, not aggregate ``GPU speedup.''  CPU/OpenSSL fits AES-GCM data writes, while GPU/cuPQC helps slack-tolerant ML-KEM maintenance.  AEGIS-Q trades peak background throughput for explicit publication, placement, Q"
+            "text": "The useful result is asymmetry, not aggregate ``GPU speedup.''  CPU/OpenSSL fits AES-GCM data writes, while GPU/cuPQC helps slack-tolerant ML-KEM maintenance for independent slack batches such as group rotation, credential rollover, and inc"
           }
         ],
         "SnuQS": [
           {
-            "line": 32,
+            "line": 80,
             "path": "Paper/2_Background.tex",
-            "text": "GPU acceleration is useful only when it amortizes launch, placement, and synchronization costs.  Prior out-of-core systems such as FlashNeuron and Fastensor focus on moving large GPU workloads through storage hierarchies~\\cite{flashneuron, "
+            "text": "Likewise, storage-oriented systems such as SnuQS motivate explicit"
           },
           {
-            "line": 7,
+            "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption and fscrypt-GPU optimize t"
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           }
         ],
         "Speculative GPU encryption": [
           {
-            "line": 7,
+            "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption and fscrypt-GPU optimize t"
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           }
         ],
         "fscrypt-GPU": [
           {
-            "line": 32,
-            "path": "Paper/2_Background.tex",
-            "text": "GPU acceleration is useful only when it amortizes launch, placement, and synchronization costs.  Prior out-of-core systems such as FlashNeuron and Fastensor focus on moving large GPU workloads through storage hierarchies~\\cite{flashneuron, "
-          },
-          {
-            "line": 7,
+            "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption and fscrypt-GPU optimize t"
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           }
         ]
       },
@@ -446,37 +461,37 @@
       "hits": {
         "GPU-side execution": [
           {
-            "line": 7,
+            "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption and fscrypt-GPU optimize t"
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           }
         ],
         "GPU4FS": [
           {
-            "line": 7,
+            "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption and fscrypt-GPU optimize t"
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           }
         ],
         "GPUfs": [
           {
-            "line": 7,
+            "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption and fscrypt-GPU optimize t"
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           }
         ],
         "GPUstore": [
           {
-            "line": 7,
+            "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption and fscrypt-GPU optimize t"
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           }
         ],
         "GeminiFS": [
           {
-            "line": 7,
+            "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption and fscrypt-GPU optimize t"
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           }
         ]
       },
@@ -493,26 +508,16 @@
       "hits": {
         "dm-integrity": [
           {
-            "line": 27,
+            "line": 56,
             "path": "Paper/1_Introduction.tex",
             "text": "fs-verity/dm-integrity & \\pmark & \\xmark & \\xmark & Read-only file or block integrity\\\\"
-          },
-          {
-            "line": 8,
-            "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The primitive measurements cannot establish steady-state throughput, energy efficiency, or portability beyond one Jetson-class accelerated UMA stack.  The frozen matrix covers plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is environm"
           }
         ],
         "fs-verity": [
           {
-            "line": 27,
+            "line": 56,
             "path": "Paper/1_Introduction.tex",
             "text": "fs-verity/dm-integrity & \\pmark & \\xmark & \\xmark & Read-only file or block integrity\\\\"
-          },
-          {
-            "line": 8,
-            "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The primitive measurements cannot establish steady-state throughput, energy efficiency, or portability beyond one Jetson-class accelerated UMA stack.  The frozen matrix covers plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is environm"
           }
         ]
       },
@@ -526,36 +531,46 @@
       "hits": {
         "barrier": [
           {
-            "line": 54,
+            "line": 61,
             "path": "Paper/3_Design.tex",
-            "text": "The D/J/C publisher is the publication component.  Its journal is the publication point: a ciphertext tail with no durable mapping is unreachable after recovery.  Conversely, a mapping is written only after its ciphertext range has crossed "
+            "text": "The publication component makes the ordered data/journal/checkpoint path concrete.  Its journal is the publication point: a ciphertext tail with no durable mapping is unreachable after recovery.  Conversely, a mapping is written only after "
+          },
+          {
+            "line": 57,
+            "path": "Paper/4_Evaluation.tex",
+            "text": "\\caption{Publication-barrier attribution.}"
+          },
+          {
+            "line": 11,
+            "path": "Paper/5_Related_Works.tex",
+            "text": "Kernel QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\allowbreak\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler st"
+          },
+          {
+            "line": 4,
+            "path": "Paper/6_Conclusion.tex",
+            "text": "AEGIS-Q treats secure edge file encryption as a placement, QoS, and recovery-aware runtime under secure-storage pressure, not blanket GPU offload.  Its format keeps AES-GCM writes on CPU, admits ML-KEM/cuPQC maintenance only with slack, and"
           },
           {
             "line": 32,
-            "path": "Paper/4_Evaluation.tex",
-            "text": "X6/O3 answer strict-path practicality without upgrading crash claims.  X6 changes marker/checkpoint publication from filesystem-wide \\texttt{syncfs} to marker-file \\texttt{fsync} (1,070 retained A2 calls), leaving data and journal barriers."
-          },
-          {
-            "line": 46,
             "path": "Paper/7_Implementation_Details.tex",
-            "text": "Strict publication still drains coalesced writes before sync returns.  It updates sidecar dirty epochs and D/J append cutpoints at batch boundaries while recording per-block ciphertext offsets before journal mapping preparation.  When no ex"
-          },
-          {
-            "line": 14,
-            "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "AEGIS-Q fixes 4~KiB authenticated records and coalesces larger writes into bounded 512~KiB batches; 16/64/128~KiB chunks change amortization, not nonce/AAD format.  The remaining strict cost is barrier publication."
+            "text": "Strict publication drains coalesced writes before sync returns, updates sidecar dirty epochs and D/J append cutpoints at batch boundaries, and records per-block ciphertext offsets before journal mapping preparation.  Without an external anc"
           }
         ],
         "epoch": [
           {
-            "line": 56,
+            "line": 63,
             "path": "Paper/3_Design.tex",
             "text": "Strict and epoch publication share one accepted-state invariant.  Strict publishes data then journal/checkpoint per sync and replays the newest authenticated mapping.  Epoch publishes only a complete grouped \\texttt{syncfs} prefix and disca"
           },
           {
-            "line": 32,
+            "line": 17,
             "path": "Paper/4_Evaluation.tex",
-            "text": "X6/O3 answer strict-path practicality without upgrading crash claims.  X6 changes marker/checkpoint publication from filesystem-wide \\texttt{syncfs} to marker-file \\texttt{fsync} (1,070 retained A2 calls), leaving data and journal barriers."
+            "text": "Frozen baselines are mode-aligned: plaintext is lowerfs \\texttt{fsync} with no encryption; gocryptfs is encrypted FUSE files plus lowerfs \\texttt{fsync}; dm-crypt is ext4 over encrypted blocks; AEGIS-Q strict is AES-GCM records plus data-be"
+          },
+          {
+            "line": 11,
+            "path": "Paper/5_Related_Works.tex",
+            "text": "Kernel QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\allowbreak\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler st"
           },
           {
             "line": 4,
@@ -565,34 +580,49 @@
         ],
         "journal": [
           {
-            "line": 43,
+            "line": 32,
             "path": "Paper/1_Introduction.tex",
-            "text": "The central tension is that the accelerator is both a compute resource and an interference source.  GPU-everything file encryption loses on small authenticated writes; KEM-per-block \"full PQC\" confuses the key plane with the data plane; sta"
+            "text": "data path with explicit data/journal/checkpoint ordering; only independent,"
           },
           {
-            "line": 49,
+            "line": 102,
             "path": "Paper/2_Background.tex",
             "text": "\\item \\textbf{Publication before exposure.} A write is not visible merely because ciphertext bytes exist; a validated journal mapping and checkpoint determine exposure."
           },
           {
-            "line": 17,
+            "line": 8,
             "path": "Paper/3_Design.tex",
-            "text": "Reading Figure~\\ref{fig:overall_procedure} from top to bottom gives the normal mounted procedure.  A write enters through the FUSE adapter, is serialized against per-file state, becomes one or more CPU AES-GCM records, and remains hidden un"
+            "text": "Figure~\\ref{fig:overall_procedure} is the overall architecture figure and summarizes the four mechanisms that implement the edge-runtime thesis.  First, the \\textit{foreground CPU data plane and publication component} turns mounted writes i"
           },
           {
-            "line": 30,
+            "line": 17,
             "path": "Paper/4_Evaluation.tex",
-            "text": "Figure~\\ref{fig:evaluation_summary} is the evaluation spine: AEGIS-Q keeps AES-GCM data on the CPU, uses the GPU only for a mounted maintenance workflow with explicit slack, and recovers bounded SQLite pressure while giving up background ba"
+            "text": "Frozen baselines are mode-aligned: plaintext is lowerfs \\texttt{fsync} with no encryption; gocryptfs is encrypted FUSE files plus lowerfs \\texttt{fsync}; dm-crypt is ext4 over encrypted blocks; AEGIS-Q strict is AES-GCM records plus data-be"
+          },
+          {
+            "line": 9,
+            "path": "Paper/5_Related_Works.tex",
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
+          },
+          {
+            "line": 4,
+            "path": "Paper/6_Conclusion.tex",
+            "text": "AEGIS-Q treats secure edge file encryption as a placement, QoS, and recovery-aware runtime under secure-storage pressure, not blanket GPU offload.  Its format keeps AES-GCM writes on CPU, admits ML-KEM/cuPQC maintenance only with slack, and"
           },
           {
             "line": 6,
             "path": "Paper/7_Implementation_Details.tex",
-            "text": "Table~\\ref{tab:impl_boundaries} summarizes choices that are easy to misread.  Publication is a strict data/journal/checkpoint path plus opt-in epoch-redo-log grouping, not an accelerator path.  GPU AES-GCM is format-compatible and falls bac"
+            "text": "The implementation boundaries are intentionally narrow.  Publication is a strict data/journal/checkpoint path plus opt-in epoch-redo-log grouping, not an accelerator path.  The CUDA storage path uses executor-local managed allocation with e"
           },
           {
-            "line": 9,
+            "line": 11,
             "path": "Paper/8_Security_Analysis.tex",
-            "text": "The accepted encrypted state consists of a validated DEK envelope, a complete journal mapping, and ciphertext records referenced by that mapping.  A tag failure causes a read to fail.  A malformed or unauthenticated envelope/checkpoint caus"
+            "text": "Telemetry is not a trusted security input.  A noisy, stale, spoofed, or multi-tenant-contended telemetry source can make AEGIS-Q over-throttle elastic writes, defer GPU maintenance, or fall back to CPU, so denial of service and lost backgro"
+          },
+          {
+            "line": 8,
+            "path": "Paper/10_Discussion_and_Limitations.tex",
+            "text": "Deployment scope is narrow.  The measured rows are plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is unavailable with proof on the test kernel/root ext4 image.  AEGIS-Q covers the measured edge-file suite and scoped POSIX rows, not ar"
           }
         ]
       },
@@ -607,81 +637,81 @@
       "hits": {
         "dm-crypt": [
           {
-            "line": 26,
+            "line": 40,
             "path": "Paper/1_Introduction.tex",
-            "text": "dm-crypt & \\cmark & \\xmark & \\xmark & Block-device encryption\\\\"
+            "text": "\\Description{Log-scale bar chart comparing write throughput for plaintext, gocryptfs, dm-crypt, and AEGIS-Q full data/journal/checkpoint publication under the same frozen mixed-write contract; each bar includes p99 latency annotation.}"
           },
           {
-            "line": 7,
-            "path": "Paper/2_Background.tex",
-            "text": "Secure-storage systems choose a protection boundary as well as a cipher.  Kernel filesystem encryption, user-space encrypted filesystems, block encryption, and TEEs occupy different boundaries and trust assumptions~\\cite{fscrypt, gocryptfs,"
+            "line": 69,
+            "path": "Paper/3_Design.tex",
+            "text": "AEGIS-Q intentionally chooses a mounted-workload compatibility envelope rather than a full POSIX envelope.  The supported path is ordinary read/write/\\texttt{fsync} for encrypted regular files, scoped rename and directory \\texttt{fsync}, no"
           },
           {
-            "line": 20,
+            "line": 11,
             "path": "Paper/4_Evaluation.tex",
-            "text": "The platform was an NVIDIA Jetson AGX Thor Developer Kit with 14 ARM CPU cores, a 1~TB WD PC SN5000S NVMe device, Linux~6.8.12-tegra, CUDA~13.0.48, liboqs~0.15.0, FUSE3~3.14.0, and cuPQC; it is not an Orin Nano result.  We use Thor as a rep"
+            "text": "The benchmark suite has five groups.  First, a frozen fio row measures 4~KiB \\texttt{fdatasync} cost against plaintext, gocryptfs, dm-crypt, and AEGIS-Q.  Second, Jetson data-intensive rows write GStreamer frames, FFmpeg/SVT-AV1 output, Ope"
           },
           {
             "line": 5,
             "path": "Paper/5_Related_Works.tex",
-            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  fscrypt and dm-crypt are mature kernel baselines~\\cite{fscrypt, dmcrypt}, and gocryptfs is the closest user-space encrypted-filesystem comparison point~\\c"
+            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  dm-crypt is the mature kernel baseline~\\cite{dmcrypt}, gocryptfs is the closest user-space encrypted-filesystem comparison point~\\cite{gocryptfs}, and eCr"
           },
           {
             "line": 8,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The primitive measurements cannot establish steady-state throughput, energy efficiency, or portability beyond one Jetson-class accelerated UMA stack.  The frozen matrix covers plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is environm"
+            "text": "Deployment scope is narrow.  The measured rows are plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is unavailable with proof on the test kernel/root ext4 image.  AEGIS-Q covers the measured edge-file suite and scoped POSIX rows, not ar"
           }
         ],
         "fscrypt": [
           {
-            "line": 25,
+            "line": 54,
             "path": "Paper/1_Introduction.tex",
-            "text": "fscrypt & \\cmark & \\xmark & \\xmark & In-kernel file encryption\\\\"
+            "text": "gocryptfs/fscrypt & \\cmark & \\xmark & \\xmark & File-encryption baselines\\\\"
           },
           {
-            "line": 7,
-            "path": "Paper/2_Background.tex",
-            "text": "Secure-storage systems choose a protection boundary as well as a cipher.  Kernel filesystem encryption, user-space encrypted filesystems, block encryption, and TEEs occupy different boundaries and trust assumptions~\\cite{fscrypt, gocryptfs,"
+            "line": 69,
+            "path": "Paper/3_Design.tex",
+            "text": "AEGIS-Q intentionally chooses a mounted-workload compatibility envelope rather than a full POSIX envelope.  The supported path is ordinary read/write/\\texttt{fsync} for encrypted regular files, scoped rename and directory \\texttt{fsync}, no"
           },
           {
-            "line": 30,
+            "line": 17,
             "path": "Paper/4_Evaluation.tex",
-            "text": "Figure~\\ref{fig:evaluation_summary} is the evaluation spine: AEGIS-Q keeps AES-GCM data on the CPU, uses the GPU only for a mounted maintenance workflow with explicit slack, and recovers bounded SQLite pressure while giving up background ba"
+            "text": "Frozen baselines are mode-aligned: plaintext is lowerfs \\texttt{fsync} with no encryption; gocryptfs is encrypted FUSE files plus lowerfs \\texttt{fsync}; dm-crypt is ext4 over encrypted blocks; AEGIS-Q strict is AES-GCM records plus data-be"
           },
           {
             "line": 5,
             "path": "Paper/5_Related_Works.tex",
-            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  fscrypt and dm-crypt are mature kernel baselines~\\cite{fscrypt, dmcrypt}, and gocryptfs is the closest user-space encrypted-filesystem comparison point~\\c"
+            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  dm-crypt is the mature kernel baseline~\\cite{dmcrypt}, gocryptfs is the closest user-space encrypted-filesystem comparison point~\\cite{gocryptfs}, and eCr"
           },
           {
             "line": 8,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The primitive measurements cannot establish steady-state throughput, energy efficiency, or portability beyond one Jetson-class accelerated UMA stack.  The frozen matrix covers plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is environm"
+            "text": "Deployment scope is narrow.  The measured rows are plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is unavailable with proof on the test kernel/root ext4 image.  AEGIS-Q covers the measured edge-file suite and scoped POSIX rows, not ar"
           }
         ],
         "kernel": [
           {
-            "line": 25,
+            "line": 19,
             "path": "Paper/1_Introduction.tex",
-            "text": "fscrypt & \\cmark & \\xmark & \\xmark & In-kernel file encryption\\\\"
+            "text": "durability-critical; and kernel I/O controls can prioritize requests without"
           },
           {
-            "line": 7,
+            "line": 35,
             "path": "Paper/2_Background.tex",
-            "text": "Secure-storage systems choose a protection boundary as well as a cipher.  Kernel filesystem encryption, user-space encrypted filesystems, block encryption, and TEEs occupy different boundaries and trust assumptions~\\cite{fscrypt, gocryptfs,"
+            "text": "and kernel controls shape I/O priority, but no single layer sees"
           },
           {
-            "line": 16,
+            "line": 17,
             "path": "Paper/4_Evaluation.tex",
-            "text": "The design/evaluation contract is one closure per main mechanism: CPU/GPU/PQC placement through data-plane negative controls and key-plane measurements; QoS through SQLite recovery and kernel-control comparisons; managed-memory scope throug"
+            "text": "Frozen baselines are mode-aligned: plaintext is lowerfs \\texttt{fsync} with no encryption; gocryptfs is encrypted FUSE files plus lowerfs \\texttt{fsync}; dm-crypt is ext4 over encrypted blocks; AEGIS-Q strict is AES-GCM records plus data-be"
           },
           {
             "line": 5,
             "path": "Paper/5_Related_Works.tex",
-            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  fscrypt and dm-crypt are mature kernel baselines~\\cite{fscrypt, dmcrypt}, and gocryptfs is the closest user-space encrypted-filesystem comparison point~\\c"
+            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  dm-crypt is the mature kernel baseline~\\cite{dmcrypt}, gocryptfs is the closest user-space encrypted-filesystem comparison point~\\cite{gocryptfs}, and eCr"
           },
           {
-            "line": 32,
+            "line": 16,
             "path": "Paper/7_Implementation_Details.tex",
             "text": "Each protected file is represented by ordinary lower-filesystem state rather than an in-kernel extent map.  The data sidecar stores encrypted records; the metadata sidecar stores logical-block to record mappings and authentication material;"
           },
@@ -691,9 +721,9 @@
             "text": "AEGIS-Q considers an attacker who can read, copy, modify, and replay the backing directory but cannot obtain the mount credential or compromise the running kernel, FUSE daemon, CUDA driver, or cryptographic libraries.  Under that scope, AES"
           },
           {
-            "line": 6,
+            "line": 4,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The trust model is kernel/FUSE-daemon trust plus backing-format checks.  The mount password remains the root credential; there is no hardware-backed credential release, audited rotation, privileged-attacker defense, or side-channel evaluati"
+            "text": "The useful result is asymmetry, not aggregate ``GPU speedup.''  CPU/OpenSSL fits AES-GCM data writes, while GPU/cuPQC helps slack-tolerant ML-KEM maintenance for independent slack batches such as group rotation, credential rollover, and inc"
           }
         ]
       },
@@ -708,38 +738,43 @@
       "hits": {
         "IOWeight": [
           {
-            "line": 94,
+            "line": 219,
             "path": "Paper/4_Evaluation.tex",
-            "text": "The app-level result uses SQLite transaction latency because it exercises the mounted file-encryption path, foreground tail latency, and elastic background pressure together.  Table~\\ref{tab:qos_sqlite_recovery} reports five-run hero median"
+            "text": "The tegrastats/CUPTI runs drive the mounted throttle path used by elastic writes.  The app-level result uses SQLite transaction latency; Figure~\\ref{fig:evaluation_summary}(b) reports five-run hero medians and three-run kernel QoS controls:"
           },
           {
-            "line": 9,
+            "line": 11,
             "path": "Paper/5_Related_Works.tex",
-            "text": "Linux storage QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler study."
+            "text": "Kernel QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\allowbreak\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler st"
           }
         ],
         "ionice": [
           {
-            "line": 94,
+            "line": 219,
             "path": "Paper/4_Evaluation.tex",
-            "text": "The app-level result uses SQLite transaction latency because it exercises the mounted file-encryption path, foreground tail latency, and elastic background pressure together.  Table~\\ref{tab:qos_sqlite_recovery} reports five-run hero median"
+            "text": "The tegrastats/CUPTI runs drive the mounted throttle path used by elastic writes.  The app-level result uses SQLite transaction latency; Figure~\\ref{fig:evaluation_summary}(b) reports five-run hero medians and three-run kernel QoS controls:"
           },
           {
-            "line": 9,
+            "line": 11,
             "path": "Paper/5_Related_Works.tex",
-            "text": "Linux storage QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler study."
+            "text": "Kernel QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\allowbreak\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler st"
           }
         ],
         "kernel QoS": [
           {
-            "line": 43,
+            "line": 95,
             "path": "Paper/1_Introduction.tex",
             "text": "The central tension is that the accelerator is both a compute resource and an interference source.  GPU-everything file encryption loses on small authenticated writes; KEM-per-block \"full PQC\" confuses the key plane with the data plane; sta"
           },
           {
-            "line": 94,
+            "line": 219,
             "path": "Paper/4_Evaluation.tex",
-            "text": "The app-level result uses SQLite transaction latency because it exercises the mounted file-encryption path, foreground tail latency, and elastic background pressure together.  Table~\\ref{tab:qos_sqlite_recovery} reports five-run hero median"
+            "text": "The tegrastats/CUPTI runs drive the mounted throttle path used by elastic writes.  The app-level result uses SQLite transaction latency; Figure~\\ref{fig:evaluation_summary}(b) reports five-run hero medians and three-run kernel QoS controls:"
+          },
+          {
+            "line": 11,
+            "path": "Paper/5_Related_Works.tex",
+            "text": "Kernel QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\allowbreak\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler st"
           }
         ]
       },
@@ -754,23 +789,23 @@
       "hits": {
         "F2FS": [
           {
-            "line": 9,
+            "line": 11,
             "path": "Paper/5_Related_Works.tex",
-            "text": "Linux storage QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler study."
+            "text": "Kernel QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\allowbreak\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler st"
           }
         ],
         "FastCommit": [
           {
-            "line": 9,
+            "line": 11,
             "path": "Paper/5_Related_Works.tex",
-            "text": "Linux storage QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler study."
+            "text": "Kernel QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\allowbreak\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler st"
           }
         ],
         "ScaleFS": [
           {
-            "line": 9,
+            "line": 11,
             "path": "Paper/5_Related_Works.tex",
-            "text": "Linux storage QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler study."
+            "text": "Kernel QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\allowbreak\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler st"
           }
         ]
       },
@@ -787,21 +822,21 @@
           {
             "line": 5,
             "path": "Paper/5_Related_Works.tex",
-            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  fscrypt and dm-crypt are mature kernel baselines~\\cite{fscrypt, dmcrypt}, and gocryptfs is the closest user-space encrypted-filesystem comparison point~\\c"
+            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  dm-crypt is the mature kernel baseline~\\cite{dmcrypt}, gocryptfs is the closest user-space encrypted-filesystem comparison point~\\cite{gocryptfs}, and eCr"
           }
         ],
         "mode-aligned measured rows": [
           {
             "line": 5,
             "path": "Paper/5_Related_Works.tex",
-            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  fscrypt and dm-crypt are mature kernel baselines~\\cite{fscrypt, dmcrypt}, and gocryptfs is the closest user-space encrypted-filesystem comparison point~\\c"
+            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  dm-crypt is the mature kernel baseline~\\cite{dmcrypt}, gocryptfs is the closest user-space encrypted-filesystem comparison point~\\cite{gocryptfs}, and eCr"
           }
         ],
         "same-contract rows": [
           {
             "line": 5,
             "path": "Paper/5_Related_Works.tex",
-            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  fscrypt and dm-crypt are mature kernel baselines~\\cite{fscrypt, dmcrypt}, and gocryptfs is the closest user-space encrypted-filesystem comparison point~\\c"
+            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  dm-crypt is the mature kernel baseline~\\cite{dmcrypt}, gocryptfs is the closest user-space encrypted-filesystem comparison point~\\cite{gocryptfs}, and eCr"
           }
         ]
       },
@@ -816,29 +851,29 @@
       "hits": {
         "FUSE": [
           {
-            "line": 30,
+            "line": 95,
             "path": "Paper/1_Introduction.tex",
-            "text": "AEGIS-Q & \\cmark & \\pmark & \\cmark & FUSE runtime with scoped evidence\\\\"
+            "text": "The central tension is that the accelerator is both a compute resource and an interference source.  GPU-everything file encryption loses on small authenticated writes; KEM-per-block \"full PQC\" confuses the key plane with the data plane; sta"
           },
           {
-            "line": 7,
+            "line": 19,
             "path": "Paper/2_Background.tex",
-            "text": "Secure-storage systems choose a protection boundary as well as a cipher.  Kernel filesystem encryption, user-space encrypted filesystems, block encryption, and TEEs occupy different boundaries and trust assumptions~\\cite{fscrypt, gocryptfs,"
+            "text": "The cryptographic roles are deliberately distinct.  AES-GCM encrypts and authenticates each data block; SHA-256 constructs the committed-prefix root used by the anchor helper; and ML-KEM-768 is a key-establishment primitive rather than a bu"
           },
           {
-            "line": 17,
+            "line": 20,
             "path": "Paper/3_Design.tex",
             "text": "Reading Figure~\\ref{fig:overall_procedure} from top to bottom gives the normal mounted procedure.  A write enters through the FUSE adapter, is serialized against per-file state, becomes one or more CPU AES-GCM records, and remains hidden un"
           },
           {
-            "line": 18,
+            "line": 17,
             "path": "Paper/4_Evaluation.tex",
-            "text": "Primitive-placement numbers come from the microbenchmark harness; the mounted rekey result comes from the key-plane workflow harness.  Both refuse unsupported configurations rather than extrapolating missing rows.  Retained scripts regenera"
+            "text": "Frozen baselines are mode-aligned: plaintext is lowerfs \\texttt{fsync} with no encryption; gocryptfs is encrypted FUSE files plus lowerfs \\texttt{fsync}; dm-crypt is ext4 over encrypted blocks; AEGIS-Q strict is AES-GCM records plus data-be"
           },
           {
-            "line": 5,
+            "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  fscrypt and dm-crypt are mature kernel baselines~\\cite{fscrypt, dmcrypt}, and gocryptfs is the closest user-space encrypted-filesystem comparison point~\\c"
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           },
           {
             "line": 4,
@@ -851,47 +886,37 @@
             "text": "AEGIS-Q considers an attacker who can read, copy, modify, and replay the backing directory but cannot obtain the mount credential or compromise the running kernel, FUSE daemon, CUDA driver, or cryptographic libraries.  Under that scope, AES"
           },
           {
-            "line": 6,
+            "line": 4,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The trust model is kernel/FUSE-daemon trust plus backing-format checks.  The mount password remains the root credential; there is no hardware-backed credential release, audited rotation, privileged-attacker defense, or side-channel evaluati"
+            "text": "The useful result is asymmetry, not aggregate ``GPU speedup.''  CPU/OpenSSL fits AES-GCM data writes, while GPU/cuPQC helps slack-tolerant ML-KEM maintenance for independent slack batches such as group rotation, credential rollover, and inc"
           }
         ],
         "GPUDirect Storage": [
           {
-            "line": 7,
+            "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption and fscrypt-GPU optimize t"
-          },
-          {
-            "line": 8,
-            "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The primitive measurements cannot establish steady-state throughput, energy efficiency, or portability beyond one Jetson-class accelerated UMA stack.  The frozen matrix covers plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is environm"
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           }
         ],
         "SPDK": [
           {
-            "line": 7,
+            "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption and fscrypt-GPU optimize t"
-          },
-          {
-            "line": 8,
-            "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The primitive measurements cannot establish steady-state throughput, energy efficiency, or portability beyond one Jetson-class accelerated UMA stack.  The frozen matrix covers plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is environm"
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           }
         ],
         "cuFile": [
           {
-            "line": 7,
+            "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption and fscrypt-GPU optimize t"
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           }
         ],
         "direct storage/GPU data path": [
           {
-            "line": 7,
+            "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption and fscrypt-GPU optimize t"
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           }
         ]
       },
@@ -908,110 +933,115 @@
       "hits": {
         "OP-TEE": [
           {
-            "line": 9,
+            "line": 11,
             "path": "Paper/5_Related_Works.tex",
-            "text": "Linux storage QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler study."
-          },
-          {
-            "line": 8,
-            "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The primitive measurements cannot establish steady-state throughput, energy efficiency, or portability beyond one Jetson-class accelerated UMA stack.  The frozen matrix covers plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is environm"
+            "text": "Kernel QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\allowbreak\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler st"
           }
         ],
         "PCR": [
           {
-            "line": 53,
+            "line": 108,
             "path": "Paper/1_Introduction.tex",
-            "text": "The claim boundary excludes \\texttt{O\\_DIRECT} NVMe-to-UVM DMA, \\texttt{io\\_uring}/eBPF completion bypass, GPU constant-time execution, persistent PCR-bound freshness, physical power-loss certification, and portability outside Jetson-style "
+            "text": "and no \\texttt{io\\_uring}/eBPF completion bypass.  It also does not provide persistent PCR-bound"
           },
           {
-            "line": 135,
+            "line": 132,
             "path": "Paper/3_Design.tex",
-            "text": "External-anchor replay condition & \\texttt{checkpoint\\_store()} propagates hardware-anchor failures and \\texttt{checkpoint\\_load()} rejects mismatched anchor state & TPM NV replay-after-advance run fails closed; file-anchor replay is retain"
-          },
-          {
-            "line": 81,
-            "path": "Paper/4_Evaluation.tex",
-            "text": "The TPM runs record anchor latency, PCR reads, NV public attributes for index \\texttt{0x01500010}, and a transient PCR-policy probe.  The hardware replay matrix labels stale disk/new TPM, new disk/stale TPM, missing index, changed PCRs, aut"
-          },
-          {
-            "line": 26,
-            "path": "Paper/7_Implementation_Details.tex",
-            "text": "The older \\texttt{pqc\\_file\\_key.*} epoch/grace helper remains source-only and is not linked into \\texttt{pqc\\_fuse}; evaluated epochs are open-file refresh bookkeeping, not stale-handle, rollback, or TPM/PCR-bound rollback proof."
-          },
-          {
-            "line": 36,
-            "path": "Paper/8_Security_Analysis.tex",
-            "text": "The hardware mode stores an authenticated prefix record in an owner-authorized TPM NV index: administrators create and rotate the index outside the daemon, and AEGIS-Q reads or writes only that record.  PCR binding is a transient probe rath"
-          },
-          {
-            "line": 6,
-            "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The trust model is kernel/FUSE-daemon trust plus backing-format checks.  The mount password remains the root credential; there is no hardware-backed credential release, audited rotation, privileged-attacker defense, or side-channel evaluati"
-          }
-        ],
-        "TEE": [
-          {
-            "line": 28,
-            "path": "Paper/1_Introduction.tex",
-            "text": "TPM/TEE-backed designs & \\pmark & \\cmark & \\xmark & Hardware trust boundary\\\\"
-          },
-          {
-            "line": 7,
-            "path": "Paper/2_Background.tex",
-            "text": "Secure-storage systems choose a protection boundary as well as a cipher.  Kernel filesystem encryption, user-space encrypted filesystems, block encryption, and TEEs occupy different boundaries and trust assumptions~\\cite{fscrypt, gocryptfs,"
+            "text": "The external-anchor path is optional and narrower than full rollback protection.  The file anchor is an authenticated on-disk record; restoring the backing directory restores the witness, so the harness treats file-backed rollback as a nega"
           },
           {
             "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "Linux storage QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler study."
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           },
           {
-            "line": 8,
-            "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The primitive measurements cannot establish steady-state throughput, energy efficiency, or portability beyond one Jetson-class accelerated UMA stack.  The frozen matrix covers plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is environm"
-          }
-        ],
-        "TPM": [
-          {
-            "line": 28,
-            "path": "Paper/1_Introduction.tex",
-            "text": "TPM/TEE-backed designs & \\pmark & \\cmark & \\xmark & Hardware trust boundary\\\\"
-          },
-          {
-            "line": 13,
-            "path": "Paper/2_Background.tex",
-            "text": "AEGIS-Q distinguishes itself by making placement and recovery policy visible at the same boundary as file encryption.  It is not merely gocryptfs/fscrypt plus CUDA/TPM scripts: the research question is whether one mounted runtime can keep a"
-          },
-          {
-            "line": 11,
-            "path": "Paper/3_Design.tex",
-            "text": "\\Description{Layered architecture diagram of the application boundary, mounted runtime, persistence and recovery layer, backing directory, optional GPU lane, optional TPM anchor, and non-claimed mechanisms.}"
-          },
-          {
-            "line": 12,
-            "path": "Paper/4_Evaluation.tex",
-            "text": "\\item \\textbf{RQ4: Replay and recovery oracle.} Which daemon/app crash and TPM replay-after-advance outcomes are supported, and which rollback or power-loss claims remain outside scope?"
-          },
-          {
-            "line": 7,
-            "path": "Paper/5_Related_Works.tex",
-            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption and fscrypt-GPU optimize t"
-          },
-          {
-            "line": 26,
+            "line": 10,
             "path": "Paper/7_Implementation_Details.tex",
             "text": "The older \\texttt{pqc\\_file\\_key.*} epoch/grace helper remains source-only and is not linked into \\texttt{pqc\\_fuse}; evaluated epochs are open-file refresh bookkeeping, not stale-handle, rollback, or TPM/PCR-bound rollback proof."
           },
           {
             "line": 22,
             "path": "Paper/8_Security_Analysis.tex",
-            "text": "Whole-directory replay & Optional external TPM anchor can fail closed after advance & File-only witness is replayable; full rollback resistance is not claimed\\\\"
+            "text": "The hardware mode stores an authenticated prefix record in an owner-authorized TPM NV index; administrators create and rotate the index outside the daemon.  PCR binding is a transient probe, so software or PCR changes require reprovisioning"
           },
           {
             "line": 6,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The trust model is kernel/FUSE-daemon trust plus backing-format checks.  The mount password remains the root credential; there is no hardware-backed credential release, audited rotation, privileged-attacker defense, or side-channel evaluati"
+            "text": "The trust model remains kernel/FUSE-daemon trust plus backing-format checks.  The mount password remains the root credential; privileged-local attacks, GPU side channels, no hardware-backed credential release, sealed mount-key release, and "
+          }
+        ],
+        "TEE": [
+          {
+            "line": 57,
+            "path": "Paper/1_Introduction.tex",
+            "text": "TPM/TEE-backed designs & \\pmark & \\cmark & \\xmark & Hardware trust boundary\\\\"
+          },
+          {
+            "line": 8,
+            "path": "Paper/2_Background.tex",
+            "text": "User-space encrypted filesystems, block encryption, and TEEs occupy different"
+          },
+          {
+            "line": 44,
+            "path": "Paper/3_Design.tex",
+            "text": "\\caption{Data/journal/checkpoint (D/J/C)/xattr publication protocol.  D is the durable ciphertext sidecar state, J is the journal mapping state, and C is the authenticated checkpoint/logical-size exposure state.  The bottom row gives the op"
+          },
+          {
+            "line": 11,
+            "path": "Paper/5_Related_Works.tex",
+            "text": "Kernel QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\allowbreak\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler st"
+          },
+          {
+            "line": 38,
+            "path": "Paper/7_Implementation_Details.tex",
+            "text": "The admission logic is implemented as ordinary C state rather than a separate daemon that invents scheduling results.  It records input queue depth, batch size, slack, telemetry age, and route decision.  On the elastic path, cumulative rout"
+          },
+          {
+            "line": 15,
+            "path": "Paper/8_Security_Analysis.tex",
+            "text": "For auditability, the selected crash model assumes three lower-filesystem properties: \\textbf{P1} acknowledged \\texttt{fdatasync} on \\texttt{.pqcdata} persists referenced ciphertext bytes; \\textbf{P2} acknowledged \\texttt{fdatasync} on \\tex"
+          }
+        ],
+        "TPM": [
+          {
+            "line": 57,
+            "path": "Paper/1_Introduction.tex",
+            "text": "TPM/TEE-backed designs & \\pmark & \\cmark & \\xmark & Hardware trust boundary\\\\"
+          },
+          {
+            "line": 28,
+            "path": "Paper/2_Background.tex",
+            "text": "This is not equivalent to adding CUDA and TPM helper scripts to gocryptfs.  The"
+          },
+          {
+            "line": 14,
+            "path": "Paper/3_Design.tex",
+            "text": "\\Description{Layered architecture diagram of the application boundary, mounted runtime, persistence and recovery layer, backing directory, optional GPU lane, optional TPM anchor, and non-claimed mechanisms.}"
+          },
+          {
+            "line": 203,
+            "path": "Paper/4_Evaluation.tex",
+            "text": "\\Description{Three-panel figure. The first panel is a stacked horizontal bar chart of recovery verdict counts for generation faults, daemon cutpoints, and TPM replay rows. The second panel is a bar chart of SQLite p99 latency for QoS sensit"
+          },
+          {
+            "line": 9,
+            "path": "Paper/5_Related_Works.tex",
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
+          },
+          {
+            "line": 6,
+            "path": "Paper/7_Implementation_Details.tex",
+            "text": "The implementation boundaries are intentionally narrow.  Publication is a strict data/journal/checkpoint path plus opt-in epoch-redo-log grouping, not an accelerator path.  The CUDA storage path uses executor-local managed allocation with e"
+          },
+          {
+            "line": 13,
+            "path": "Paper/8_Security_Analysis.tex",
+            "text": "The accepted state is a validated DEK envelope, complete journal mapping, and referenced ciphertext records.  Tag failures reject reads; malformed envelopes/checkpoints reject opens.  AES-GCM covers backing-store reads under the mount crede"
+          },
+          {
+            "line": 6,
+            "path": "Paper/10_Discussion_and_Limitations.tex",
+            "text": "The trust model remains kernel/FUSE-daemon trust plus backing-format checks.  The mount password remains the root credential; privileged-local attacks, GPU side channels, no hardware-backed credential release, sealed mount-key release, and "
           }
         ]
       },
@@ -1027,29 +1057,29 @@
       "hits": {
         "FUSE": [
           {
-            "line": 30,
+            "line": 95,
             "path": "Paper/1_Introduction.tex",
-            "text": "AEGIS-Q & \\cmark & \\pmark & \\cmark & FUSE runtime with scoped evidence\\\\"
+            "text": "The central tension is that the accelerator is both a compute resource and an interference source.  GPU-everything file encryption loses on small authenticated writes; KEM-per-block \"full PQC\" confuses the key plane with the data plane; sta"
           },
           {
-            "line": 7,
+            "line": 19,
             "path": "Paper/2_Background.tex",
-            "text": "Secure-storage systems choose a protection boundary as well as a cipher.  Kernel filesystem encryption, user-space encrypted filesystems, block encryption, and TEEs occupy different boundaries and trust assumptions~\\cite{fscrypt, gocryptfs,"
+            "text": "The cryptographic roles are deliberately distinct.  AES-GCM encrypts and authenticates each data block; SHA-256 constructs the committed-prefix root used by the anchor helper; and ML-KEM-768 is a key-establishment primitive rather than a bu"
           },
           {
-            "line": 17,
+            "line": 20,
             "path": "Paper/3_Design.tex",
             "text": "Reading Figure~\\ref{fig:overall_procedure} from top to bottom gives the normal mounted procedure.  A write enters through the FUSE adapter, is serialized against per-file state, becomes one or more CPU AES-GCM records, and remains hidden un"
           },
           {
-            "line": 18,
+            "line": 17,
             "path": "Paper/4_Evaluation.tex",
-            "text": "Primitive-placement numbers come from the microbenchmark harness; the mounted rekey result comes from the key-plane workflow harness.  Both refuse unsupported configurations rather than extrapolating missing rows.  Retained scripts regenera"
+            "text": "Frozen baselines are mode-aligned: plaintext is lowerfs \\texttt{fsync} with no encryption; gocryptfs is encrypted FUSE files plus lowerfs \\texttt{fsync}; dm-crypt is ext4 over encrypted blocks; AEGIS-Q strict is AES-GCM records plus data-be"
           },
           {
-            "line": 5,
+            "line": 9,
             "path": "Paper/5_Related_Works.tex",
-            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  fscrypt and dm-crypt are mature kernel baselines~\\cite{fscrypt, dmcrypt}, and gocryptfs is the closest user-space encrypted-filesystem comparison point~\\c"
+            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize"
           },
           {
             "line": 4,
@@ -1062,36 +1092,46 @@
             "text": "AEGIS-Q considers an attacker who can read, copy, modify, and replay the backing directory but cannot obtain the mount credential or compromise the running kernel, FUSE daemon, CUDA driver, or cryptographic libraries.  Under that scope, AES"
           },
           {
-            "line": 6,
+            "line": 4,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The trust model is kernel/FUSE-daemon trust plus backing-format checks.  The mount password remains the root credential; there is no hardware-backed credential release, audited rotation, privileged-attacker defense, or side-channel evaluati"
+            "text": "The useful result is asymmetry, not aggregate ``GPU speedup.''  CPU/OpenSSL fits AES-GCM data writes, while GPU/cuPQC helps slack-tolerant ML-KEM maintenance for independent slack batches such as group rotation, credential rollover, and inc"
           }
         ],
         "gocryptfs": [
           {
-            "line": 24,
+            "line": 40,
             "path": "Paper/1_Introduction.tex",
-            "text": "gocryptfs & \\cmark & \\xmark & \\xmark & User-space encryption baseline\\\\"
+            "text": "\\Description{Log-scale bar chart comparing write throughput for plaintext, gocryptfs, dm-crypt, and AEGIS-Q full data/journal/checkpoint publication under the same frozen mixed-write contract; each bar includes p99 latency annotation.}"
           },
           {
-            "line": 7,
+            "line": 9,
             "path": "Paper/2_Background.tex",
-            "text": "Secure-storage systems choose a protection boundary as well as a cipher.  Kernel filesystem encryption, user-space encrypted filesystems, block encryption, and TEEs occupy different boundaries and trust assumptions~\\cite{fscrypt, gocryptfs,"
+            "text": "layers and trust assumptions~\\cite{gocryptfs, dmcrypt, optee}.  These systems"
           },
           {
-            "line": 50,
+            "line": 69,
+            "path": "Paper/3_Design.tex",
+            "text": "AEGIS-Q intentionally chooses a mounted-workload compatibility envelope rather than a full POSIX envelope.  The supported path is ordinary read/write/\\texttt{fsync} for encrypted regular files, scoped rename and directory \\texttt{fsync}, no"
+          },
+          {
+            "line": 11,
             "path": "Paper/4_Evaluation.tex",
-            "text": "RQ5 Frozen contract & Plain/gocryptfs/dm-crypt/AEGIS-Q warm; fscrypt unavailable by env. proof & fscrypt throughput and cold-cache rows remain unavailable\\\\"
+            "text": "The benchmark suite has five groups.  First, a frozen fio row measures 4~KiB \\texttt{fdatasync} cost against plaintext, gocryptfs, dm-crypt, and AEGIS-Q.  Second, Jetson data-intensive rows write GStreamer frames, FFmpeg/SVT-AV1 output, Ope"
           },
           {
             "line": 5,
             "path": "Paper/5_Related_Works.tex",
-            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  fscrypt and dm-crypt are mature kernel baselines~\\cite{fscrypt, dmcrypt}, and gocryptfs is the closest user-space encrypted-filesystem comparison point~\\c"
+            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  dm-crypt is the mature kernel baseline~\\cite{dmcrypt}, gocryptfs is the closest user-space encrypted-filesystem comparison point~\\cite{gocryptfs}, and eCr"
           },
           {
-            "line": 8,
+            "line": 4,
+            "path": "Paper/6_Conclusion.tex",
+            "text": "AEGIS-Q treats secure edge file encryption as a placement, QoS, and recovery-aware runtime under secure-storage pressure, not blanket GPU offload.  Its format keeps AES-GCM writes on CPU, admits ML-KEM/cuPQC maintenance only with slack, and"
+          },
+          {
+            "line": 4,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The primitive measurements cannot establish steady-state throughput, energy efficiency, or portability beyond one Jetson-class accelerated UMA stack.  The frozen matrix covers plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is environm"
+            "text": "The useful result is asymmetry, not aggregate ``GPU speedup.''  CPU/OpenSSL fits AES-GCM data writes, while GPU/cuPQC helps slack-tolerant ML-KEM maintenance for independent slack batches such as group rotation, credential rollover, and inc"
           }
         ]
       },
@@ -1128,23 +1168,28 @@
       "hits": {
         "not a full fscrypt": [
           {
-            "line": 8,
-            "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The primitive measurements cannot establish steady-state throughput, energy efficiency, or portability beyond one Jetson-class accelerated UMA stack.  The frozen matrix covers plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is environm"
+            "line": 11,
+            "path": "Paper/5_Related_Works.tex",
+            "text": "Kernel QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\allowbreak\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler st"
           }
         ],
         "not a general POSIX": [
           {
-            "line": 10,
+            "line": 11,
+            "path": "Paper/5_Related_Works.tex",
+            "text": "Kernel QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\allowbreak\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler st"
+          },
+          {
+            "line": 8,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "AEGIS-Q is not a general POSIX filesystem: read/write/\\texttt{fsync}, scoped rename, directory \\texttt{fsync}, no-open hard links, symlinks, and bounded writer races are evaluated; shared \\texttt{mmap}, full link lifecycle, open-subtree ret"
+            "text": "Deployment scope is narrow.  The measured rows are plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is unavailable with proof on the test kernel/root ext4 image.  AEGIS-Q covers the measured edge-file suite and scoped POSIX rows, not ar"
           }
         ],
         "not as a replacement": [
           {
-            "line": 7,
-            "path": "Paper/2_Background.tex",
-            "text": "Secure-storage systems choose a protection boundary as well as a cipher.  Kernel filesystem encryption, user-space encrypted filesystems, block encryption, and TEEs occupy different boundaries and trust assumptions~\\cite{fscrypt, gocryptfs,"
+            "line": 11,
+            "path": "Paper/5_Related_Works.tex",
+            "text": "Kernel QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\allowbreak\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler st"
           }
         ]
       },
@@ -1157,52 +1202,62 @@
     "loses": {
       "complete": true,
       "hits": {
+        "does not claim kernel-replacement maturity": [
+          {
+            "line": 4,
+            "path": "Paper/10_Discussion_and_Limitations.tex",
+            "text": "The useful result is asymmetry, not aggregate ``GPU speedup.''  CPU/OpenSSL fits AES-GCM data writes, while GPU/cuPQC helps slack-tolerant ML-KEM maintenance for independent slack batches such as group rotation, credential rollover, and inc"
+          }
+        ],
         "free storage path": [
           {
-            "line": 5,
-            "path": "Paper/5_Related_Works.tex",
-            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  fscrypt and dm-crypt are mature kernel baselines~\\cite{fscrypt, dmcrypt}, and gocryptfs is the closest user-space encrypted-filesystem comparison point~\\c"
+            "line": 4,
+            "path": "Paper/10_Discussion_and_Limitations.tex",
+            "text": "The useful result is asymmetry, not aggregate ``GPU speedup.''  CPU/OpenSSL fits AES-GCM data writes, while GPU/cuPQC helps slack-tolerant ML-KEM maintenance for independent slack batches such as group rotation, credential rollover, and inc"
           }
         ],
         "gocryptfs": [
           {
-            "line": 24,
+            "line": 40,
             "path": "Paper/1_Introduction.tex",
-            "text": "gocryptfs & \\cmark & \\xmark & \\xmark & User-space encryption baseline\\\\"
+            "text": "\\Description{Log-scale bar chart comparing write throughput for plaintext, gocryptfs, dm-crypt, and AEGIS-Q full data/journal/checkpoint publication under the same frozen mixed-write contract; each bar includes p99 latency annotation.}"
           },
           {
-            "line": 7,
+            "line": 9,
             "path": "Paper/2_Background.tex",
-            "text": "Secure-storage systems choose a protection boundary as well as a cipher.  Kernel filesystem encryption, user-space encrypted filesystems, block encryption, and TEEs occupy different boundaries and trust assumptions~\\cite{fscrypt, gocryptfs,"
+            "text": "layers and trust assumptions~\\cite{gocryptfs, dmcrypt, optee}.  These systems"
           },
           {
-            "line": 50,
+            "line": 69,
+            "path": "Paper/3_Design.tex",
+            "text": "AEGIS-Q intentionally chooses a mounted-workload compatibility envelope rather than a full POSIX envelope.  The supported path is ordinary read/write/\\texttt{fsync} for encrypted regular files, scoped rename and directory \\texttt{fsync}, no"
+          },
+          {
+            "line": 11,
             "path": "Paper/4_Evaluation.tex",
-            "text": "RQ5 Frozen contract & Plain/gocryptfs/dm-crypt/AEGIS-Q warm; fscrypt unavailable by env. proof & fscrypt throughput and cold-cache rows remain unavailable\\\\"
+            "text": "The benchmark suite has five groups.  First, a frozen fio row measures 4~KiB \\texttt{fdatasync} cost against plaintext, gocryptfs, dm-crypt, and AEGIS-Q.  Second, Jetson data-intensive rows write GStreamer frames, FFmpeg/SVT-AV1 output, Ope"
           },
           {
             "line": 5,
             "path": "Paper/5_Related_Works.tex",
-            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  fscrypt and dm-crypt are mature kernel baselines~\\cite{fscrypt, dmcrypt}, and gocryptfs is the closest user-space encrypted-filesystem comparison point~\\c"
+            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  dm-crypt is the mature kernel baseline~\\cite{dmcrypt}, gocryptfs is the closest user-space encrypted-filesystem comparison point~\\cite{gocryptfs}, and eCr"
           },
           {
-            "line": 8,
+            "line": 4,
+            "path": "Paper/6_Conclusion.tex",
+            "text": "AEGIS-Q treats secure edge file encryption as a placement, QoS, and recovery-aware runtime under secure-storage pressure, not blanket GPU offload.  Its format keeps AES-GCM writes on CPU, admits ML-KEM/cuPQC maintenance only with slack, and"
+          },
+          {
+            "line": 4,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The primitive measurements cannot establish steady-state throughput, energy efficiency, or portability beyond one Jetson-class accelerated UMA stack.  The frozen matrix covers plaintext, gocryptfs, dm-crypt, and AEGIS-Q; fscrypt is environm"
-          }
-        ],
-        "not kernel-replacement maturity": [
-          {
-            "line": 5,
-            "path": "Paper/5_Related_Works.tex",
-            "text": "AEGIS-Q separates storage protection, GPU/storage placement, and PQC key-plane work.  fscrypt and dm-crypt are mature kernel baselines~\\cite{fscrypt, dmcrypt}, and gocryptfs is the closest user-space encrypted-filesystem comparison point~\\c"
+            "text": "The useful result is asymmetry, not aggregate ``GPU speedup.''  CPU/OpenSSL fits AES-GCM data writes, while GPU/cuPQC helps slack-tolerant ML-KEM maintenance for independent slack batches such as group rotation, credential rollover, and inc"
           }
         ]
       },
       "required_terms": [
         "gocryptfs",
         "free storage path",
-        "not kernel-replacement maturity"
+        "does not claim kernel-replacement maturity"
       ]
     },
     "wins_or_value": {
@@ -1210,98 +1265,98 @@
       "hits": {
         "SQLite": [
           {
-            "line": 9,
+            "line": 102,
             "path": "Paper/1_Introduction.tex",
-            "text": "\\caption{SQLite pressure result for RQ2; labels show deadline misses and background throughput.}"
+            "text": "\\item \\textbf{C4: Storage-visible QoS control.}  AEGIS-Q includes deterministic admission, platform telemetry to mounted-FUSE throttling, and a mounted SQLite result with bounded tail recovery under secure-storage pressure."
           },
           {
-            "line": 111,
+            "line": 120,
             "path": "Paper/3_Design.tex",
             "text": "The mounted interface exposes \\texttt{user.pqc\\_qos\\_class}: latency files are traced but never daemon-slept, elastic files are throttle-eligible, and SQLite sidecars inherit the base-file class.  This is mounted-FUSE throttling, not an ext"
           },
           {
-            "line": 10,
+            "line": 11,
             "path": "Paper/4_Evaluation.tex",
-            "text": "\\item \\textbf{RQ2: Mounted QoS and edge-storage behavior.} Does storage-visible admission recover SQLite latency under secure-storage pressure, and do scoped append-log/cache-manifest workloads survive remount?"
+            "text": "The benchmark suite has five groups.  First, a frozen fio row measures 4~KiB \\texttt{fdatasync} cost against plaintext, gocryptfs, dm-crypt, and AEGIS-Q.  Second, Jetson data-intensive rows write GStreamer frames, FFmpeg/SVT-AV1 output, Ope"
           },
           {
             "line": 4,
             "path": "Paper/6_Conclusion.tex",
-            "text": "AEGIS-Q treats secure edge file encryption as a placement, QoS, and recovery-boundary runtime under secure-storage pressure, not blanket GPU offload.  Its format keeps AES-GCM writes on CPU, admits ML-KEM/cuPQC maintenance only with slack, "
+            "text": "AEGIS-Q treats secure edge file encryption as a placement, QoS, and recovery-aware runtime under secure-storage pressure, not blanket GPU offload.  Its format keeps AES-GCM writes on CPU, admits ML-KEM/cuPQC maintenance only with slack, and"
           },
           {
-            "line": 46,
-            "path": "Paper/7_Implementation_Details.tex",
-            "text": "Strict publication still drains coalesced writes before sync returns.  It updates sidecar dirty epochs and D/J append cutpoints at batch boundaries while recording per-block ciphertext offsets before journal mapping preparation.  When no ex"
-          },
-          {
-            "line": 36,
+            "line": 22,
             "path": "Paper/8_Security_Analysis.tex",
-            "text": "The hardware mode stores an authenticated prefix record in an owner-authorized TPM NV index: administrators create and rotate the index outside the daemon, and AEGIS-Q reads or writes only that record.  PCR binding is a transient probe rath"
+            "text": "The hardware mode stores an authenticated prefix record in an owner-authorized TPM NV index; administrators create and rotate the index outside the daemon.  PCR binding is a transient probe, so software or PCR changes require reprovisioning"
           },
           {
-            "line": 12,
+            "line": 4,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The crash story retains daemon crashes, SQLite/dbm recovery, append-log/cache-manifest remounts, syscall-exact app-crash, and loopback ext4/device-mapper recovery.  It assumes lower-filesystem \\texttt{fdatasync} ordering for \\texttt{.pqcdat"
+            "text": "The useful result is asymmetry, not aggregate ``GPU speedup.''  CPU/OpenSSL fits AES-GCM data writes, while GPU/cuPQC helps slack-tolerant ML-KEM maintenance for independent slack batches such as group rotation, credential rollover, and inc"
           }
         ],
         "replay-after-advance": [
           {
-            "line": 49,
+            "line": 101,
             "path": "Paper/1_Introduction.tex",
-            "text": "\\item \\textbf{C3: Recovery and replay boundary.}  AEGIS-Q separates replayable file witnesses from externally anchored replay-after-advance checks and labels clean-remount, tamper, stale-replay, selected app-crash, and non-claimed power-los"
+            "text": "\\item \\textbf{C3: Recovery and replay boundary.}  AEGIS-Q separates lower-filesystem-scoped data/journal/checkpoint recovery from device-cache certification and separates replayable file witnesses from externally anchored replay-after-advan"
           },
           {
-            "line": 13,
+            "line": 31,
             "path": "Paper/2_Background.tex",
-            "text": "AEGIS-Q distinguishes itself by making placement and recovery policy visible at the same boundary as file encryption.  It is not merely gocryptfs/fscrypt plus CUDA/TPM scripts: the research question is whether one mounted runtime can keep a"
+            "text": "and external replay-after-advance checks coordinated.  The capability matrix on"
           },
           {
-            "line": 25,
+            "line": 8,
             "path": "Paper/3_Design.tex",
-            "text": "\\item \\textbf{Recovery oracle and external anchor}: gates remount exposure and optional replay-after-advance checks."
+            "text": "Figure~\\ref{fig:overall_procedure} is the overall architecture figure and summarizes the four mechanisms that implement the edge-runtime thesis.  First, the \\textit{foreground CPU data plane and publication component} turns mounted writes i"
           },
           {
-            "line": 12,
+            "line": 212,
             "path": "Paper/4_Evaluation.tex",
-            "text": "\\item \\textbf{RQ4: Replay and recovery oracle.} Which daemon/app crash and TPM replay-after-advance outcomes are supported, and which rollback or power-loss claims remain outside scope?"
+            "text": "The daemon campaign kills the binary at data, journal, checkpoint, anchor, \\texttt{fsync}, remount, and authenticated-read cut points; the hardware replay matrix checks TPM replay-after-advance behavior.  X1 lower-block \\texttt{error} rows "
           },
           {
-            "line": 36,
+            "line": 11,
+            "path": "Paper/5_Related_Works.tex",
+            "text": "Kernel QoS mechanisms such as blk-throttle, \\texttt{io.latency}/\\allowbreak\\texttt{IO.cost}, BFQ, and CFQ operate below file-encryption semantics; AEGIS-Q's \\texttt{ionice}/\\texttt{IOWeight} rows are controls, not an exhaustive scheduler st"
+          },
+          {
+            "line": 22,
             "path": "Paper/8_Security_Analysis.tex",
-            "text": "The hardware mode stores an authenticated prefix record in an owner-authorized TPM NV index: administrators create and rotate the index outside the daemon, and AEGIS-Q reads or writes only that record.  PCR binding is a transient probe rath"
+            "text": "The hardware mode stores an authenticated prefix record in an owner-authorized TPM NV index; administrators create and rotate the index outside the daemon.  PCR binding is a transient probe, so software or PCR changes require reprovisioning"
           },
           {
             "line": 6,
             "path": "Paper/10_Discussion_and_Limitations.tex",
-            "text": "The trust model is kernel/FUSE-daemon trust plus backing-format checks.  The mount password remains the root credential; there is no hardware-backed credential release, audited rotation, privileged-attacker defense, or side-channel evaluati"
+            "text": "The trust model remains kernel/FUSE-daemon trust plus backing-format checks.  The mount password remains the root credential; privileged-local attacks, GPU side channels, no hardware-backed credential release, sealed mount-key release, and "
           }
         ],
         "storage-visible": [
           {
-            "line": 4,
+            "line": 46,
             "path": "Paper/1_Introduction.tex",
-            "text": "Edge devices increasingly run local databases, encrypted logs, cache-manifest updates, and encrypted storage on shared DRAM/storage.  Confidentiality and integrity remain mandatory, but a daemon that treats the integrated GPU as a free acce"
+            "text": "\\caption{Capability comparison for the mounted edge-runtime gap.  ``Policy'' means storage-visible accelerator/QoS/replay policy; $\\triangle$ denotes partial or conditional support.}"
           },
           {
-            "line": 13,
+            "line": 14,
             "path": "Paper/2_Background.tex",
-            "text": "AEGIS-Q distinguishes itself by making placement and recovery policy visible at the same boundary as file encryption.  It is not merely gocryptfs/fscrypt plus CUDA/TPM scripts: the research question is whether one mounted runtime can keep a"
+            "text": "controlling storage-visible background pressure.  AEGIS-Q asks the runtime"
           },
           {
-            "line": 24,
+            "line": 8,
             "path": "Paper/3_Design.tex",
-            "text": "\\item \\textbf{Storage-visible QoS controller}: throttles elastic writes from fresh telemetry and file class."
+            "text": "Figure~\\ref{fig:overall_procedure} is the overall architecture figure and summarizes the four mechanisms that implement the edge-runtime thesis.  First, the \\textit{foreground CPU data plane and publication component} turns mounted writes i"
           },
           {
-            "line": 10,
+            "line": 14,
             "path": "Paper/4_Evaluation.tex",
-            "text": "\\item \\textbf{RQ2: Mounted QoS and edge-storage behavior.} Does storage-visible admission recover SQLite latency under secure-storage pressure, and do scoped append-log/cache-manifest workloads survive remount?"
+            "text": "RQ1 asks how much strict authenticated publication costs relative to the available lowerfs, gocryptfs, and dm-crypt rows.  RQ2 asks when CPU, GPU, and PQC work should be placed on each lane.  RQ3 asks whether the mounted runtime handles Jet"
           },
           {
             "line": 7,
             "path": "Paper/5_Related_Works.tex",
-            "text": "GPU/storage systems validate different contracts.  FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption and fscrypt-GPU optimize t"
+            "text": "Our prior edge systems paper used the same resource-boundary pattern on constrained hardware~\\cite{edgeqsim}; AEGIS-Q applies it to authenticated publication, recovery, and storage-visible QoS."
           }
         ]
       },

@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "fio",
+    "--name=read_ratio",
+    "--ioengine=psync",
+    "--rw=randrw",
+    "--rwmixread=50",
+    "--bs=4k",
+    "--direct=0",
+    "--fdatasync=1",
+    "--iodepth=1",
+    "--numjobs=1",
+    "--filename=/tmp/aegisq_io_matrix_6ntsz1v6/gocryptfs/gocryptfs_mnt/io_matrix/ratio.dat",
+    "--time_based",
+    "--runtime=4",
+    "--ramp_time=1",
+    "--output-format=json"
+  ],
+  "daemon": {
+    "available": true,
+    "cpu_percent_one_core": 12.814563189363922,
+    "cpu_seconds": 1.04,
+    "pid": 502459,
+    "rss_mib": 47.07421875,
+    "rss_mib_median": 44.98828125,
+    "rss_mib_peak": 47.07421875
+  },
+  "returncode": 0,
+  "stderr": "artifacts/validation/io_resource_matrix/modes/gocryptfs/fio_raw/read_ratio_50_rep_00.stderr.txt",
+  "stdout_json": "artifacts/validation/io_resource_matrix/modes/gocryptfs/fio_raw/read_ratio_50_rep_00.json",
+  "timed_out": false,
+  "timeout_s": 90.0,
+  "wall_s": 5.3062483090907335
+}

@@ -1,0 +1,58 @@
+{
+  "cleanup": {
+    "note": "plaintext temporary directory retained until parent cleanup",
+    "removed": false
+  },
+  "metadata": {
+    "mode": "plaintext",
+    "retains_secret_material": false,
+    "workload_count": 1
+  },
+  "mode": "plaintext",
+  "mount_metadata": {},
+  "pass": true,
+  "summary": {
+    "mode": "plaintext",
+    "pass": true,
+    "workloads": {
+      "opencv_frame_archive": {
+        "files": 480,
+        "latency_p99_or_wall_ms": 0.723,
+        "pass": true,
+        "throughput_mib_s": 43.086243047875996,
+        "total_mib": 62.69163227081299
+      }
+    }
+  },
+  "wall_ms": 1463.058594,
+  "workloads": [
+    {
+      "category": "vision preprocessing/frame archive",
+      "directory_fsync_ms": 0.01024,
+      "frames_requested": 480,
+      "framework": "OpenCV JPEG encode + mounted fsync",
+      "pass": true,
+      "resolution": [
+        640,
+        360
+      ],
+      "summary": {
+        "files": 480,
+        "sha256_first": "b6885aae82aa57e6b58f6c65f136400b06f0f32b945d02109e8cf9ee701878e7",
+        "sha256_last": "4199b84eafabf7a99b1d8192e7ba33063ae3718b76a154c08686c5ac5a7f8cea",
+        "total_bytes": 65736941,
+        "total_mib": 62.69163227081299
+      },
+      "throughput_mib_s": 43.086243047875996,
+      "wall_ms": 1455.026659,
+      "workload": "opencv_frame_archive",
+      "write_fsync_latency": {
+        "count": 480,
+        "max_ms": 9.502306,
+        "p50_ms": 0.501287,
+        "p95_ms": 0.583518,
+        "p99_ms": 0.723
+      }
+    }
+  ]
+}

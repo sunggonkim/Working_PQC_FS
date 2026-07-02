@@ -1,0 +1,1569 @@
+
+  ┌─────────────────────────────────────────────────────┐
+  │  PQC-FUSE v0.1 — Authenticated Encrypted Storage   │
+  │  CPU data plane; optional batch GPU helpers         │
+  └─────────────────────────────────────────────────────┘
+
+[PQC-FUSE 2026-07-02 12:54:16.701] ════════════════════════════════════════════════════════════
+[PQC-FUSE 2026-07-02 12:54:16.701]   PQC-FUSE Session Started
+[PQC-FUSE 2026-07-02 12:54:16.701]   Storage dir : /tmp/aegis_keyplane_cpu_only_s86xu6st/store
+[PQC-FUSE 2026-07-02 12:54:16.701]   Mount point : /tmp/aegis_keyplane_cpu_only_s86xu6st/mnt
+[PQC-FUSE 2026-07-02 12:54:16.701] ════════════════════════════════════════════════════════════
+[PQC] Admission controller initialized: trace=/home/thor/skim/pqc_encrpyted_fs/artifacts/validation/keyplane_rekey_phase_map/files_1024/rep_01/cpu_only/admission_trace.jsonl
+[PQC-FUSE 2026-07-02 12:54:16.703] KEM algorithm : ML-KEM-768
+[PQC-FUSE 2026-07-02 12:54:16.703]   public key  : 1184 bytes
+[PQC-FUSE 2026-07-02 12:54:16.703]   secret key  : 2400 bytes
+[PQC-FUSE 2026-07-02 12:54:16.703]   ciphertext  : 1088 bytes
+[PQC-FUSE 2026-07-02 12:54:16.703]   shared secret: 32 bytes
+[PQC-FUSE 2026-07-02 12:54:16.704] Keypair generated in 1384.64 µs
+[PQC-FUSE 2026-07-02 12:54:16.765] Master Key derived successfully (scrypt)
+[PQC-FUSE 2026-07-02 12:54:16.765] Scheduler policy: gpu_min_bytes=131072 coherence_penalty_ns=25000
+[PQC-FUSE 2026-07-02 12:54:16.765] QoS monitor startup skipped for this mount
+[PQC-FUSE 2026-07-02 12:54:16.765] Freshness anchor worker started
+[PQC-FUSE 2026-07-02 12:54:16.765] PQC background rekey worker started
+[PQC-FUSE 2026-07-02 12:54:16.765] Starting FUSE main loop...
+Ignoring invalid max threads value 4294967295 > max (100000).
+[PQC-FUSE 2026-07-02 12:54:16.806] REKEY WORKER: batched 2 files 172.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.806] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.806] REKEY WORKER: batched 2 files 62.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.806] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.806] REKEY WORKER: batched 2 files 55.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.806] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.806] REKEY WORKER: batched 2 files 51.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.806] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.807] REKEY WORKER: batched 2 files 50.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.807] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.807] REKEY WORKER: batched 2 files 53.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.807] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.807] REKEY WORKER: batched 2 files 52.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.807] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.807] REKEY WORKER: batched 2 files 52.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.807] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.808] REKEY WORKER: batched 2 files 53.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.808] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.821] REKEY WORKER: batched 2 files 55.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.821] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.821] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.821] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.821] REKEY WORKER: batched 2 files 51.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.821] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.821] REKEY WORKER: batched 2 files 51.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.821] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.822] REKEY WORKER: batched 2 files 51.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.822] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.822] REKEY WORKER: batched 2 files 53.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.822] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.822] REKEY WORKER: batched 2 files 54.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.822] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.822] REKEY WORKER: batched 2 files 52.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.822] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.823] REKEY WORKER: batched 2 files 51.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.823] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.823] REKEY WORKER: batched 2 files 50.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.823] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.823] REKEY WORKER: batched 2 files 52.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.823] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.849] REKEY WORKER: batched 2 files 50.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.849] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.849] REKEY WORKER: batched 2 files 51.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.849] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.849] REKEY WORKER: batched 2 files 52.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.849] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.849] REKEY WORKER: batched 2 files 52.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.849] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.850] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.850] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.850] REKEY WORKER: batched 2 files 52.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.850] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.850] REKEY WORKER: batched 2 files 47.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.850] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.850] REKEY WORKER: batched 2 files 54.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.850] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.851] REKEY WORKER: batched 2 files 52.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.851] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.851] REKEY WORKER: batched 2 files 52.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.851] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.851] REKEY WORKER: batched 2 files 52.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.851] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.851] REKEY WORKER: batched 2 files 50.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.851] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.852] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.852] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.852] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.852] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.852] REKEY WORKER: batched 2 files 55.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.852] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.852] REKEY WORKER: batched 2 files 50.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.852] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.853] REKEY WORKER: batched 2 files 50.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.853] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.853] REKEY WORKER: batched 2 files 52.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.853] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.853] REKEY WORKER: batched 2 files 51.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.853] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.853] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.853] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.854] REKEY WORKER: batched 2 files 48.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.854] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.868] REKEY WORKER: batched 2 files 52.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.868] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.869] REKEY WORKER: batched 2 files 54.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.869] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.869] REKEY WORKER: batched 2 files 51.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.869] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.869] REKEY WORKER: batched 2 files 53.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.869] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.870] REKEY WORKER: batched 2 files 52.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.870] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.870] REKEY WORKER: batched 2 files 53.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.870] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.870] REKEY WORKER: batched 2 files 53.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.870] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.870] REKEY WORKER: batched 2 files 50.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.870] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.871] REKEY WORKER: batched 2 files 51.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.871] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.871] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.871] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.871] REKEY WORKER: batched 2 files 52.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.871] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.871] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.871] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.872] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.872] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.872] REKEY WORKER: batched 2 files 53.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.872] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.872] REKEY WORKER: batched 2 files 50.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.872] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.872] REKEY WORKER: batched 2 files 48.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.872] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.873] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.873] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.873] REKEY WORKER: batched 2 files 54.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.873] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.873] REKEY WORKER: batched 2 files 52.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.873] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.873] REKEY WORKER: batched 2 files 51.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.873] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.874] REKEY WORKER: batched 2 files 55.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.874] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.874] REKEY WORKER: batched 2 files 50.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.874] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.874] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.874] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.874] REKEY WORKER: batched 2 files 52.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.874] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.875] REKEY WORKER: batched 2 files 52.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.875] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.875] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.875] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.875] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.875] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.875] REKEY WORKER: batched 2 files 53.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.875] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.876] REKEY WORKER: batched 2 files 53.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.876] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.876] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.876] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.876] REKEY WORKER: batched 2 files 50.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.876] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.877] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.877] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.877] REKEY WORKER: batched 2 files 52.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.877] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.877] REKEY WORKER: batched 2 files 54.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.877] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.877] REKEY WORKER: batched 2 files 50.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.877] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.878] REKEY WORKER: batched 2 files 53.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.878] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.878] REKEY WORKER: batched 2 files 50.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.878] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.878] REKEY WORKER: batched 2 files 53.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.878] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.878] REKEY WORKER: batched 2 files 52.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.878] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.879] REKEY WORKER: batched 2 files 52.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.879] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.879] REKEY WORKER: batched 2 files 52.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.879] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.879] REKEY WORKER: batched 2 files 52.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.879] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.879] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.879] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.909] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.909] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.909] REKEY WORKER: batched 2 files 53.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.909] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.909] REKEY WORKER: batched 2 files 50.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.909] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.909] REKEY WORKER: batched 2 files 52.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.909] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.910] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.910] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.910] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.910] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.910] REKEY WORKER: batched 2 files 52.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.910] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.910] REKEY WORKER: batched 2 files 50.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.910] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.911] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.911] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.911] REKEY WORKER: batched 2 files 51.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.911] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.911] REKEY WORKER: batched 2 files 52.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.911] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.911] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.911] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.912] REKEY WORKER: batched 2 files 50.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.912] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.912] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.912] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.912] REKEY WORKER: batched 2 files 52.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.912] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.912] REKEY WORKER: batched 2 files 50.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.912] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.913] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.913] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.913] REKEY WORKER: batched 2 files 51.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.913] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.913] REKEY WORKER: batched 2 files 50.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.913] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.913] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.913] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.914] REKEY WORKER: batched 2 files 49.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.914] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.914] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.914] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.914] REKEY WORKER: batched 2 files 52.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.914] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.914] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.914] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.915] REKEY WORKER: batched 2 files 52.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.915] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.915] REKEY WORKER: batched 2 files 52.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.915] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.915] REKEY WORKER: batched 2 files 50.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.915] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.916] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.916] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.916] REKEY WORKER: batched 2 files 52.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.916] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.916] REKEY WORKER: batched 2 files 52.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.916] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.916] REKEY WORKER: batched 2 files 58.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.916] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.917] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.917] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.917] REKEY WORKER: batched 2 files 50.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.917] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.917] REKEY WORKER: batched 2 files 52.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.917] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.917] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.917] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.918] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.918] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.918] REKEY WORKER: batched 2 files 53.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.918] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.918] REKEY WORKER: batched 2 files 54.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.918] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.918] REKEY WORKER: batched 2 files 52.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.918] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.919] REKEY WORKER: batched 2 files 52.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.919] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.919] REKEY WORKER: batched 2 files 52.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.919] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.919] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.919] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.919] REKEY WORKER: batched 2 files 52.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.919] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.920] REKEY WORKER: batched 2 files 52.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.920] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.920] REKEY WORKER: batched 2 files 49.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.920] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.920] REKEY WORKER: batched 2 files 57.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.920] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.921] REKEY WORKER: batched 2 files 52.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.921] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.921] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.921] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.921] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.921] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.921] REKEY WORKER: batched 2 files 48.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.921] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.922] REKEY WORKER: batched 2 files 52.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.922] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.922] REKEY WORKER: batched 2 files 52.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.922] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.922] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.922] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.923] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.923] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.923] REKEY WORKER: batched 2 files 51.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.923] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.923] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.923] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.923] REKEY WORKER: batched 2 files 52.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.923] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.924] REKEY WORKER: batched 2 files 52.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.924] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.924] REKEY WORKER: batched 2 files 53.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.924] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.924] REKEY WORKER: batched 2 files 52.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.924] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.924] REKEY WORKER: batched 2 files 50.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.924] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.925] REKEY WORKER: batched 2 files 52.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.925] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.925] REKEY WORKER: batched 2 files 55.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.925] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.925] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.925] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.925] REKEY WORKER: batched 2 files 52.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.925] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.926] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.926] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.926] REKEY WORKER: batched 2 files 50.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.926] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.926] REKEY WORKER: batched 2 files 51.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.926] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.926] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.926] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.927] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.927] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.927] REKEY WORKER: batched 2 files 52.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.927] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.927] REKEY WORKER: batched 2 files 52.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.927] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.927] REKEY WORKER: batched 2 files 52.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.927] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.928] REKEY WORKER: batched 2 files 53.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.928] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.928] REKEY WORKER: batched 2 files 52.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.928] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.928] REKEY WORKER: batched 2 files 52.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.928] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.928] REKEY WORKER: batched 2 files 54.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.928] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.929] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.929] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.929] REKEY WORKER: batched 2 files 52.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.929] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.929] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.929] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.929] REKEY WORKER: batched 2 files 53.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.929] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.930] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.930] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.930] REKEY WORKER: batched 2 files 53.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.930] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.930] REKEY WORKER: batched 2 files 49.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.930] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.931] REKEY WORKER: batched 2 files 50.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.931] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.944] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.944] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.945] REKEY WORKER: batched 2 files 52.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.945] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.945] REKEY WORKER: batched 2 files 49.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.945] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.945] REKEY WORKER: batched 2 files 51.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.945] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.946] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.946] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.946] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.946] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.946] REKEY WORKER: batched 2 files 51.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.946] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.946] REKEY WORKER: batched 2 files 51.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.946] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.947] REKEY WORKER: batched 2 files 52.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.947] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.947] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.947] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.947] REKEY WORKER: batched 2 files 52.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.947] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.947] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.947] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.948] REKEY WORKER: batched 2 files 50.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.948] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.948] REKEY WORKER: batched 2 files 52.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.948] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.948] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.948] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.948] REKEY WORKER: batched 2 files 52.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.948] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.949] REKEY WORKER: batched 2 files 50.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.949] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.949] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.949] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.949] REKEY WORKER: batched 2 files 52.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.949] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.949] REKEY WORKER: batched 2 files 52.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.949] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.950] REKEY WORKER: batched 2 files 48.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.950] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.950] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.950] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.950] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.950] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.950] REKEY WORKER: batched 2 files 51.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.950] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.951] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.951] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.951] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.951] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.951] REKEY WORKER: batched 2 files 52.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.951] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.951] REKEY WORKER: batched 2 files 52.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.952] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.952] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.952] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.952] REKEY WORKER: batched 2 files 54.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.952] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.952] REKEY WORKER: batched 2 files 51.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.952] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.953] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.953] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.953] REKEY WORKER: batched 2 files 51.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.953] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.953] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.953] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.953] REKEY WORKER: batched 2 files 50.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.953] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.954] REKEY WORKER: batched 2 files 49.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.954] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.954] REKEY WORKER: batched 2 files 47.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.954] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.954] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.954] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.954] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.954] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.955] REKEY WORKER: batched 2 files 52.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.955] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.955] REKEY WORKER: batched 2 files 52.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.955] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.955] REKEY WORKER: batched 2 files 50.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.955] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.955] REKEY WORKER: batched 2 files 53.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.955] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.956] REKEY WORKER: batched 2 files 51.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.956] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.956] REKEY WORKER: batched 2 files 50.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.956] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.956] REKEY WORKER: batched 2 files 52.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.956] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.957] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.957] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.957] REKEY WORKER: batched 2 files 54.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.957] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.957] REKEY WORKER: batched 2 files 47.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.957] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.957] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.957] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.958] REKEY WORKER: batched 2 files 52.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.958] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.958] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.958] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.958] REKEY WORKER: batched 2 files 53.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.958] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.958] REKEY WORKER: batched 2 files 52.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.958] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.959] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.959] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.959] REKEY WORKER: batched 2 files 50.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.959] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.959] REKEY WORKER: batched 2 files 51.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.959] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.960] REKEY WORKER: batched 2 files 52.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.960] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.960] REKEY WORKER: batched 2 files 50.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.960] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.960] REKEY WORKER: batched 2 files 48.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.960] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.960] REKEY WORKER: batched 2 files 47.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.960] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.961] REKEY WORKER: batched 2 files 52.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.961] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.961] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.961] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.961] REKEY WORKER: batched 2 files 52.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.961] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.961] REKEY WORKER: batched 2 files 52.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.961] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.962] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.962] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.962] REKEY WORKER: batched 2 files 53.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.962] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.962] REKEY WORKER: batched 2 files 50.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.962] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.962] REKEY WORKER: batched 2 files 50.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.962] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.963] REKEY WORKER: batched 2 files 51.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.963] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.963] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.963] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.963] REKEY WORKER: batched 2 files 52.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.963] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.963] REKEY WORKER: batched 2 files 51.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.963] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.964] REKEY WORKER: batched 2 files 52.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.964] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.964] REKEY WORKER: batched 2 files 52.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.964] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.964] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.964] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.964] REKEY WORKER: batched 2 files 48.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.964] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.965] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.965] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.965] REKEY WORKER: batched 2 files 51.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.965] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.966] REKEY WORKER: batched 2 files 52.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.966] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.966] REKEY WORKER: batched 2 files 50.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.966] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.966] REKEY WORKER: batched 2 files 51.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.966] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.966] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.966] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.967] REKEY WORKER: batched 2 files 50.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.967] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.967] REKEY WORKER: batched 2 files 48.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.967] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.967] REKEY WORKER: batched 2 files 49.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.967] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.967] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.967] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.968] REKEY WORKER: batched 2 files 51.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.968] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.968] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.968] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.968] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.968] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.969] REKEY WORKER: batched 2 files 49.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.969] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.969] REKEY WORKER: batched 2 files 53.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.969] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.969] REKEY WORKER: batched 2 files 52.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.969] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.969] REKEY WORKER: batched 2 files 50.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.969] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.970] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.970] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.970] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.970] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.970] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.970] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.970] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.970] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.971] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.971] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.971] REKEY WORKER: batched 2 files 52.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.971] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.971] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.971] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.971] REKEY WORKER: batched 2 files 50.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.971] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.972] REKEY WORKER: batched 2 files 47.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.972] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.972] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.972] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.972] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.972] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.973] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.973] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.973] REKEY WORKER: batched 2 files 48.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.973] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.973] REKEY WORKER: batched 2 files 53.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.973] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.973] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.973] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.974] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.974] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.974] REKEY WORKER: batched 2 files 48.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.974] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.974] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.974] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.974] REKEY WORKER: batched 2 files 52.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.974] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.975] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.975] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.975] REKEY WORKER: batched 2 files 48.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.975] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.975] REKEY WORKER: batched 2 files 52.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.975] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.975] REKEY WORKER: batched 2 files 52.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.975] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.976] REKEY WORKER: batched 2 files 50.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.976] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.976] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.976] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.976] REKEY WORKER: batched 2 files 51.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.976] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.977] REKEY WORKER: batched 2 files 50.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.977] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.977] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.977] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.977] REKEY WORKER: batched 2 files 48.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.977] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.977] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.977] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.978] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.978] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.978] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.978] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.978] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.978] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.978] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.978] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.979] REKEY WORKER: batched 2 files 51.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.979] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.979] REKEY WORKER: batched 2 files 50.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.979] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.979] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.979] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.979] REKEY WORKER: batched 2 files 50.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.979] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.980] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.980] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.980] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.980] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.980] REKEY WORKER: batched 2 files 50.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.980] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.981] REKEY WORKER: batched 2 files 49.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.981] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.981] REKEY WORKER: batched 2 files 50.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.981] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.981] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.981] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.981] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.981] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.982] REKEY WORKER: batched 2 files 53.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.982] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.982] REKEY WORKER: batched 2 files 50.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.982] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.982] REKEY WORKER: batched 2 files 52.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.982] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.982] REKEY WORKER: batched 2 files 48.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.982] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.983] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.983] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.983] REKEY WORKER: batched 2 files 54.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.983] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.983] REKEY WORKER: batched 2 files 52.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.983] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.983] REKEY WORKER: batched 2 files 47.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.983] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.984] REKEY WORKER: batched 2 files 48.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.984] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.984] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.984] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.984] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.984] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.985] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.985] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.985] REKEY WORKER: batched 2 files 50.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.985] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.985] REKEY WORKER: batched 2 files 50.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.985] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.985] REKEY WORKER: batched 2 files 49.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.985] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.986] REKEY WORKER: batched 2 files 50.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.986] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.986] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.986] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.986] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.986] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.986] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.986] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.987] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.987] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.987] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.987] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.987] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.987] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.987] REKEY WORKER: batched 2 files 52.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.987] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.988] REKEY WORKER: batched 2 files 50.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.988] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.988] REKEY WORKER: batched 2 files 50.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.988] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.988] REKEY WORKER: batched 2 files 52.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.988] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.989] REKEY WORKER: batched 2 files 49.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.989] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.989] REKEY WORKER: batched 2 files 50.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.989] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.989] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.989] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.989] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.989] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.990] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.990] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:16.990] REKEY WORKER: batched 2 files 47.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:16.990] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.013] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.013] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.013] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.013] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.013] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.013] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.014] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.014] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.014] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.014] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.014] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.014] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.014] REKEY WORKER: batched 2 files 48.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.014] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.015] REKEY WORKER: batched 2 files 49.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.015] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.015] REKEY WORKER: batched 2 files 49.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.015] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.015] REKEY WORKER: batched 2 files 49.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.015] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.016] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.016] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.016] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.016] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.016] REKEY WORKER: batched 2 files 50.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.016] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.016] REKEY WORKER: batched 2 files 55.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.016] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.017] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.017] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.017] REKEY WORKER: batched 2 files 50.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.017] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.017] REKEY WORKER: batched 2 files 54.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.017] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.017] REKEY WORKER: batched 2 files 47.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.017] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.018] REKEY WORKER: batched 2 files 49.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.018] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.018] REKEY WORKER: batched 2 files 50.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.018] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.018] REKEY WORKER: batched 2 files 51.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.018] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.019] REKEY WORKER: batched 2 files 50.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.019] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.019] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.019] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.019] REKEY WORKER: batched 2 files 47.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.019] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.019] REKEY WORKER: batched 2 files 49.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.019] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.020] REKEY WORKER: batched 2 files 50.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.020] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.020] REKEY WORKER: batched 2 files 50.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.020] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.020] REKEY WORKER: batched 2 files 47.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.020] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.020] REKEY WORKER: batched 2 files 48.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.020] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.021] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.021] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.021] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.021] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.021] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.021] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.022] REKEY WORKER: batched 2 files 50.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.022] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.022] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.022] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.022] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.022] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.022] REKEY WORKER: batched 2 files 49.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.022] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.023] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.023] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.023] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.023] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.023] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.023] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.023] REKEY WORKER: batched 2 files 48.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.023] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.024] REKEY WORKER: batched 2 files 50.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.024] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.024] REKEY WORKER: batched 2 files 48.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.024] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.024] REKEY WORKER: batched 2 files 49.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.024] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.024] REKEY WORKER: batched 2 files 50.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.024] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.025] REKEY WORKER: batched 2 files 48.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.025] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.025] REKEY WORKER: batched 2 files 48.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.025] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.025] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.025] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.026] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.026] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.026] REKEY WORKER: batched 2 files 49.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.026] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.026] REKEY WORKER: batched 2 files 48.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.026] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.026] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.026] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.027] REKEY WORKER: batched 2 files 50.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.027] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.027] REKEY WORKER: batched 2 files 49.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.027] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.027] REKEY WORKER: batched 2 files 52.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.027] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.028] REKEY WORKER: batched 2 files 47.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.028] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.028] REKEY WORKER: batched 2 files 47.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.028] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.028] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.028] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.028] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.028] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.029] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.029] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.029] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.029] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.029] REKEY WORKER: batched 2 files 51.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.029] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.029] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.029] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.030] REKEY WORKER: batched 2 files 47.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.030] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.030] REKEY WORKER: batched 2 files 50.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.030] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.030] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.030] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.031] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.031] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.031] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.031] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.031] REKEY WORKER: batched 2 files 47.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.031] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.031] REKEY WORKER: batched 2 files 47.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.031] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.032] REKEY WORKER: batched 2 files 52.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.032] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.032] REKEY WORKER: batched 2 files 49.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.032] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.032] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.032] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.033] REKEY WORKER: batched 2 files 48.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.033] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.033] REKEY WORKER: batched 2 files 50.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.033] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.033] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.033] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.033] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.033] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.034] REKEY WORKER: batched 2 files 51.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.034] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.034] REKEY WORKER: batched 2 files 51.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.034] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.034] REKEY WORKER: batched 2 files 50.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.034] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.035] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.035] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.035] REKEY WORKER: batched 2 files 51.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.035] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.035] REKEY WORKER: batched 2 files 50.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.035] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.035] REKEY WORKER: batched 2 files 52.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.035] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.036] REKEY WORKER: batched 2 files 48.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.036] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.036] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.036] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.036] REKEY WORKER: batched 2 files 48.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.036] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.036] REKEY WORKER: batched 2 files 48.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.036] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.037] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.037] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.037] REKEY WORKER: batched 2 files 50.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.037] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.037] REKEY WORKER: batched 2 files 52.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.037] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.038] REKEY WORKER: batched 2 files 53.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.038] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.038] REKEY WORKER: batched 2 files 52.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.038] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.038] REKEY WORKER: batched 2 files 51.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.038] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.038] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.038] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.039] REKEY WORKER: batched 2 files 52.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.039] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.039] REKEY WORKER: batched 2 files 49.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.039] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.039] REKEY WORKER: batched 2 files 50.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.039] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.040] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.040] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.040] REKEY WORKER: batched 2 files 52.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.040] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.040] REKEY WORKER: batched 2 files 53.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.040] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.040] REKEY WORKER: batched 2 files 52.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.040] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.041] REKEY WORKER: batched 2 files 48.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.041] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.041] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.041] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.041] REKEY WORKER: batched 2 files 52.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.041] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.042] REKEY WORKER: batched 2 files 48.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.042] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.042] REKEY WORKER: batched 2 files 49.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.042] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.042] REKEY WORKER: batched 2 files 49.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.042] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.042] REKEY WORKER: batched 2 files 49.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.042] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.043] REKEY WORKER: batched 2 files 51.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.043] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.043] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.043] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.043] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.043] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.044] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.044] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.044] REKEY WORKER: batched 2 files 47.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.044] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.044] REKEY WORKER: batched 2 files 48.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.044] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.044] REKEY WORKER: batched 2 files 58.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.044] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.045] REKEY WORKER: batched 2 files 51.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.045] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.045] REKEY WORKER: batched 2 files 47.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.045] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.046] REKEY WORKER: batched 2 files 53.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.046] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.046] REKEY WORKER: batched 2 files 49.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.046] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.046] REKEY WORKER: batched 2 files 50.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.046] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.046] REKEY WORKER: batched 2 files 49.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.046] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.047] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.047] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.047] REKEY WORKER: batched 2 files 49.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.047] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.047] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.047] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.048] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.048] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.048] REKEY WORKER: batched 2 files 52.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.048] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.048] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.048] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.048] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.048] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.049] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.049] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.049] REKEY WORKER: batched 2 files 49.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.049] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.049] REKEY WORKER: batched 2 files 50.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.049] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.049] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.049] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.050] REKEY WORKER: batched 2 files 49.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.050] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.050] REKEY WORKER: batched 2 files 52.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.050] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.050] REKEY WORKER: batched 2 files 50.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.050] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.051] REKEY WORKER: batched 2 files 49.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.051] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.051] REKEY WORKER: batched 2 files 50.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.051] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.051] REKEY WORKER: batched 2 files 49.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.051] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.051] REKEY WORKER: batched 2 files 50.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.051] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.052] REKEY WORKER: batched 2 files 48.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.052] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.052] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.052] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.052] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.052] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.053] REKEY WORKER: batched 2 files 49.1µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.053] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.053] REKEY WORKER: batched 2 files 49.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.053] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.053] REKEY WORKER: batched 2 files 51.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.053] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.053] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.053] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.054] REKEY WORKER: batched 2 files 52.2µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.054] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.054] REKEY WORKER: batched 2 files 51.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.054] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.054] REKEY WORKER: batched 2 files 47.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.054] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.055] REKEY WORKER: batched 2 files 54.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.055] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.055] REKEY WORKER: batched 2 files 50.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.055] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.055] REKEY WORKER: batched 2 files 50.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.055] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.055] REKEY WORKER: batched 2 files 48.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.055] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.056] REKEY WORKER: batched 2 files 49.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.056] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.056] REKEY WORKER: batched 2 files 51.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.056] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.056] REKEY WORKER: batched 2 files 51.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.056] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.056] REKEY WORKER: batched 2 files 49.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.057] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.057] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.057] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.057] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.057] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.057] REKEY WORKER: batched 2 files 49.4µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.057] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.058] REKEY WORKER: batched 2 files 48.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.058] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.058] REKEY WORKER: batched 2 files 48.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.058] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.058] REKEY WORKER: batched 2 files 50.5µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.058] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.059] REKEY WORKER: batched 2 files 49.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.059] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.059] REKEY WORKER: batched 2 files 47.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.059] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.059] REKEY WORKER: batched 2 files 51.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.059] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.059] REKEY WORKER: batched 2 files 53.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.059] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.060] REKEY WORKER: batched 2 files 48.3µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.060] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.060] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.060] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.060] REKEY WORKER: batched 2 files 48.6µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.060] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.061] REKEY WORKER: batched 2 files 49.8µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.061] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:17.061] REKEY WORKER: batched 2 files 48.9µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 12:54:17.061] REKEY WORKER DETAIL: work_bytes=2240 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 12:54:21.174] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.174] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.174] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.174] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.174] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.175] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.176] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.177] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.178] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.179] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.180] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.181] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.182] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.183] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.184] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.185] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.186] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.187] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.188] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.189] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.190] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.191] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.192] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.193] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.194] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 12:54:21.920] Shutting down PQC-FUSE filesystem...
+[PQC-FUSE 2026-07-02 12:54:21.921] PQC background rekey worker stopped
+[PQC-FUSE 2026-07-02 12:54:21.921] Rekey queue stats: accepted=1024 duplicate=0 invalid_fd=0 queue_full=0
+[PQC-FUSE 2026-07-02 12:54:21.921] Scheduler stats: submitted=1535 cpu=1535 gpu=0 bytes_cpu=2093056 bytes_gpu=0 migration_ns=0
+[PQC-FUSE 2026-07-02 12:54:21.921] Durability sync stats: fdatasync=0 failures=0 total_ns=0 fsync=0 failures=0 total_ns=0 syncfs=0 failures=0 total_ns=0 user_file=0 data_sidecar=0 journal_sidecar=0 epoch_log=0 anchor_file=0 marker_metadata=0 keyring_metadata=0 parent_dir=0 other=0
+[PQC-FUSE 2026-07-02 12:54:21.921] Durability mounted-operation sync stats: fdatasync=0 failures=0 total_ns=0 fsync=0 failures=0 total_ns=0 syncfs=0 failures=0 total_ns=0 user_file=0 data_sidecar=0 journal_sidecar=0 epoch_log=0 anchor_file=0 marker_metadata=0 keyring_metadata=0 parent_dir=0 other=0
+[PQC] Admission stats: total=0, gpu=0, cpu=0, ai_exhausted=0, deadline=0, size_small=0, stale=0

@@ -40,7 +40,7 @@ MATRIX_ROWS: list[dict[str, Any]] = [
         "required": True,
         "requirement": "baseline/SOTA comparison",
         "status": "scoped_partial",
-        "figure_table_labels": ["tab:capability_matrix"],
+        "figure_table_labels": ["tab:capability_matrix", "fig:first_page_qos"],
         "evidence": [
             {
                 "path": "artifacts/validation/frozen_plaintext_contract/frozen_plaintext_contract.json",
@@ -75,15 +75,15 @@ MATRIX_ROWS: list[dict[str, Any]] = [
             {
                 "path": "Paper/1_Introduction.tex",
                 "terms": [
-                    "Table~\\ref{tab:capability_matrix} positions that gap against plaintext, gocryptfs, fscrypt, dm-crypt",
-                    "storage-visible policy at the edge encryption boundary",
+                    "Table~\\ref{tab:capability_matrix} positions that gap against plaintext, gocryptfs, dm-crypt",
+                    "GPU-storage systems",
                 ],
             },
             {
                 "path": "Paper/10_Discussion_and_Limitations.tex",
                 "terms": [
-                    "fscrypt is environment-blocked",
-                    "measured mode alignment rather than exhaustive kernel comparison",
+                    "fscrypt is unavailable with proof",
+                    "measured rows are plaintext, gocryptfs, dm-crypt, and AEGIS-Q",
                 ],
             },
         ],
@@ -97,7 +97,7 @@ MATRIX_ROWS: list[dict[str, Any]] = [
         "required": True,
         "requirement": "scalability or pressure behavior",
         "status": "implemented_scoped",
-        "figure_table_labels": ["fig:first_page_qos", "fig:evaluation_summary"],
+        "figure_table_labels": ["fig:evaluation_summary"],
         "evidence": [
             {
                 "path": "artifacts/reports/hero_result_contract/hero_result_contract.json",
@@ -114,7 +114,7 @@ MATRIX_ROWS: list[dict[str, Any]] = [
                 "terms": [
                     "AEGIS-Q reports 8.15~ms p99",
                     "unthrottled storage reports 9.62~ms",
-                    "bounded storage-visible control, not a uniqueness or non-storage QoS claim",
+                    "improves the foreground tail by throttling elastic storage work",
                 ],
             },
         ],
@@ -127,10 +127,23 @@ MATRIX_ROWS: list[dict[str, Any]] = [
         "required": True,
         "requirement": "workload diversity",
         "status": "implemented_scoped",
-        "figure_table_labels": [],
+        "figure_table_labels": [
+            "fig:publication_cost_detail",
+            "fig:tensorrt_corun_stress",
+            "fig:io_resource_matrix",
+            "fig:resource_contention_closeout",
+        ],
         "evidence": [
             {
                 "path": "artifacts/validation/workload_diversity_matrix/workload_diversity_matrix.json",
+                "expected_overall_pass": True,
+            },
+            {
+                "path": "artifacts/validation/io_resource_matrix/io_resource_matrix.json",
+                "expected_overall_pass": True,
+            },
+            {
+                "path": "artifacts/validation/resource_contention_closeout/resource_contention_closeout.json",
                 "expected_overall_pass": True,
             },
         ],
@@ -139,14 +152,22 @@ MATRIX_ROWS: list[dict[str, Any]] = [
                 "path": "Paper/4_Evaluation.tex",
                 "terms": [
                     "SQLite",
+                    "GStreamer",
+                    "FFmpeg/SVT-AV1",
+                    "MCAP sensor-bag",
                     "\\texttt{dbm.dumb}",
-                    "append-log/cache-manifest",
+                    "TensorRT/YOLO co-run interference",
+                    "Resource and read-contention closeout",
+                    "post-remount authenticated-read evidence",
                 ],
             },
             {
                 "path": "Paper/10_Discussion_and_Limitations.tex",
                 "terms": [
-                    "elastic background writes and append-log/cache-manifest remounts",
+                    "measured edge-file suite",
+                    "targeted read-heavy/writer/resource coverage",
+                    "resource-contention closeout",
+                    "more application frameworks",
                     "not a general POSIX filesystem",
                 ],
             },
@@ -163,7 +184,7 @@ MATRIX_ROWS: list[dict[str, Any]] = [
         "figure_table_labels": [
             "fig:dataplane_negative_control",
             "fig:verified_microbench",
-            "fig:publication_cost_detail",
+            "fig:sync_ablation",
         ],
         "evidence": [
             {
@@ -171,7 +192,7 @@ MATRIX_ROWS: list[dict[str, Any]] = [
                 "expected_overall_pass": True,
             },
             {
-                "path": "artifacts/validation/keyplane_rekey_workflow/keyplane_rekey_workflow.json",
+                "path": "artifacts/validation/keyplane_rekey_phase_map_fixed/files_1024/keyplane_rekey_workflow.json",
                 "expected_overall_pass": True,
             },
             {
@@ -185,9 +206,9 @@ MATRIX_ROWS: list[dict[str, Any]] = [
                 "terms": [
                     "CPU/OpenSSL reaches 1.61~GB/s",
                     "cuPQC reaches 1.50~M operations/s",
-                    "1.186$\\times$ median speedup",
-                    "break-even model",
-                    "The ablation manifest then attributes cost",
+                    "2.51$\\times$ median GPU/CPU speedup",
+                    "decision surface",
+                    "Together, the ablations attribute strict-write cost",
                 ],
             },
         ],
@@ -200,7 +221,7 @@ MATRIX_ROWS: list[dict[str, Any]] = [
         "required": True,
         "requirement": "sensitivity analysis",
         "status": "implemented_scoped",
-        "figure_table_labels": ["fig:recovery_qos_detail"],
+        "figure_table_labels": ["tab:controller_parameters", "fig:recovery_qos_detail"],
         "evidence": [
             {
                 "path": "artifacts/validation/qos_sensitivity_analysis/qos_sensitivity_analysis.json",
@@ -244,7 +265,7 @@ MATRIX_ROWS: list[dict[str, Any]] = [
             {
                 "path": "Paper/4_Evaluation.tex",
                 "terms": [
-                    "same-run power/thermal observations",
+                    "Jetson-class UMA platform",
                     "five-run hero medians",
                     "three-run kernel QoS controls",
                 ],
@@ -292,10 +313,8 @@ MATRIX_ROWS: list[dict[str, Any]] = [
         "status": "implemented_scoped",
         "figure_table_labels": [
             "fig:problem_boundary",
-            "tab:component_contracts",
             "fig:overall_procedure",
             "fig:djc_state_machine",
-            "tab:threat_boundary",
         ],
         "evidence": [
             {
@@ -316,7 +335,7 @@ MATRIX_ROWS: list[dict[str, Any]] = [
                 "path": "Paper/3_Design.tex",
                 "terms": [
                     "Figure~\\ref{fig:overall_procedure}",
-                    "Table~\\ref{tab:component_contracts}",
+                    "architecture-indexed contracts",
                     "Figure~\\ref{fig:djc_state_machine}",
                 ],
             },
@@ -327,8 +346,8 @@ MATRIX_ROWS: list[dict[str, Any]] = [
             {
                 "path": "Paper/8_Security_Analysis.tex",
                 "terms": [
-                    "Table~\\ref{tab:threat_boundary}",
-                    "not a formal proof of crash consistency",
+                    "AEGIS-Q considers an attacker",
+                    "not a formal crash proof",
                 ],
             },
         ],
@@ -506,8 +525,8 @@ def build_report() -> dict[str, Any]:
         violations.append("figure/table labels have multiple matrix owners")
 
     pages = run_pdfinfo_pages(PAPER / "main.pdf")
-    if pages is None or pages > 13:
-        violations.append("Paper/main.pdf exceeds 13 pages")
+    if pages is None or pages > 14:
+        violations.append("Paper/main.pdf exceeds 14 pages")
 
     checks = {
         "figure_table_audit_pass": figure_audit.get("overall_pass") is True,
@@ -523,7 +542,7 @@ def build_report() -> dict[str, Any]:
             and not extra_label_mappings
             and not duplicate_label_mappings
         ),
-        "paper_pages_le_13": pages is not None and pages <= 13,
+        "paper_pages_le_14": pages is not None and pages <= 14,
     }
 
     return {

@@ -3,60 +3,239 @@
     {
       "client_write_fsync_latency_ns": {
         "count": 5,
-        "max_ns": 1363463,
-        "mean_ns": 1205662.8,
-        "min_ns": 1086213,
-        "p50_ns": 1174694.0,
-        "p95_ns": 1342579.5999999999,
-        "p999_ns": 1363045.332,
-        "p99_ns": 1359286.32
+        "max_ns": 2708213,
+        "mean_ns": 2451172.2,
+        "min_ns": 2311602,
+        "p50_ns": 2398685.0,
+        "p95_ns": 2655140.8,
+        "p999_ns": 2707151.556,
+        "p99_ns": 2697598.56
       },
       "error": null,
       "label": "strict",
+      "lock_profile": {
+        "event_count": 294,
+        "exists": true,
+        "hot_locks": {
+          "admission_state_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 1024,
+            "order_violations": 0,
+            "samples": 1,
+            "wait_p99_le_ns": 128
+          },
+          "admission_trace_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 8192,
+            "order_violations": 0,
+            "samples": 3,
+            "wait_p99_le_ns": 256
+          },
+          "anchor_epoch_record_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 32768,
+            "order_violations": 0,
+            "samples": 6,
+            "wait_p99_le_ns": 256
+          },
+          "anchor_lifecycle_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 65536,
+            "order_violations": 0,
+            "samples": 4,
+            "wait_p99_le_ns": 512
+          },
+          "anchor_pending_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 0,
+            "order_violations": 0,
+            "samples": 0,
+            "wait_p99_le_ns": 0
+          },
+          "anchor_worker_lock": {
+            "cond_wait_p99_le_ns": 134217728,
+            "cond_wait_samples": 13,
+            "hold_p99_le_ns": 32768,
+            "order_violations": 0,
+            "samples": 44,
+            "wait_p99_le_ns": 512
+          },
+          "commit_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 524288,
+            "order_violations": 0,
+            "samples": 66,
+            "wait_p99_le_ns": 512
+          },
+          "committed_map_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 4096,
+            "order_violations": 0,
+            "samples": 25,
+            "wait_p99_le_ns": 2048
+          },
+          "epoch_barrier_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 0,
+            "order_violations": 0,
+            "samples": 0,
+            "wait_p99_le_ns": 0
+          },
+          "fault_cutpoint_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 0,
+            "order_violations": 0,
+            "samples": 0,
+            "wait_p99_le_ns": 0
+          },
+          "fd_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 65536,
+            "order_violations": 0,
+            "samples": 66,
+            "wait_p99_le_ns": 32768
+          },
+          "file_anchor_commit_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 1024,
+            "order_violations": 0,
+            "samples": 12,
+            "wait_p99_le_ns": 256
+          },
+          "file_state_table_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 1024,
+            "order_violations": 0,
+            "samples": 12,
+            "wait_p99_le_ns": 512
+          },
+          "parallel_runtime_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 256,
+            "order_violations": 0,
+            "samples": 1,
+            "wait_p99_le_ns": 256
+          },
+          "parallel_shard_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 0,
+            "order_violations": 0,
+            "samples": 0,
+            "wait_p99_le_ns": 0
+          },
+          "qos_gpu_load_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 0,
+            "order_violations": 0,
+            "samples": 0,
+            "wait_p99_le_ns": 0
+          },
+          "qos_throttle_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 0,
+            "order_violations": 0,
+            "samples": 0,
+            "wait_p99_le_ns": 0
+          },
+          "rekey_lifecycle_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 128,
+            "order_violations": 0,
+            "samples": 1,
+            "wait_p99_le_ns": 128
+          },
+          "rekey_queue_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 128,
+            "order_violations": 0,
+            "samples": 1,
+            "wait_p99_le_ns": 256
+          },
+          "scheduler_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 256,
+            "order_violations": 0,
+            "samples": 3,
+            "wait_p99_le_ns": 128
+          },
+          "trace_sink_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 32768,
+            "order_violations": 0,
+            "samples": 11,
+            "wait_p99_le_ns": 2048
+          }
+        },
+        "lock_hold_count": 243,
+        "lock_order_violations": 0,
+        "malformed_line_count": 0,
+        "path": "artifacts/validation/publication_protocol_fault_matrix/comparison_strict/lock_profile.jsonl",
+        "summary_count": 21
+      },
       "measured_ops": [
         {
           "matches": true,
           "op_index": 1,
-          "path": "/tmp/aegisq_strict_mnt_p4ek7lod/op_001.dat",
+          "path": "/tmp/aegisq_strict_mnt_kpspct0c/op_001.dat",
           "payload_len": 16384,
-          "read_ns": 74407,
-          "write_fsync_ns": 1363463,
+          "read_ns": 114250,
+          "write_fsync_ns": 2442852,
           "written": 16384
         },
         {
           "matches": true,
           "op_index": 2,
-          "path": "/tmp/aegisq_strict_mnt_p4ek7lod/op_002.dat",
+          "path": "/tmp/aegisq_strict_mnt_kpspct0c/op_002.dat",
           "payload_len": 16384,
-          "read_ns": 98139,
-          "write_fsync_ns": 1259046,
+          "read_ns": 75926,
+          "write_fsync_ns": 2311602,
           "written": 16384
         },
         {
           "matches": true,
           "op_index": 3,
-          "path": "/tmp/aegisq_strict_mnt_p4ek7lod/op_003.dat",
+          "path": "/tmp/aegisq_strict_mnt_kpspct0c/op_003.dat",
           "payload_len": 16384,
-          "read_ns": 63148,
-          "write_fsync_ns": 1174694,
+          "read_ns": 347935,
+          "write_fsync_ns": 2394509,
           "written": 16384
         },
         {
           "matches": true,
           "op_index": 4,
-          "path": "/tmp/aegisq_strict_mnt_p4ek7lod/op_004.dat",
+          "path": "/tmp/aegisq_strict_mnt_kpspct0c/op_004.dat",
           "payload_len": 16384,
-          "read_ns": 74435,
-          "write_fsync_ns": 1086213,
+          "read_ns": 72213,
+          "write_fsync_ns": 2708213,
           "written": 16384
         },
         {
           "matches": true,
           "op_index": 5,
-          "path": "/tmp/aegisq_strict_mnt_p4ek7lod/op_005.dat",
+          "path": "/tmp/aegisq_strict_mnt_kpspct0c/op_005.dat",
           "payload_len": 16384,
-          "read_ns": 70277,
-          "write_fsync_ns": 1144898,
+          "read_ns": 103204,
+          "write_fsync_ns": 2398685,
           "written": 16384
         }
       ],
@@ -64,7 +243,7 @@
         {
           "block_count": 4,
           "data_fsync_count": 1,
-          "elapsed_ns": 789093,
+          "elapsed_ns": 737787,
           "epoch_log_fsync_count": 0,
           "event": "publication_dispatch",
           "journal_fsync_count": 1,
@@ -76,7 +255,7 @@
         {
           "block_count": 4,
           "data_fsync_count": 1,
-          "elapsed_ns": 749490,
+          "elapsed_ns": 719685,
           "epoch_log_fsync_count": 0,
           "event": "publication_dispatch",
           "journal_fsync_count": 1,
@@ -88,7 +267,7 @@
         {
           "block_count": 4,
           "data_fsync_count": 1,
-          "elapsed_ns": 736121,
+          "elapsed_ns": 704445,
           "epoch_log_fsync_count": 0,
           "event": "publication_dispatch",
           "journal_fsync_count": 1,
@@ -100,7 +279,7 @@
         {
           "block_count": 4,
           "data_fsync_count": 1,
-          "elapsed_ns": 679213,
+          "elapsed_ns": 665250,
           "epoch_log_fsync_count": 0,
           "event": "publication_dispatch",
           "journal_fsync_count": 1,
@@ -112,7 +291,7 @@
         {
           "block_count": 4,
           "data_fsync_count": 1,
-          "elapsed_ns": 709037,
+          "elapsed_ns": 747870,
           "epoch_log_fsync_count": 0,
           "event": "publication_dispatch",
           "journal_fsync_count": 1,
@@ -125,13 +304,13 @@
       "measured_publication_summary": {
         "commit_latency_ns": {
           "count": 5,
-          "max_ns": 789093,
-          "mean_ns": 732590.8,
-          "min_ns": 679213,
-          "p50_ns": 736121.0,
-          "p95_ns": 781172.4,
-          "p999_ns": 788934.588,
-          "p99_ns": 787508.88
+          "max_ns": 747870,
+          "mean_ns": 715007.4,
+          "min_ns": 665250,
+          "p50_ns": 719685.0,
+          "p95_ns": 745853.4,
+          "p999_ns": 747829.6680000001,
+          "p99_ns": 747466.6799999999
         },
         "data_fsync_count_total": 5,
         "epoch_log_fsync_count_total": 0,
@@ -144,18 +323,18 @@
       "payload_bytes_measured": 81920,
       "sync_count_per_measured_op": 2.0,
       "sync_count_total": 10,
-      "throughput_mib_s": 12.959676619366542,
-      "total_write_fsync_ns": 6028314,
+      "throughput_mib_s": 6.374501146839052,
+      "total_write_fsync_ns": 12255861,
       "trace": {
         "commit_latency_ns": {
           "count": 6,
-          "max_ns": 1149491,
-          "mean_ns": 802074.1666666666,
-          "min_ns": 679213,
-          "p50_ns": 742805.5,
-          "p95_ns": 1059391.5,
-          "p999_ns": 1147689.01,
-          "p99_ns": 1131471.1
+          "max_ns": 1172407,
+          "mean_ns": 791240.6666666666,
+          "min_ns": 665250,
+          "p50_ns": 728736.0,
+          "p95_ns": 1066272.75,
+          "p999_ns": 1170284.315,
+          "p99_ns": 1151180.15
         },
         "data_fsync_count_total": 6,
         "epoch_append_events": [],
@@ -175,7 +354,7 @@
           {
             "block_count": 4,
             "data_fsync_count": 1,
-            "elapsed_ns": 1149491,
+            "elapsed_ns": 1172407,
             "epoch_log_fsync_count": 0,
             "event": "publication_dispatch",
             "journal_fsync_count": 1,
@@ -187,7 +366,7 @@
           {
             "block_count": 4,
             "data_fsync_count": 1,
-            "elapsed_ns": 789093,
+            "elapsed_ns": 737787,
             "epoch_log_fsync_count": 0,
             "event": "publication_dispatch",
             "journal_fsync_count": 1,
@@ -199,7 +378,7 @@
           {
             "block_count": 4,
             "data_fsync_count": 1,
-            "elapsed_ns": 749490,
+            "elapsed_ns": 719685,
             "epoch_log_fsync_count": 0,
             "event": "publication_dispatch",
             "journal_fsync_count": 1,
@@ -211,7 +390,7 @@
           {
             "block_count": 4,
             "data_fsync_count": 1,
-            "elapsed_ns": 736121,
+            "elapsed_ns": 704445,
             "epoch_log_fsync_count": 0,
             "event": "publication_dispatch",
             "journal_fsync_count": 1,
@@ -223,7 +402,7 @@
           {
             "block_count": 4,
             "data_fsync_count": 1,
-            "elapsed_ns": 679213,
+            "elapsed_ns": 665250,
             "epoch_log_fsync_count": 0,
             "event": "publication_dispatch",
             "journal_fsync_count": 1,
@@ -235,7 +414,7 @@
           {
             "block_count": 4,
             "data_fsync_count": 1,
-            "elapsed_ns": 709037,
+            "elapsed_ns": 747870,
             "epoch_log_fsync_count": 0,
             "event": "publication_dispatch",
             "journal_fsync_count": 1,
@@ -259,19 +438,19 @@
         "argv": [
           "fusermount3",
           "-u",
-          "/tmp/aegisq_strict_mnt_p4ek7lod"
+          "/tmp/aegisq_strict_mnt_kpspct0c"
         ],
-        "fuse_returncode": 8,
+        "fuse_returncode": -2,
         "returncode": 0
       },
       "warmup": [
         {
           "matches": true,
           "op_index": 0,
-          "path": "/tmp/aegisq_strict_mnt_p4ek7lod/op_000.dat",
+          "path": "/tmp/aegisq_strict_mnt_kpspct0c/op_000.dat",
           "payload_len": 16384,
-          "read_ns": 105981,
-          "write_fsync_ns": 1953722,
+          "read_ns": 164435,
+          "write_fsync_ns": 115398710,
           "written": 16384
         }
       ]
@@ -279,60 +458,239 @@
     {
       "client_write_fsync_latency_ns": {
         "count": 5,
-        "max_ns": 1555444,
-        "mean_ns": 1436103.6,
-        "min_ns": 1367555,
-        "p50_ns": 1389620.0,
-        "p95_ns": 1542101.6,
-        "p999_ns": 1555177.152,
-        "p99_ns": 1552775.52
+        "max_ns": 3447324,
+        "mean_ns": 2960805.4,
+        "min_ns": 2517889,
+        "p50_ns": 2930963.0,
+        "p95_ns": 3398735.0,
+        "p999_ns": 3446352.2199999997,
+        "p99_ns": 3437606.2
       },
       "error": null,
       "label": "epoch_redo_log",
+      "lock_profile": {
+        "event_count": 303,
+        "exists": true,
+        "hot_locks": {
+          "admission_state_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 512,
+            "order_violations": 0,
+            "samples": 1,
+            "wait_p99_le_ns": 128
+          },
+          "admission_trace_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 8192,
+            "order_violations": 0,
+            "samples": 3,
+            "wait_p99_le_ns": 128
+          },
+          "anchor_epoch_record_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 32768,
+            "order_violations": 0,
+            "samples": 6,
+            "wait_p99_le_ns": 128
+          },
+          "anchor_lifecycle_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 65536,
+            "order_violations": 0,
+            "samples": 4,
+            "wait_p99_le_ns": 512
+          },
+          "anchor_pending_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 0,
+            "order_violations": 0,
+            "samples": 0,
+            "wait_p99_le_ns": 0
+          },
+          "anchor_worker_lock": {
+            "cond_wait_p99_le_ns": 134217728,
+            "cond_wait_samples": 12,
+            "hold_p99_le_ns": 32768,
+            "order_violations": 0,
+            "samples": 48,
+            "wait_p99_le_ns": 32768
+          },
+          "commit_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 1048576,
+            "order_violations": 0,
+            "samples": 66,
+            "wait_p99_le_ns": 512
+          },
+          "committed_map_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 4096,
+            "order_violations": 0,
+            "samples": 25,
+            "wait_p99_le_ns": 2048
+          },
+          "epoch_barrier_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 0,
+            "order_violations": 0,
+            "samples": 0,
+            "wait_p99_le_ns": 0
+          },
+          "fault_cutpoint_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 0,
+            "order_violations": 0,
+            "samples": 0,
+            "wait_p99_le_ns": 0
+          },
+          "fd_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 16384,
+            "order_violations": 0,
+            "samples": 66,
+            "wait_p99_le_ns": 32768
+          },
+          "file_anchor_commit_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 1024,
+            "order_violations": 0,
+            "samples": 12,
+            "wait_p99_le_ns": 256
+          },
+          "file_state_table_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 1024,
+            "order_violations": 0,
+            "samples": 12,
+            "wait_p99_le_ns": 512
+          },
+          "parallel_runtime_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 512,
+            "order_violations": 0,
+            "samples": 1,
+            "wait_p99_le_ns": 256
+          },
+          "parallel_shard_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 0,
+            "order_violations": 0,
+            "samples": 0,
+            "wait_p99_le_ns": 0
+          },
+          "qos_gpu_load_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 0,
+            "order_violations": 0,
+            "samples": 0,
+            "wait_p99_le_ns": 0
+          },
+          "qos_throttle_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 0,
+            "order_violations": 0,
+            "samples": 0,
+            "wait_p99_le_ns": 0
+          },
+          "rekey_lifecycle_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 128,
+            "order_violations": 0,
+            "samples": 1,
+            "wait_p99_le_ns": 128
+          },
+          "rekey_queue_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 256,
+            "order_violations": 0,
+            "samples": 1,
+            "wait_p99_le_ns": 256
+          },
+          "scheduler_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 256,
+            "order_violations": 0,
+            "samples": 3,
+            "wait_p99_le_ns": 256
+          },
+          "trace_sink_lock": {
+            "cond_wait_p99_le_ns": 0,
+            "cond_wait_samples": 0,
+            "hold_p99_le_ns": 32768,
+            "order_violations": 0,
+            "samples": 17,
+            "wait_p99_le_ns": 2048
+          }
+        },
+        "lock_hold_count": 254,
+        "lock_order_violations": 0,
+        "malformed_line_count": 0,
+        "path": "artifacts/validation/publication_protocol_fault_matrix/comparison_epoch_redo_log/lock_profile.jsonl",
+        "summary_count": 21
+      },
       "measured_ops": [
         {
           "matches": true,
           "op_index": 1,
-          "path": "/tmp/aegisq_epoch_redo_log_mnt_bv2ewv96/op_001.dat",
+          "path": "/tmp/aegisq_epoch_redo_log_mnt_y7h1bl6k/op_001.dat",
           "payload_len": 16384,
-          "read_ns": 92120,
-          "write_fsync_ns": 1379167,
+          "read_ns": 83232,
+          "write_fsync_ns": 2703472,
           "written": 16384
         },
         {
           "matches": true,
           "op_index": 2,
-          "path": "/tmp/aegisq_epoch_redo_log_mnt_bv2ewv96/op_002.dat",
+          "path": "/tmp/aegisq_epoch_redo_log_mnt_y7h1bl6k/op_002.dat",
           "payload_len": 16384,
-          "read_ns": 77797,
-          "write_fsync_ns": 1367555,
+          "read_ns": 74139,
+          "write_fsync_ns": 2517889,
           "written": 16384
         },
         {
           "matches": true,
           "op_index": 3,
-          "path": "/tmp/aegisq_epoch_redo_log_mnt_bv2ewv96/op_003.dat",
+          "path": "/tmp/aegisq_epoch_redo_log_mnt_y7h1bl6k/op_003.dat",
           "payload_len": 16384,
-          "read_ns": 77259,
-          "write_fsync_ns": 1389620,
+          "read_ns": 341269,
+          "write_fsync_ns": 2930963,
           "written": 16384
         },
         {
           "matches": true,
           "op_index": 4,
-          "path": "/tmp/aegisq_epoch_redo_log_mnt_bv2ewv96/op_004.dat",
+          "path": "/tmp/aegisq_epoch_redo_log_mnt_y7h1bl6k/op_004.dat",
           "payload_len": 16384,
-          "read_ns": 70695,
-          "write_fsync_ns": 1555444,
+          "read_ns": 70389,
+          "write_fsync_ns": 3447324,
           "written": 16384
         },
         {
           "matches": true,
           "op_index": 5,
-          "path": "/tmp/aegisq_epoch_redo_log_mnt_bv2ewv96/op_005.dat",
+          "path": "/tmp/aegisq_epoch_redo_log_mnt_y7h1bl6k/op_005.dat",
           "payload_len": 16384,
-          "read_ns": 64583,
-          "write_fsync_ns": 1488732,
+          "read_ns": 76611,
+          "write_fsync_ns": 3204379,
           "written": 16384
         }
       ],
@@ -340,7 +698,7 @@
         {
           "block_count": 4,
           "data_fsync_count": 1,
-          "elapsed_ns": 746935,
+          "elapsed_ns": 2385537,
           "epoch_log_fsync_count": 1,
           "event": "publication_dispatch",
           "journal_fsync_count": 0,
@@ -352,7 +710,7 @@
         {
           "block_count": 4,
           "data_fsync_count": 1,
-          "elapsed_ns": 787509,
+          "elapsed_ns": 2305695,
           "epoch_log_fsync_count": 1,
           "event": "publication_dispatch",
           "journal_fsync_count": 0,
@@ -364,7 +722,7 @@
         {
           "block_count": 4,
           "data_fsync_count": 1,
-          "elapsed_ns": 809092,
+          "elapsed_ns": 2514666,
           "epoch_log_fsync_count": 1,
           "event": "publication_dispatch",
           "journal_fsync_count": 0,
@@ -376,7 +734,7 @@
         {
           "block_count": 4,
           "data_fsync_count": 1,
-          "elapsed_ns": 773555,
+          "elapsed_ns": 2414194,
           "epoch_log_fsync_count": 1,
           "event": "publication_dispatch",
           "journal_fsync_count": 0,
@@ -388,7 +746,7 @@
         {
           "block_count": 4,
           "data_fsync_count": 1,
-          "elapsed_ns": 859379,
+          "elapsed_ns": 2547056,
           "epoch_log_fsync_count": 1,
           "event": "publication_dispatch",
           "journal_fsync_count": 0,
@@ -401,13 +759,13 @@
       "measured_publication_summary": {
         "commit_latency_ns": {
           "count": 5,
-          "max_ns": 859379,
-          "mean_ns": 795294.0,
-          "min_ns": 746935,
-          "p50_ns": 787509.0,
-          "p95_ns": 849321.6,
-          "p999_ns": 859177.8520000001,
-          "p99_ns": 857367.52
+          "max_ns": 2547056,
+          "mean_ns": 2433429.6,
+          "min_ns": 2305695,
+          "p50_ns": 2414194.0,
+          "p95_ns": 2540578.0,
+          "p999_ns": 2546926.44,
+          "p99_ns": 2545760.4
         },
         "data_fsync_count_total": 5,
         "epoch_log_fsync_count_total": 5,
@@ -420,30 +778,35 @@
       "payload_bytes_measured": 81920,
       "sync_count_per_measured_op": 2.0,
       "sync_count_total": 10,
-      "throughput_mib_s": 10.880134274435354,
-      "total_write_fsync_ns": 7180518,
+      "throughput_mib_s": 5.277280296773303,
+      "total_write_fsync_ns": 14804027,
       "trace": {
         "commit_latency_ns": {
           "count": 6,
-          "max_ns": 1125083,
-          "mean_ns": 850258.8333333334,
-          "min_ns": 746935,
-          "p50_ns": 798300.5,
-          "p95_ns": 1058657.0,
-          "p999_ns": 1123754.4800000002,
-          "p99_ns": 1111797.8
+          "max_ns": 109925872,
+          "mean_ns": 20348836.666666668,
+          "min_ns": 2305695,
+          "p50_ns": 2464430.0,
+          "p95_ns": 83081168.0,
+          "p999_ns": 109388977.92000002,
+          "p99_ns": 104556931.20000002
         },
         "data_fsync_count_total": 6,
         "epoch_append_events": [
           {
             "barrier_rc": 0,
+            "data_fsync_fallback_count": 1,
             "epoch_log_sync_count": 1,
             "event": "epoch_redo_log_append",
+            "force_syncfs": 0,
+            "group_completion_wait_ns": 0,
             "group_epoch": 0,
+            "group_open_wait_ns": 0,
             "group_role": "single",
             "group_size": 1,
-            "group_wait_ns": 253491,
-            "log_path": "/tmp/aegisq_epoch_redo_log_storage_m4hyk3dd/op_000.dat.pqcepoch",
+            "group_sync_ns": 289722,
+            "group_wait_ns": 289787,
+            "log_path": "/tmp/aegisq_epoch_redo_log_storage_1hm4j7rb/op_000.dat.pqcepoch",
             "mode": "epoch-redo-log",
             "rc": 0,
             "record_count": 5,
@@ -451,13 +814,18 @@
           },
           {
             "barrier_rc": 0,
+            "data_fsync_fallback_count": 1,
             "epoch_log_sync_count": 1,
             "event": "epoch_redo_log_append",
+            "force_syncfs": 0,
+            "group_completion_wait_ns": 0,
             "group_epoch": 0,
+            "group_open_wait_ns": 0,
             "group_role": "single",
             "group_size": 1,
-            "group_wait_ns": 254056,
-            "log_path": "/tmp/aegisq_epoch_redo_log_storage_m4hyk3dd/op_001.dat.pqcepoch",
+            "group_sync_ns": 277037,
+            "group_wait_ns": 277102,
+            "log_path": "/tmp/aegisq_epoch_redo_log_storage_1hm4j7rb/op_001.dat.pqcepoch",
             "mode": "epoch-redo-log",
             "rc": 0,
             "record_count": 5,
@@ -465,13 +833,18 @@
           },
           {
             "barrier_rc": 0,
+            "data_fsync_fallback_count": 1,
             "epoch_log_sync_count": 1,
             "event": "epoch_redo_log_append",
+            "force_syncfs": 0,
+            "group_completion_wait_ns": 0,
             "group_epoch": 0,
+            "group_open_wait_ns": 0,
             "group_role": "single",
             "group_size": 1,
-            "group_wait_ns": 315213,
-            "log_path": "/tmp/aegisq_epoch_redo_log_storage_m4hyk3dd/op_002.dat.pqcepoch",
+            "group_sync_ns": 318130,
+            "group_wait_ns": 318195,
+            "log_path": "/tmp/aegisq_epoch_redo_log_storage_1hm4j7rb/op_002.dat.pqcepoch",
             "mode": "epoch-redo-log",
             "rc": 0,
             "record_count": 5,
@@ -479,13 +852,18 @@
           },
           {
             "barrier_rc": 0,
+            "data_fsync_fallback_count": 1,
             "epoch_log_sync_count": 1,
             "event": "epoch_redo_log_append",
+            "force_syncfs": 0,
+            "group_completion_wait_ns": 0,
             "group_epoch": 0,
+            "group_open_wait_ns": 0,
             "group_role": "single",
             "group_size": 1,
-            "group_wait_ns": 309620,
-            "log_path": "/tmp/aegisq_epoch_redo_log_storage_m4hyk3dd/op_003.dat.pqcepoch",
+            "group_sync_ns": 297472,
+            "group_wait_ns": 297537,
+            "log_path": "/tmp/aegisq_epoch_redo_log_storage_1hm4j7rb/op_003.dat.pqcepoch",
             "mode": "epoch-redo-log",
             "rc": 0,
             "record_count": 5,
@@ -493,13 +871,18 @@
           },
           {
             "barrier_rc": 0,
+            "data_fsync_fallback_count": 1,
             "epoch_log_sync_count": 1,
             "event": "epoch_redo_log_append",
+            "force_syncfs": 0,
+            "group_completion_wait_ns": 0,
             "group_epoch": 0,
+            "group_open_wait_ns": 0,
             "group_role": "single",
             "group_size": 1,
-            "group_wait_ns": 288481,
-            "log_path": "/tmp/aegisq_epoch_redo_log_storage_m4hyk3dd/op_004.dat.pqcepoch",
+            "group_sync_ns": 298731,
+            "group_wait_ns": 298805,
+            "log_path": "/tmp/aegisq_epoch_redo_log_storage_1hm4j7rb/op_004.dat.pqcepoch",
             "mode": "epoch-redo-log",
             "rc": 0,
             "record_count": 5,
@@ -507,13 +890,18 @@
           },
           {
             "barrier_rc": 0,
+            "data_fsync_fallback_count": 1,
             "epoch_log_sync_count": 1,
             "event": "epoch_redo_log_append",
+            "force_syncfs": 0,
+            "group_completion_wait_ns": 0,
             "group_epoch": 0,
+            "group_open_wait_ns": 0,
             "group_role": "single",
             "group_size": 1,
-            "group_wait_ns": 283768,
-            "log_path": "/tmp/aegisq_epoch_redo_log_storage_m4hyk3dd/op_005.dat.pqcepoch",
+            "group_sync_ns": 297287,
+            "group_wait_ns": 297361,
+            "log_path": "/tmp/aegisq_epoch_redo_log_storage_1hm4j7rb/op_005.dat.pqcepoch",
             "mode": "epoch-redo-log",
             "rc": 0,
             "record_count": 5,
@@ -538,7 +926,7 @@
           {
             "block_count": 4,
             "data_fsync_count": 1,
-            "elapsed_ns": 1125083,
+            "elapsed_ns": 109925872,
             "epoch_log_fsync_count": 1,
             "event": "publication_dispatch",
             "journal_fsync_count": 0,
@@ -550,7 +938,7 @@
           {
             "block_count": 4,
             "data_fsync_count": 1,
-            "elapsed_ns": 746935,
+            "elapsed_ns": 2385537,
             "epoch_log_fsync_count": 1,
             "event": "publication_dispatch",
             "journal_fsync_count": 0,
@@ -562,7 +950,7 @@
           {
             "block_count": 4,
             "data_fsync_count": 1,
-            "elapsed_ns": 787509,
+            "elapsed_ns": 2305695,
             "epoch_log_fsync_count": 1,
             "event": "publication_dispatch",
             "journal_fsync_count": 0,
@@ -574,7 +962,7 @@
           {
             "block_count": 4,
             "data_fsync_count": 1,
-            "elapsed_ns": 809092,
+            "elapsed_ns": 2514666,
             "epoch_log_fsync_count": 1,
             "event": "publication_dispatch",
             "journal_fsync_count": 0,
@@ -586,7 +974,7 @@
           {
             "block_count": 4,
             "data_fsync_count": 1,
-            "elapsed_ns": 773555,
+            "elapsed_ns": 2414194,
             "epoch_log_fsync_count": 1,
             "event": "publication_dispatch",
             "journal_fsync_count": 0,
@@ -598,7 +986,7 @@
           {
             "block_count": 4,
             "data_fsync_count": 1,
-            "elapsed_ns": 859379,
+            "elapsed_ns": 2547056,
             "epoch_log_fsync_count": 1,
             "event": "publication_dispatch",
             "journal_fsync_count": 0,
@@ -622,19 +1010,19 @@
         "argv": [
           "fusermount3",
           "-u",
-          "/tmp/aegisq_epoch_redo_log_mnt_bv2ewv96"
+          "/tmp/aegisq_epoch_redo_log_mnt_y7h1bl6k"
         ],
-        "fuse_returncode": -2,
+        "fuse_returncode": 8,
         "returncode": 0
       },
       "warmup": [
         {
           "matches": true,
           "op_index": 0,
-          "path": "/tmp/aegisq_epoch_redo_log_mnt_bv2ewv96/op_000.dat",
+          "path": "/tmp/aegisq_epoch_redo_log_mnt_y7h1bl6k/op_000.dat",
           "payload_len": 16384,
-          "read_ns": 108898,
-          "write_fsync_ns": 1981695,
+          "read_ns": 133907,
+          "write_fsync_ns": 110338178,
           "written": 16384
         }
       ]
@@ -643,13 +1031,13 @@
       "client_count": 4,
       "client_write_fsync_latency_ns": {
         "count": 4,
-        "max_ns": 2689046,
-        "mean_ns": 2141993.25,
-        "min_ns": 1805306,
-        "p50_ns": 2036810.5,
-        "p95_ns": 2593246.1,
-        "p999_ns": 2687130.002,
-        "p99_ns": 2669886.0199999996
+        "max_ns": 110741784,
+        "mean_ns": 56117257.75,
+        "min_ns": 1495824,
+        "p50_ns": 56115711.5,
+        "p95_ns": 110650449.3,
+        "p999_ns": 110739957.306,
+        "p99_ns": 110723517.06
       },
       "epoch_append_group_size_max": 0,
       "epoch_append_sync_primitives": [],
@@ -657,41 +1045,51 @@
       "epoch_group_wait_ns": 0,
       "error": null,
       "label": "strict_grouped",
+      "lock_profile": {
+        "event_count": 159,
+        "exists": true,
+        "hot_locks": {},
+        "lock_hold_count": 144,
+        "lock_order_violations": 0,
+        "malformed_line_count": 0,
+        "path": "artifacts/validation/publication_protocol_fault_matrix/comparison_strict_grouped/lock_profile.jsonl",
+        "summary_count": 0
+      },
       "measured_ops": [
         {
           "matches": true,
           "op_index": 0,
-          "path": "/tmp/aegisq_strict_grouped_mnt_1pngw6vs/group_op_000.dat",
+          "path": "/tmp/aegisq_strict_grouped_mnt_4ry5d0t7/group_op_000.dat",
           "payload_len": 16384,
-          "read_ns": 79787,
-          "write_fsync_ns": 2050380,
+          "read_ns": 143833,
+          "write_fsync_ns": 2098537,
           "written": 16384
         },
         {
           "matches": true,
           "op_index": 1,
-          "path": "/tmp/aegisq_strict_grouped_mnt_1pngw6vs/group_op_001.dat",
+          "path": "/tmp/aegisq_strict_grouped_mnt_4ry5d0t7/group_op_001.dat",
           "payload_len": 16384,
-          "read_ns": 76121,
-          "write_fsync_ns": 1805306,
+          "read_ns": 141166,
+          "write_fsync_ns": 110132886,
           "written": 16384
         },
         {
           "matches": true,
           "op_index": 2,
-          "path": "/tmp/aegisq_strict_grouped_mnt_1pngw6vs/group_op_002.dat",
+          "path": "/tmp/aegisq_strict_grouped_mnt_4ry5d0t7/group_op_002.dat",
           "payload_len": 16384,
-          "read_ns": 67139,
-          "write_fsync_ns": 2023241,
+          "read_ns": 134676,
+          "write_fsync_ns": 1495824,
           "written": 16384
         },
         {
           "matches": true,
           "op_index": 3,
-          "path": "/tmp/aegisq_strict_grouped_mnt_1pngw6vs/group_op_003.dat",
+          "path": "/tmp/aegisq_strict_grouped_mnt_4ry5d0t7/group_op_003.dat",
           "payload_len": 16384,
-          "read_ns": 107435,
-          "write_fsync_ns": 2689046,
+          "read_ns": 175926,
+          "write_fsync_ns": 110741784,
           "written": 16384
         }
       ],
@@ -699,7 +1097,7 @@
         {
           "block_count": 4,
           "data_fsync_count": 1,
-          "elapsed_ns": 1404926,
+          "elapsed_ns": 1461213,
           "epoch_log_fsync_count": 0,
           "event": "publication_dispatch",
           "journal_fsync_count": 1,
@@ -711,7 +1109,7 @@
         {
           "block_count": 4,
           "data_fsync_count": 1,
-          "elapsed_ns": 1301546,
+          "elapsed_ns": 1110352,
           "epoch_log_fsync_count": 0,
           "event": "publication_dispatch",
           "journal_fsync_count": 1,
@@ -723,7 +1121,7 @@
         {
           "block_count": 4,
           "data_fsync_count": 1,
-          "elapsed_ns": 1168898,
+          "elapsed_ns": 1012195,
           "epoch_log_fsync_count": 0,
           "event": "publication_dispatch",
           "journal_fsync_count": 1,
@@ -735,7 +1133,7 @@
         {
           "block_count": 4,
           "data_fsync_count": 1,
-          "elapsed_ns": 1195102,
+          "elapsed_ns": 1344482,
           "epoch_log_fsync_count": 0,
           "event": "publication_dispatch",
           "journal_fsync_count": 1,
@@ -748,13 +1146,13 @@
       "measured_publication_summary": {
         "commit_latency_ns": {
           "count": 4,
-          "max_ns": 1404926,
-          "mean_ns": 1267618.0,
-          "min_ns": 1168898,
-          "p50_ns": 1248324.0,
-          "p95_ns": 1389418.9999999998,
-          "p999_ns": 1404615.8599999999,
-          "p99_ns": 1401824.6
+          "max_ns": 1461213,
+          "mean_ns": 1232060.5,
+          "min_ns": 1012195,
+          "p50_ns": 1227417.0,
+          "p95_ns": 1443703.35,
+          "p999_ns": 1460862.807,
+          "p99_ns": 1457711.07
         },
         "data_fsync_count_total": 4,
         "epoch_log_fsync_count_total": 0,
@@ -767,17 +1165,17 @@
       "payload_bytes_measured": 65536,
       "sync_count_per_measured_op": 2.0,
       "sync_count_total": 8,
-      "throughput_mib_s": 6.4461233014465105,
+      "throughput_mib_s": 0.5429756967292559,
       "trace": {
         "commit_latency_ns": {
           "count": 4,
-          "max_ns": 1404926,
-          "mean_ns": 1267618.0,
-          "min_ns": 1168898,
-          "p50_ns": 1248324.0,
-          "p95_ns": 1389418.9999999998,
-          "p999_ns": 1404615.8599999999,
-          "p99_ns": 1401824.6
+          "max_ns": 1461213,
+          "mean_ns": 1232060.5,
+          "min_ns": 1012195,
+          "p50_ns": 1227417.0,
+          "p95_ns": 1443703.35,
+          "p999_ns": 1460862.807,
+          "p99_ns": 1457711.07
         },
         "data_fsync_count_total": 4,
         "epoch_append_events": [],
@@ -797,7 +1195,7 @@
           {
             "block_count": 4,
             "data_fsync_count": 1,
-            "elapsed_ns": 1404926,
+            "elapsed_ns": 1461213,
             "epoch_log_fsync_count": 0,
             "event": "publication_dispatch",
             "journal_fsync_count": 1,
@@ -809,7 +1207,7 @@
           {
             "block_count": 4,
             "data_fsync_count": 1,
-            "elapsed_ns": 1301546,
+            "elapsed_ns": 1110352,
             "epoch_log_fsync_count": 0,
             "event": "publication_dispatch",
             "journal_fsync_count": 1,
@@ -821,7 +1219,7 @@
           {
             "block_count": 4,
             "data_fsync_count": 1,
-            "elapsed_ns": 1168898,
+            "elapsed_ns": 1012195,
             "epoch_log_fsync_count": 0,
             "event": "publication_dispatch",
             "journal_fsync_count": 1,
@@ -833,7 +1231,7 @@
           {
             "block_count": 4,
             "data_fsync_count": 1,
-            "elapsed_ns": 1195102,
+            "elapsed_ns": 1344482,
             "epoch_log_fsync_count": 0,
             "event": "publication_dispatch",
             "journal_fsync_count": 1,
@@ -855,115 +1253,125 @@
         "argv": [
           "fusermount3",
           "-u",
-          "/tmp/aegisq_strict_grouped_mnt_1pngw6vs"
+          "/tmp/aegisq_strict_grouped_mnt_4ry5d0t7"
         ],
         "fuse_returncode": -2,
         "returncode": 0
       },
-      "wall_elapsed_ns": 9695750,
+      "wall_elapsed_ns": 115106441,
       "workload_kind": "concurrent_unique_file_fdatasync"
     },
     {
       "client_count": 4,
       "client_write_fsync_latency_ns": {
         "count": 4,
-        "max_ns": 53150724,
-        "mean_ns": 52319458.0,
-        "min_ns": 51453363,
-        "p50_ns": 52336872.5,
-        "p95_ns": 53078547.6,
-        "p999_ns": 53149280.472,
-        "p99_ns": 53136288.72
+        "max_ns": 116654872,
+        "mean_ns": 115477770.25,
+        "min_ns": 114683817,
+        "p50_ns": 115286196.0,
+        "p95_ns": 116495883.1,
+        "p999_ns": 116651692.222,
+        "p99_ns": 116623074.22
       },
-      "epoch_append_group_size_max": 4,
+      "epoch_append_group_size_max": 2,
       "epoch_append_sync_primitives": [
         "none",
         "syncfs"
       ],
       "epoch_group_max": 4,
-      "epoch_group_wait_ns": 100000000,
+      "epoch_group_wait_ns": 100000,
       "error": null,
       "label": "epoch_redo_log_grouped",
+      "lock_profile": {
+        "event_count": 200,
+        "exists": true,
+        "hot_locks": {},
+        "lock_hold_count": 168,
+        "lock_order_violations": 0,
+        "malformed_line_count": 0,
+        "path": "artifacts/validation/publication_protocol_fault_matrix/comparison_epoch_redo_log_grouped/lock_profile.jsonl",
+        "summary_count": 0
+      },
       "measured_ops": [
         {
           "matches": true,
           "op_index": 0,
-          "path": "/tmp/aegisq_epoch_redo_log_grouped_mnt_vnwi18he/group_op_000.dat",
+          "path": "/tmp/aegisq_epoch_redo_log_grouped_mnt_14qwbmxa/group_op_000.dat",
           "payload_len": 16384,
-          "read_ns": 91195,
-          "write_fsync_ns": 52669548,
+          "read_ns": 745102,
+          "write_fsync_ns": 114683817,
           "written": 16384
         },
         {
           "matches": true,
           "op_index": 1,
-          "path": "/tmp/aegisq_epoch_redo_log_grouped_mnt_vnwi18he/group_op_001.dat",
+          "path": "/tmp/aegisq_epoch_redo_log_grouped_mnt_14qwbmxa/group_op_001.dat",
           "payload_len": 16384,
-          "read_ns": 77361,
-          "write_fsync_ns": 52004197,
+          "read_ns": 115972,
+          "write_fsync_ns": 116654872,
           "written": 16384
         },
         {
           "matches": true,
           "op_index": 2,
-          "path": "/tmp/aegisq_epoch_redo_log_grouped_mnt_vnwi18he/group_op_002.dat",
+          "path": "/tmp/aegisq_epoch_redo_log_grouped_mnt_14qwbmxa/group_op_002.dat",
           "payload_len": 16384,
-          "read_ns": 131296,
-          "write_fsync_ns": 51453363,
+          "read_ns": 122722,
+          "write_fsync_ns": 114977446,
           "written": 16384
         },
         {
           "matches": true,
           "op_index": 3,
-          "path": "/tmp/aegisq_epoch_redo_log_grouped_mnt_vnwi18he/group_op_003.dat",
+          "path": "/tmp/aegisq_epoch_redo_log_grouped_mnt_14qwbmxa/group_op_003.dat",
           "payload_len": 16384,
-          "read_ns": 79074,
-          "write_fsync_ns": 53150724,
+          "read_ns": 136046,
+          "write_fsync_ns": 115594946,
           "written": 16384
         }
       ],
       "measured_publication_events": [
         {
           "block_count": 4,
-          "data_fsync_count": 1,
-          "elapsed_ns": 50287160,
+          "data_fsync_count": 0,
+          "elapsed_ns": 114177187,
           "epoch_log_fsync_count": 0,
           "event": "publication_dispatch",
           "journal_fsync_count": 0,
           "mode": "epoch-redo-log",
           "payload_bytes": 16384,
           "rc": 0,
-          "sync_count": 1
+          "sync_count": 0
         },
         {
           "block_count": 4,
-          "data_fsync_count": 1,
-          "elapsed_ns": 51071187,
-          "epoch_log_fsync_count": 0,
-          "event": "publication_dispatch",
-          "journal_fsync_count": 0,
-          "mode": "epoch-redo-log",
-          "payload_bytes": 16384,
-          "rc": 0,
-          "sync_count": 1
-        },
-        {
-          "block_count": 4,
-          "data_fsync_count": 1,
-          "elapsed_ns": 51648604,
+          "data_fsync_count": 0,
+          "elapsed_ns": 114564437,
           "epoch_log_fsync_count": 1,
           "event": "publication_dispatch",
           "journal_fsync_count": 0,
           "mode": "epoch-redo-log",
           "payload_bytes": 16384,
           "rc": 0,
-          "sync_count": 2
+          "sync_count": 1
         },
         {
           "block_count": 4,
-          "data_fsync_count": 1,
-          "elapsed_ns": 50625826,
+          "data_fsync_count": 0,
+          "elapsed_ns": 114991585,
           "epoch_log_fsync_count": 0,
+          "event": "publication_dispatch",
+          "journal_fsync_count": 0,
+          "mode": "epoch-redo-log",
+          "payload_bytes": 16384,
+          "rc": 0,
+          "sync_count": 0
+        },
+        {
+          "block_count": 4,
+          "data_fsync_count": 0,
+          "elapsed_ns": 114655307,
+          "epoch_log_fsync_count": 1,
           "event": "publication_dispatch",
           "journal_fsync_count": 0,
           "mode": "epoch-redo-log",
@@ -975,48 +1383,53 @@
       "measured_publication_summary": {
         "commit_latency_ns": {
           "count": 4,
-          "max_ns": 51648604,
-          "mean_ns": 50908194.25,
-          "min_ns": 50287160,
-          "p50_ns": 50848506.5,
-          "p95_ns": 51561991.45,
-          "p999_ns": 51646871.749,
-          "p99_ns": 51631281.49
+          "max_ns": 114991585,
+          "mean_ns": 114597129.0,
+          "min_ns": 114177187,
+          "p50_ns": 114609872.0,
+          "p95_ns": 114941143.3,
+          "p999_ns": 114990576.16600001,
+          "p99_ns": 114981496.66
         },
-        "data_fsync_count_total": 4,
-        "epoch_log_fsync_count_total": 1,
+        "data_fsync_count_total": 0,
+        "epoch_log_fsync_count_total": 2,
         "journal_fsync_count_total": 0,
         "publication_count": 4,
-        "sync_count_total": 5
+        "sync_count_total": 2
       },
       "mode": "epoch-redo-log",
       "pass": true,
       "payload_bytes_measured": 65536,
-      "sync_count_per_measured_op": 1.25,
-      "sync_count_total": 5,
-      "throughput_mib_s": 1.0764902470241977,
+      "sync_count_per_measured_op": 0.5,
+      "sync_count_total": 2,
+      "throughput_mib_s": 0.5150465238228672,
       "trace": {
         "commit_latency_ns": {
           "count": 4,
-          "max_ns": 51648604,
-          "mean_ns": 50908194.25,
-          "min_ns": 50287160,
-          "p50_ns": 50848506.5,
-          "p95_ns": 51561991.45,
-          "p999_ns": 51646871.749,
-          "p99_ns": 51631281.49
+          "max_ns": 114991585,
+          "mean_ns": 114597129.0,
+          "min_ns": 114177187,
+          "p50_ns": 114609872.0,
+          "p95_ns": 114941143.3,
+          "p999_ns": 114990576.16600001,
+          "p99_ns": 114981496.66
         },
-        "data_fsync_count_total": 4,
+        "data_fsync_count_total": 0,
         "epoch_append_events": [
           {
             "barrier_rc": 0,
+            "data_fsync_fallback_count": 0,
             "epoch_log_sync_count": 0,
             "event": "epoch_redo_log_append",
+            "force_syncfs": 1,
+            "group_completion_wait_ns": 1586065,
             "group_epoch": 1,
+            "group_open_wait_ns": 0,
             "group_role": "follower",
-            "group_size": 4,
-            "group_wait_ns": 3049899,
-            "log_path": "/tmp/aegisq_epoch_redo_log_grouped_storage_9akios6d/group_op_002.dat.pqcepoch",
+            "group_size": 2,
+            "group_sync_ns": 0,
+            "group_wait_ns": 1586065,
+            "log_path": "/tmp/aegisq_epoch_redo_log_grouped_storage_xr49fvbs/group_op_000.dat.pqcepoch",
             "mode": "epoch-redo-log",
             "rc": 0,
             "record_count": 5,
@@ -1024,53 +1437,68 @@
           },
           {
             "barrier_rc": 0,
-            "epoch_log_sync_count": 0,
-            "event": "epoch_redo_log_append",
-            "group_epoch": 1,
-            "group_role": "follower",
-            "group_size": 4,
-            "group_wait_ns": 3057555,
-            "log_path": "/tmp/aegisq_epoch_redo_log_grouped_storage_9akios6d/group_op_001.dat.pqcepoch",
-            "mode": "epoch-redo-log",
-            "rc": 0,
-            "record_count": 5,
-            "sync_primitive": "none"
-          },
-          {
-            "barrier_rc": 0,
-            "epoch_log_sync_count": 0,
-            "event": "epoch_redo_log_append",
-            "group_epoch": 1,
-            "group_role": "follower",
-            "group_size": 4,
-            "group_wait_ns": 50426317,
-            "log_path": "/tmp/aegisq_epoch_redo_log_grouped_storage_9akios6d/group_op_000.dat.pqcepoch",
-            "mode": "epoch-redo-log",
-            "rc": 0,
-            "record_count": 5,
-            "sync_primitive": "none"
-          },
-          {
-            "barrier_rc": 0,
+            "data_fsync_fallback_count": 0,
             "epoch_log_sync_count": 1,
             "event": "epoch_redo_log_append",
+            "force_syncfs": 1,
+            "group_completion_wait_ns": 0,
             "group_epoch": 1,
+            "group_open_wait_ns": 165028,
             "group_role": "leader",
-            "group_size": 4,
-            "group_wait_ns": 50646595,
-            "log_path": "/tmp/aegisq_epoch_redo_log_grouped_storage_9akios6d/group_op_003.dat.pqcepoch",
+            "group_size": 2,
+            "group_sync_ns": 1463315,
+            "group_wait_ns": 1628343,
+            "log_path": "/tmp/aegisq_epoch_redo_log_grouped_storage_xr49fvbs/group_op_003.dat.pqcepoch",
+            "mode": "epoch-redo-log",
+            "rc": 0,
+            "record_count": 5,
+            "sync_primitive": "syncfs"
+          },
+          {
+            "barrier_rc": 0,
+            "data_fsync_fallback_count": 0,
+            "epoch_log_sync_count": 0,
+            "event": "epoch_redo_log_append",
+            "force_syncfs": 1,
+            "group_completion_wait_ns": 3085769,
+            "group_epoch": 2,
+            "group_open_wait_ns": 0,
+            "group_role": "follower",
+            "group_size": 2,
+            "group_sync_ns": 0,
+            "group_wait_ns": 3085769,
+            "log_path": "/tmp/aegisq_epoch_redo_log_grouped_storage_xr49fvbs/group_op_001.dat.pqcepoch",
+            "mode": "epoch-redo-log",
+            "rc": 0,
+            "record_count": 5,
+            "sync_primitive": "none"
+          },
+          {
+            "barrier_rc": 0,
+            "data_fsync_fallback_count": 0,
+            "epoch_log_sync_count": 1,
+            "event": "epoch_redo_log_append",
+            "force_syncfs": 1,
+            "group_completion_wait_ns": 0,
+            "group_epoch": 2,
+            "group_open_wait_ns": 797944,
+            "group_role": "leader",
+            "group_size": 2,
+            "group_sync_ns": 2102787,
+            "group_wait_ns": 2900731,
+            "log_path": "/tmp/aegisq_epoch_redo_log_grouped_storage_xr49fvbs/group_op_002.dat.pqcepoch",
             "mode": "epoch-redo-log",
             "rc": 0,
             "record_count": 5,
             "sync_primitive": "syncfs"
           }
         ],
-        "epoch_append_group_size_max": 4,
+        "epoch_append_group_size_max": 2,
         "epoch_append_sync_primitives": [
           "none",
           "syncfs"
         ],
-        "epoch_log_fsync_count_total": 1,
+        "epoch_log_fsync_count_total": 2,
         "event_count": 8,
         "exists": true,
         "journal_fsync_count_total": 0,
@@ -1083,45 +1511,45 @@
         "publication_events": [
           {
             "block_count": 4,
-            "data_fsync_count": 1,
-            "elapsed_ns": 50287160,
+            "data_fsync_count": 0,
+            "elapsed_ns": 114177187,
             "epoch_log_fsync_count": 0,
             "event": "publication_dispatch",
             "journal_fsync_count": 0,
             "mode": "epoch-redo-log",
             "payload_bytes": 16384,
             "rc": 0,
-            "sync_count": 1
+            "sync_count": 0
           },
           {
             "block_count": 4,
-            "data_fsync_count": 1,
-            "elapsed_ns": 51071187,
-            "epoch_log_fsync_count": 0,
-            "event": "publication_dispatch",
-            "journal_fsync_count": 0,
-            "mode": "epoch-redo-log",
-            "payload_bytes": 16384,
-            "rc": 0,
-            "sync_count": 1
-          },
-          {
-            "block_count": 4,
-            "data_fsync_count": 1,
-            "elapsed_ns": 51648604,
+            "data_fsync_count": 0,
+            "elapsed_ns": 114564437,
             "epoch_log_fsync_count": 1,
             "event": "publication_dispatch",
             "journal_fsync_count": 0,
             "mode": "epoch-redo-log",
             "payload_bytes": 16384,
             "rc": 0,
-            "sync_count": 2
+            "sync_count": 1
           },
           {
             "block_count": 4,
-            "data_fsync_count": 1,
-            "elapsed_ns": 50625826,
+            "data_fsync_count": 0,
+            "elapsed_ns": 114991585,
             "epoch_log_fsync_count": 0,
+            "event": "publication_dispatch",
+            "journal_fsync_count": 0,
+            "mode": "epoch-redo-log",
+            "payload_bytes": 16384,
+            "rc": 0,
+            "sync_count": 0
+          },
+          {
+            "block_count": 4,
+            "data_fsync_count": 0,
+            "elapsed_ns": 114655307,
+            "epoch_log_fsync_count": 1,
             "event": "publication_dispatch",
             "journal_fsync_count": 0,
             "mode": "epoch-redo-log",
@@ -1136,24 +1564,24 @@
           0,
           0
         ],
-        "sync_count_total": 5
+        "sync_count_total": 2
       },
       "unmount": {
         "argv": [
           "fusermount3",
           "-u",
-          "/tmp/aegisq_epoch_redo_log_grouped_mnt_vnwi18he"
+          "/tmp/aegisq_epoch_redo_log_grouped_mnt_14qwbmxa"
         ],
         "fuse_returncode": -2,
         "returncode": 0
       },
-      "wall_elapsed_ns": 58059049,
+      "wall_elapsed_ns": 121348261,
       "workload_kind": "concurrent_unique_file_fdatasync"
     }
   ],
-  "comparison_verdict": "Grouped epoch redo-log amortized the metadata barrier in the concurrent mounted workload: total traced sync count is lower than strict while journal fsync remains off the foreground epoch path.",
+  "comparison_verdict": "Grouped epoch redo-log amortized the metadata barrier in the concurrent mounted workload: total traced sync count is lower than strict while journal fsync remains off the foreground epoch path. Throughput is lower_or_equal and client p99 is higher_or_equal versus strict in this run, so claims must be scoped to the metrics that actually improve.",
   "generated_by": "experiments/run_epoch_publication_comparison.py",
-  "generated_utc": "2026-06-28T06:59:21Z",
+  "generated_utc": "2026-07-02T00:24:28Z",
   "negative_claim_guard": "This artifact is a narrow mounted-path comparison. It does not support any claim that epoch mode reduces total sync count, improves throughput, improves p99 latency, or is SOSP-ready unless the reported metrics show that result under the stated workload. A zero journal-fsync count only supports the narrower claim that strict journal publication has moved out of the foreground epoch-mode write path.",
   "overall_pass": true,
   "schema_version": 1,
@@ -1161,7 +1589,7 @@
   "workload_contract": {
     "cache_state": "not dropped; same mounted-path contract for both modes",
     "group_clients": 4,
-    "group_wait_ns": 100000000,
+    "group_wait_ns": 100000,
     "modes": [
       "strict",
       "epoch-redo-log"

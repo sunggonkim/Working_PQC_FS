@@ -3,6 +3,7 @@
 #include "pqc_admission.h"
 #include "pqc_anchor_worker.h"
 #include "pqc_checkpoint.h"
+#include "pqc_config.h"
 #include "pqc_crypto.h"
 #include "pqc_durability.h"
 #include "pqc_fd_context.h"
@@ -39,6 +40,26 @@ typedef enum {
     DRAIN_WAIT_WRITEBACK,
     DRAIN_WAIT_ALL,
 } drain_wait_mode_t;
+
+typedef enum {
+    PQC_SYNC_ABLATION_FILE_FULL = 0,
+    PQC_SYNC_ABLATION_FILE_NONE,
+    PQC_SYNC_ABLATION_FILE_DATA_ONLY,
+    PQC_SYNC_ABLATION_FILE_DATA_JOURNAL,
+} pqc_file_sync_ablation_mode_t;
+
+static pqc_file_sync_ablation_mode_t file_sync_ablation_mode(void)
+{
+    const char *raw =
+        pqc_config_nonempty_or_default("PQC_SYNC_ABLATION_MODE", "full");
+    if (strcmp(raw, "none") == 0)
+        return PQC_SYNC_ABLATION_FILE_NONE;
+    if (strcmp(raw, "data") == 0)
+        return PQC_SYNC_ABLATION_FILE_DATA_ONLY;
+    if (strcmp(raw, "data-journal") == 0)
+        return PQC_SYNC_ABLATION_FILE_DATA_JOURNAL;
+    return PQC_SYNC_ABLATION_FILE_FULL;
+}
 
 static int marker_path_is_hidden_unlinked(const char *path)
 {
@@ -859,6 +880,9 @@ int pqc_fsync(const char *path, int datasync,
     int need_anchor_flush = 0;
     uint64_t fsync_epoch = 0;
     pqc_durability_site_t final_sync_site = PQC_DURABILITY_SITE_USER_FILE;
+    pqc_file_sync_ablation_mode_t sync_mode = file_sync_ablation_mode();
+    int diagnostic_skip_metadata_sync =
+        sync_mode != PQC_SYNC_ABLATION_FILE_FULL;
 
     pqc_lock_profile_scope_t fd_scope;
     (void)pqc_profiled_mutex_lock(&ctx->fd_lock, "fd_lock", __func__,
@@ -870,10 +894,14 @@ int pqc_fsync(const char *path, int datasync,
         return 0;
     }
     if (!release_idle)
-        res = drain_writeback_locked(fd, ctx, &fd_scope, __func__, 1,
+        res = drain_writeback_locked(
+            fd, ctx, &fd_scope, __func__,
+            sync_mode != PQC_SYNC_ABLATION_FILE_NONE,
                                      DRAIN_WAIT_ALL);
     if (res == 0) {
-        res = sync_dirty_sidecars_without_fd_lock(ctx, &fd_scope, __func__);
+        res = diagnostic_skip_metadata_sync
+            ? 0
+            : sync_dirty_sidecars_without_fd_lock(ctx, &fd_scope, __func__);
         if (res == 0) {
             int metadata_dirty =
                 pqc_fd_context_fsync_dirty_epoch(ctx, &fsync_epoch);
@@ -890,8 +918,11 @@ int pqc_fsync(const char *path, int datasync,
                     ? PQC_DURABILITY_SITE_MARKER_METADATA
                     : PQC_DURABILITY_SITE_USER_FILE;
             need_anchor_flush =
+                !diagnostic_skip_metadata_sync &&
                 metadata_dirty && ctx->valid && ctx->tier != PQC_TIER_NONE &&
                 pqc_anchor_backend() != PQC_ANCHOR_BACKEND_DISABLED;
+            if (diagnostic_skip_metadata_sync)
+                need_final_sync = 0;
         }
     }
     (void)pqc_profiled_mutex_unlock(&ctx->fd_lock, "fd_lock", __func__,
@@ -1039,6 +1070,9 @@ int pqc_truncate(const char *path, off_t size,
             if (size == 0) {
                 pqc_file_state_mapping_cache_mark_complete_empty_locked(
                     state);
+            } else if (previous_size == 0) {
+                pqc_file_state_mapping_cache_mark_complete_empty_locked(
+                    state);
             } else if ((uint64_t)size < previous_size) {
                 pqc_file_state_mapping_cache_mark_unknown_locked(state);
             }
@@ -1142,8 +1176,14 @@ int pqc_fallocate(const char *path, int mode, off_t offset,
             pqc_lock_profile_scope_t commit_scope;
             (void)pqc_profiled_mutex_lock(&state->commit_lock, "commit_lock",
                                           __func__, &commit_scope);
+            uint64_t previous_size = state->logical_size_valid
+                ? state->logical_size
+                : ctx->logical_size;
             state->logical_size = logical_size;
             state->logical_size_valid = 1;
+            if (previous_size == 0 && logical_size > 0)
+                pqc_file_state_mapping_cache_mark_complete_empty_locked(
+                    state);
             if (publish_turn_active)
                 metadata_publish_turn_finish_locked(state, publish_ticket);
             publish_turn_active = 0;

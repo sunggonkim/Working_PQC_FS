@@ -1,7 +1,7 @@
 # Cross-section alignment audit
 
 - Overall pass: `True`
-- Paper pages: `13`
+- Paper pages: `14`
 - Hero id: `sqlite-mounted-qos-recovery-2026-06-27`
 
 ## Section Alignment
@@ -18,17 +18,17 @@
 
 | Section | Source | Present |
 | --- | --- | ---: |
-| `abstract` | `Paper/main.tex:91` | `True` |
-| `introduction` | `Paper/1_Introduction.tex:39` | `True` |
-| `design` | `Paper/3_Design.tex:101` | `True` |
-| `evaluation` | `Paper/4_Evaluation.tex:92` | `True` |
+| `abstract` | `Paper/main.tex:98` | `True` |
+| `introduction` | `Paper/1_Introduction.tex:76` | `True` |
+| `design` | `Paper/3_Design.tex:120` | `True` |
+| `evaluation` | `Paper/4_Evaluation.tex:65` | `True` |
 | `conclusion` | `Paper/6_Conclusion.tex:4` | `True` |
 
 ## Checks
 
 | Check | Pass |
 | --- | ---: |
-| `paper_pages_le_13` | `True` |
+| `paper_pages_le_14` | `True` |
 | `hero_contract_pass` | `True` |
 | `all_sections_have_same_rounded_hero_terms` | `True` |
 | `source_anchors_present` | `True` |

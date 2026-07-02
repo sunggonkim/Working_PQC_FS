@@ -10,11 +10,11 @@
 
 ## Warm-Cache Summary
 
-- `throughput_mib_s` median `0.079114`, 95% CI [`0.0776558`, `0.0800543`]
-- `latency_p50_us` median `69730.3`, 95% CI [`68681.7`, `71827.5`]
-- `latency_p95_us` median `70778.9`, 95% CI [`69730.3`, `71827.5`]
-- `latency_p99_us` median `70778.9`, 95% CI [`69730.3`, `72876`]
-- `latency_p99_9_us` median `70778.9`, 95% CI [`69730.3`, `81264.6`]
+- `throughput_mib_s` median `18.1438`, 95% CI [`18.074`, `18.283`]
+- `latency_p50_us` median `16.064`, 95% CI [`15.808`, `17.792`]
+- `latency_p95_us` median `24.448`, 95% CI [`24.192`, `24.704`]
+- `latency_p99_us` median `27.008`, 95% CI [`26.496`, `27.008`]
+- `latency_p99_9_us` median `44.8`, 95% CI [`40.192`, `48.896`]
 
 ## Retained Artifacts
 

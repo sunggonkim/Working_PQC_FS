@@ -14,19 +14,26 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PDF = ROOT / "Paper" / "Figures" / "fig_evaluation_summary.pdf"
 DEFAULT_PNG = ROOT / "Paper" / "Figures" / "fig_evaluation_summary.png"
+PANEL_KEYPLANE = ROOT / "Paper" / "Figures" / "fig_eval_summary_keyplane.pdf"
+PANEL_QOS = ROOT / "Paper" / "Figures" / "fig_eval_summary_qos.pdf"
+PANEL_FROZEN = ROOT / "Paper" / "Figures" / "fig_eval_summary_frozen.pdf"
 
 
 FROZEN_ROWS = [
     ("Plain", ROOT / "artifacts/validation/frozen_plaintext_contract/frozen_plaintext_contract.json"),
     ("gocryptfs", ROOT / "artifacts/validation/frozen_gocryptfs_contract/frozen_gocryptfs_contract.json"),
-    ("AEGIS-Q", ROOT / "artifacts/validation/frozen_aegisq_contract/frozen_aegisq_contract.json"),
+    ("dm-crypt", ROOT / "artifacts/validation/frozen_dmcrypt_contract/frozen_dmcrypt_contract.json"),
+    ("AEGIS-Q\nstrict", ROOT / "artifacts/validation/frozen_aegisq_contract/frozen_aegisq_contract.json"),
 ]
 SQLITE_CLOSEOUT = ROOT / "artifacts/validation/sqlite_hero_validity_closeout/sqlite_hero_validity_closeout.json"
 KERNEL_QOS_CLOSEOUT = (
     ROOT
     / "artifacts/validation/kernel_qos_hero_integration_closeout/kernel_qos_hero_integration_closeout.json"
 )
-KEYPLANE = ROOT / "artifacts/validation/keyplane_rekey_methodology/keyplane_rekey_workflow.json"
+KEYPLANE_CANDIDATES = [
+    ROOT / "artifacts/validation/keyplane_rekey_phase_map_fixed/files_1024/keyplane_rekey_workflow.json",
+    ROOT / "artifacts/validation/keyplane_rekey_methodology/keyplane_rekey_workflow.json",
+]
 
 
 def load_json(path: Path) -> dict:
@@ -57,16 +64,17 @@ def frozen_panel(ax) -> None:
         lows.append(low)
         highs.append(high)
 
-    colors = ["#5f6b7a", "#4c78a8", "#c44e52"]
-    x = np.arange(len(labels))
-    ax.bar(x, vals, color=colors, width=0.64, yerr=asym_error(vals, lows, highs), capsize=2.5)
-    ax.set_yscale("log")
-    ax.set_xticks(x, labels)
-    ax.set_ylabel("MiB/s, log")
+    colors = ["#5f6b7a", "#4c78a8", "#3b8b6d", "#197278"]
+    y = np.arange(len(labels))
+    ax.barh(y, vals, color=colors, height=0.62)
+    ax.set_xscale("log")
+    ax.set_yticks(y, labels)
+    ax.invert_yaxis()
+    ax.set_xlabel("MiB/s, log")
     ax.set_title("(c) Frozen 4 KiB fdatasync cost")
-    ax.grid(axis="y", which="both", alpha=0.25)
-    for xpos, value in zip(x, vals):
-        ax.text(xpos, value * 1.28, f"{value:.2g}", ha="center", va="bottom", fontsize=6.6)
+    ax.grid(axis="x", which="both", alpha=0.25)
+    for ypos, value in zip(y, vals):
+        ax.text(value * 1.06, ypos, f"{value:.2g}", ha="left", va="center", fontsize=6.6)
 
 
 def sqlite_panel(ax) -> None:
@@ -117,7 +125,7 @@ def sqlite_panel(ax) -> None:
         bar.set_hatch(hatch)
     ax.axhline(10.0, color="#222222", linewidth=0.8, linestyle="--")
     ax.text(5.35, 10.35, "10 ms", fontsize=6.4, ha="right")
-    ax.set_xticks(x, labels, rotation=24, ha="right")
+    ax.set_xticks(x, labels, rotation=18, ha="right")
     ax.set_ylabel("SQLite p99 (ms)")
     ax.set_title("(b) Mounted QoS and kernel controls")
     ax.grid(axis="y", alpha=0.25)
@@ -127,7 +135,8 @@ def sqlite_panel(ax) -> None:
 
 
 def keyplane_panel(ax) -> None:
-    payload = load_json(KEYPLANE)
+    keyplane_path = next(path for path in KEYPLANE_CANDIDATES if path.exists())
+    payload = load_json(keyplane_path)
     rows = {row["mode"]: row for row in payload["mode_summaries"]}
     ordered = [
         ("CPU", rows["cpu_only"], "#3b6fb6"),
@@ -171,6 +180,21 @@ def main() -> int:
     args.pdf.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(args.pdf, bbox_inches="tight")
     fig.savefig(args.png, dpi=300, bbox_inches="tight")
+    for path, plotter, size in [
+        (PANEL_KEYPLANE, keyplane_panel, (2.35, 1.30)),
+        (PANEL_QOS, sqlite_panel, (2.95, 1.30)),
+        (PANEL_FROZEN, frozen_panel, (3.15, 1.10)),
+    ]:
+        pfig, pax = plt.subplots(figsize=size)
+        plotter(pax)
+        pax.set_title("")
+        pax.spines["top"].set_visible(False)
+        pax.spines["right"].set_visible(False)
+        pax.tick_params(axis="both", labelsize=6.4, length=2)
+        pfig.tight_layout(pad=0.2)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        pfig.savefig(path, bbox_inches="tight")
+        plt.close(pfig)
     return 0
 
 

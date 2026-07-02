@@ -5,7 +5,7 @@
     "all_rows_have_paper_scope_anchors": true,
     "all_rows_have_retained_evidence": true,
     "figure_table_audit_pass": true,
-    "paper_pages_le_13": true,
+    "paper_pages_le_14": true,
     "required_rows_have_allowed_status": true
   },
   "duplicate_label_mappings": {},
@@ -15,14 +15,17 @@
     "fig:djc_state_machine",
     "fig:evaluation_summary",
     "fig:first_page_qos",
+    "fig:io_resource_matrix",
     "fig:overall_procedure",
     "fig:problem_boundary",
     "fig:publication_cost_detail",
     "fig:recovery_qos_detail",
+    "fig:resource_contention_closeout",
+    "fig:sync_ablation",
+    "fig:tensorrt_corun_stress",
     "fig:verified_microbench",
     "tab:capability_matrix",
-    "tab:component_contracts",
-    "tab:threat_boundary"
+    "tab:controller_parameters"
   ],
   "label_to_matrix_row": {
     "fig:dataplane_negative_control": [
@@ -35,7 +38,10 @@
       "scalability_pressure_behavior"
     ],
     "fig:first_page_qos": [
-      "scalability_pressure_behavior"
+      "baseline_sota_comparison"
+    ],
+    "fig:io_resource_matrix": [
+      "workload_diversity"
     ],
     "fig:overall_procedure": [
       "protocol_correctness_and_security_obligations"
@@ -44,10 +50,19 @@
       "protocol_correctness_and_security_obligations"
     ],
     "fig:publication_cost_detail": [
-      "time_overhead_breakdown"
+      "workload_diversity"
     ],
     "fig:recovery_qos_detail": [
       "sensitivity_analysis"
+    ],
+    "fig:resource_contention_closeout": [
+      "workload_diversity"
+    ],
+    "fig:sync_ablation": [
+      "time_overhead_breakdown"
+    ],
+    "fig:tensorrt_corun_stress": [
+      "workload_diversity"
     ],
     "fig:verified_microbench": [
       "time_overhead_breakdown"
@@ -55,16 +70,13 @@
     "tab:capability_matrix": [
       "baseline_sota_comparison"
     ],
-    "tab:component_contracts": [
-      "protocol_correctness_and_security_obligations"
-    ],
-    "tab:threat_boundary": [
-      "protocol_correctness_and_security_obligations"
+    "tab:controller_parameters": [
+      "sensitivity_analysis"
     ]
   },
   "missing_label_mappings": [],
   "overall_pass": true,
-  "pages": 13,
+  "pages": 14,
   "required_row_ids": [
     "baseline_sota_comparison",
     "case_study",
@@ -136,7 +148,8 @@
       ],
       "evidence_pass": true,
       "figure_table_labels": [
-        "tab:capability_matrix"
+        "tab:capability_matrix",
+        "fig:first_page_qos"
       ],
       "id": "baseline_sota_comparison",
       "paper_anchor_pass": true,
@@ -147,8 +160,8 @@
           "passes": true,
           "path": "Paper/1_Introduction.tex",
           "terms": [
-            "Table~\\ref{tab:capability_matrix} positions that gap against plaintext, gocryptfs, fscrypt, dm-crypt",
-            "storage-visible policy at the edge encryption boundary"
+            "Table~\\ref{tab:capability_matrix} positions that gap against plaintext, gocryptfs, dm-crypt",
+            "GPU-storage systems"
           ]
         },
         {
@@ -157,8 +170,8 @@
           "passes": true,
           "path": "Paper/10_Discussion_and_Limitations.tex",
           "terms": [
-            "fscrypt is environment-blocked",
-            "measured mode alignment rather than exhaustive kernel comparison"
+            "fscrypt is unavailable with proof",
+            "measured rows are plaintext, gocryptfs, dm-crypt, and AEGIS-Q"
           ]
         }
       ],
@@ -191,7 +204,6 @@
       ],
       "evidence_pass": true,
       "figure_table_labels": [
-        "fig:first_page_qos",
         "fig:evaluation_summary"
       ],
       "id": "scalability_pressure_behavior",
@@ -205,7 +217,7 @@
           "terms": [
             "AEGIS-Q reports 8.15~ms p99",
             "unthrottled storage reports 9.62~ms",
-            "bounded storage-visible control, not a uniqueness or non-storage QoS claim"
+            "improves the foreground tail by throttling elastic storage work"
           ]
         }
       ],
@@ -225,10 +237,31 @@
           "passes": true,
           "path": "artifacts/validation/workload_diversity_matrix/workload_diversity_matrix.json",
           "role": "retained evidence"
+        },
+        {
+          "exists": true,
+          "expected_overall_pass": true,
+          "overall_pass": true,
+          "passes": true,
+          "path": "artifacts/validation/io_resource_matrix/io_resource_matrix.json",
+          "role": "retained evidence"
+        },
+        {
+          "exists": true,
+          "expected_overall_pass": true,
+          "overall_pass": true,
+          "passes": true,
+          "path": "artifacts/validation/resource_contention_closeout/resource_contention_closeout.json",
+          "role": "retained evidence"
         }
       ],
       "evidence_pass": true,
-      "figure_table_labels": [],
+      "figure_table_labels": [
+        "fig:publication_cost_detail",
+        "fig:tensorrt_corun_stress",
+        "fig:io_resource_matrix",
+        "fig:resource_contention_closeout"
+      ],
       "id": "workload_diversity",
       "paper_anchor_pass": true,
       "paper_anchors": [
@@ -239,8 +272,13 @@
           "path": "Paper/4_Evaluation.tex",
           "terms": [
             "SQLite",
+            "GStreamer",
+            "FFmpeg/SVT-AV1",
+            "MCAP sensor-bag",
             "\\texttt{dbm.dumb}",
-            "append-log/cache-manifest"
+            "TensorRT/YOLO co-run interference",
+            "Resource and read-contention closeout",
+            "post-remount authenticated-read evidence"
           ]
         },
         {
@@ -249,7 +287,10 @@
           "passes": true,
           "path": "Paper/10_Discussion_and_Limitations.tex",
           "terms": [
-            "elastic background writes and append-log/cache-manifest remounts",
+            "measured edge-file suite",
+            "targeted read-heavy/writer/resource coverage",
+            "resource-contention closeout",
+            "more application frameworks",
             "not a general POSIX filesystem"
           ]
         }
@@ -276,7 +317,7 @@
           "expected_overall_pass": true,
           "overall_pass": true,
           "passes": true,
-          "path": "artifacts/validation/keyplane_rekey_workflow/keyplane_rekey_workflow.json",
+          "path": "artifacts/validation/keyplane_rekey_phase_map_fixed/files_1024/keyplane_rekey_workflow.json",
           "role": "retained evidence"
         },
         {
@@ -292,7 +333,7 @@
       "figure_table_labels": [
         "fig:dataplane_negative_control",
         "fig:verified_microbench",
-        "fig:publication_cost_detail"
+        "fig:sync_ablation"
       ],
       "id": "time_overhead_breakdown",
       "paper_anchor_pass": true,
@@ -305,9 +346,9 @@
           "terms": [
             "CPU/OpenSSL reaches 1.61~GB/s",
             "cuPQC reaches 1.50~M operations/s",
-            "1.186$\\times$ median speedup",
-            "break-even model",
-            "The ablation manifest then attributes cost"
+            "2.51$\\times$ median GPU/CPU speedup",
+            "decision surface",
+            "Together, the ablations attribute strict-write cost"
           ]
         }
       ],
@@ -331,6 +372,7 @@
       ],
       "evidence_pass": true,
       "figure_table_labels": [
+        "tab:controller_parameters",
         "fig:recovery_qos_detail"
       ],
       "id": "sensitivity_analysis",
@@ -387,7 +429,7 @@
           "passes": true,
           "path": "Paper/4_Evaluation.tex",
           "terms": [
-            "same-run power/thermal observations",
+            "Jetson-class UMA platform",
             "five-run hero medians",
             "three-run kernel QoS controls"
           ]
@@ -474,10 +516,8 @@
       "evidence_pass": true,
       "figure_table_labels": [
         "fig:problem_boundary",
-        "tab:component_contracts",
         "fig:overall_procedure",
-        "fig:djc_state_machine",
-        "tab:threat_boundary"
+        "fig:djc_state_machine"
       ],
       "id": "protocol_correctness_and_security_obligations",
       "paper_anchor_pass": true,
@@ -489,7 +529,7 @@
           "path": "Paper/3_Design.tex",
           "terms": [
             "Figure~\\ref{fig:overall_procedure}",
-            "Table~\\ref{tab:component_contracts}",
+            "architecture-indexed contracts",
             "Figure~\\ref{fig:djc_state_machine}"
           ]
         },
@@ -508,8 +548,8 @@
           "passes": true,
           "path": "Paper/8_Security_Analysis.tex",
           "terms": [
-            "Table~\\ref{tab:threat_boundary}",
-            "not a formal proof of crash consistency"
+            "AEGIS-Q considers an attacker",
+            "not a formal crash proof"
           ]
         }
       ],

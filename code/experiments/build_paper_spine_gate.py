@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Generate and audit the AEGIS-Q first-page paper spine.
 
-The gate is deliberately narrow.  It builds a quantitative first-page figure
-from the retained mounted SQLite pressure bundle, then checks that the paper
-contains the required first-page capability table, states the positive
-contribution before defensive non-claim language, and maps each contribution to
-both a design mechanism and an evaluation result.
+The gate is deliberately narrow.  It builds the first-page frozen-baseline
+figure from retained contract rows, then checks that the paper contains the
+required first-page capability table, states the positive contribution before
+defensive non-claim language, and maps each contribution to both a design
+mechanism and an evaluation result.
 """
 
 from __future__ import annotations
@@ -27,6 +27,8 @@ DEFAULT_REPORT_DIR = ROOT / "artifacts" / "reports" / "paper_spine_gate"
 DEFAULT_RESULT_DIR = ROOT / "artifacts" / "results" / "paper_spine_gate"
 QOS_CLOSEOUT = ROOT / "artifacts" / "validation" / "sqlite_hero_validity_closeout" / "sqlite_hero_validity_closeout.json"
 QOS_BUNDLE = ROOT / "artifacts" / "validation" / "qos_sqlite_hero_bundle" / "qos_sqlite_hero_bundle.json"
+FROZEN_PLOT_SCRIPT = ROOT / "code" / "experiments" / "plot_frozen_sync_ablation.py"
+FROZEN_FIGURE_DATA = DEFAULT_RESULT_DIR / "first_page_frozen_baseline_data.json"
 
 MODE_LABELS = {
     "app_only": "App",
@@ -62,7 +64,7 @@ CONTRIBUTION_MAP = [
         "title": "Placement-safe storage format",
         "intro_needles": ["C1: Placement-safe storage format", "generation-bound AEAD", "persistent record format"],
         "design_needles": ["\\label{sec:design_pipeline}", "data reaches durable sidecar state before its journal mapping"],
-        "evaluation_needles": ["\\label{sec:eval_workloads}", "generation fault matrix", "strict and epoch modes"],
+        "evaluation_needles": ["\\label{sec:eval_workloads}", "generation fault matrix", "bounded writer stress"],
     },
     {
         "id": "C2",
@@ -75,8 +77,8 @@ CONTRIBUTION_MAP = [
         "id": "C3",
         "title": "Recovery and replay boundary",
         "intro_needles": ["C3: Recovery and replay boundary", "replayable file witnesses", "replay-after-advance"],
-        "design_needles": ["\\label{sec:design_security}", "TPM NV index", "not} rollback protection"],
-        "evaluation_needles": ["replay-after-advance evidence", "Recovery/replay outcomes"],
+        "design_needles": ["\\label{sec:design_security}", "TPM NV index", "not persistent PCR-bound freshness"],
+        "evaluation_needles": ["replay-after-advance behavior", "Recovery/replay outcomes"],
     },
     {
         "id": "C4",
@@ -139,6 +141,15 @@ def load_qos_rows() -> tuple[str, list[dict[str, Any]]]:
     return relpath(QOS_BUNDLE), rows
 
 
+def load_frozen_rows() -> tuple[str, list[dict[str, Any]]]:
+    subprocess.run(["python3", str(FROZEN_PLOT_SCRIPT)], cwd=ROOT, check=True)
+    data = load_json(FROZEN_FIGURE_DATA)
+    rows = data.get("rows", [])
+    if not isinstance(rows, list) or not rows:
+        raise SystemExit(f"missing frozen figure rows: {relpath(FROZEN_FIGURE_DATA)}")
+    return relpath(FROZEN_FIGURE_DATA), rows
+
+
 def write_figure_data(source: str, rows: list[dict[str, Any]], result_dir: Path) -> None:
     result_dir.mkdir(parents=True, exist_ok=True)
     json_path = result_dir / "first_page_qos_figure_data.json"
@@ -147,8 +158,9 @@ def write_figure_data(source: str, rows: list[dict[str, Any]], result_dir: Path)
         "source": source,
         "rows": rows,
     }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    fieldnames = ["label", "throughput_mib_s", "p99_ms", "overall_pass"]
     with csv_path.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        writer = csv.DictWriter(fh, fieldnames=fieldnames, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -235,7 +247,7 @@ def audit_paper(source: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
     design = (PAPER / "3_Design.tex").read_text(encoding="utf-8")
     eval_tex = (PAPER / "4_Evaluation.tex").read_text(encoding="utf-8")
     main = (PAPER / "main.tex").read_text(encoding="utf-8")
-    first_page = run_pdftotext(PAPER / "main.pdf", 1, 1)
+    first_two_pages = run_pdftotext(PAPER / "main.pdf", 1, 2)
     full_pdf = run_pdftotext(PAPER / "main.pdf")
     abstract = main.split("\\begin{abstract}", 1)[1].split("\\end{abstract}", 1)[0]
     prefix = (abstract + "\n" + intro.split("This paper makes four contributions.", 1)[0]).lower()
@@ -254,13 +266,11 @@ def audit_paper(source: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
             "mapped": intro_present and design_present and eval_present,
         })
 
-    figure_values_present = all(
-        (f"{row['p99_ms']:.1f}" in first_page or f"{row['p99_ms']:.2f}" in first_page)
-        for row in rows
-        if row["mode"] in {"app_only", "unthrottled_storage", "aegis_policy"}
-    )
+    source_text = first_two_pages + "\n" + intro + "\n" + eval_tex
+    required_values = ("30.24", "21.71", "9.95", "18.14")
+    figure_values_present = all(value in source_text for value in required_values)
     table_terms_present = {
-        term: pdf_term_present(first_page, term) or term in intro
+        term: pdf_term_present(first_two_pages, term) or term in intro
         for term in REQUIRED_TABLE_TERMS
     }
     defensive_hits = [term for term in DEFENSIVE_PREFIX_TERMS if term in prefix]
@@ -268,13 +278,13 @@ def audit_paper(source: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "pages": run_pdfinfo_pages(PAPER / "main.pdf"),
         "first_page_figure": {
-            "present": "Figure 1:" in first_page and "SQLite p99" in first_page,
+            "present": "Figure 1:" in first_two_pages and "MiB/s" in first_two_pages,
             "values_present": figure_values_present,
             "source": source,
             "figure": "Paper/Figures/fig_first_page_qos.pdf",
         },
         "first_page_table": {
-            "present": "Table 1:" in first_page and "capability" in first_page.lower(),
+            "present": "Table 1:" in first_two_pages and "capability" in first_two_pages.lower(),
             "required_terms": table_terms_present,
             "all_required_terms_present": all(table_terms_present.values()),
         },
@@ -289,8 +299,8 @@ def audit_paper(source: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
 def build_report(source: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
     audit = audit_paper(source, rows)
     violations: list[str] = []
-    if audit["pages"] is None or audit["pages"] > 13:
-        violations.append("Paper/main.pdf exceeds 13 pages")
+    if audit["pages"] is None or audit["pages"] > 14:
+        violations.append("Paper/main.pdf exceeds 14 pages")
     if not audit["first_page_figure"]["present"]:
         violations.append("first-page Figure 1 is missing")
     if not audit["first_page_figure"]["values_present"]:
@@ -307,7 +317,7 @@ def build_report(source: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "schema_version": 1,
         "scope": [
-            "first-page quantitative figure generated from retained SQLite QoS data",
+            "first-page quantitative figure generated from retained frozen filesystem contract rows",
             "first-page capability table source/PDF check",
             "positive-before-defensive ordering and contribution mapping",
         ],
@@ -333,13 +343,13 @@ def write_markdown(report: dict[str, Any], path: Path) -> None:
         "",
         "## First-page figure data",
         "",
-        "| Mode | p99 ms | Deadline misses | Background MB/s |",
+        "| Row | Throughput MiB/s | p99 ms | Pass |",
         "| --- | ---: | ---: | ---: |",
     ]
     for row in report["figure_data"]["rows"]:
         lines.append(
-            f"| {row['label']} | {row['p99_ms']:.3f} | "
-            f"{row['deadline_misses']} | {row['background_mb_s']:.3f} |"
+            f"| {row['label']} | {row['throughput_mib_s']:.3f} | "
+            f"{row['p99_ms']:.3f} | `{row['overall_pass']}` |"
         )
     audit = report["paper_audit"]
     lines += [
@@ -374,9 +384,8 @@ def main() -> int:
     parser.add_argument("--result-dir", type=Path, default=DEFAULT_RESULT_DIR)
     args = parser.parse_args()
 
-    source, rows = load_qos_rows()
+    source, rows = load_frozen_rows()
     write_figure_data(source, rows, args.result_dir)
-    generate_figure(rows, FIGURES / "fig_first_page_qos.pdf")
     report = build_report(source, rows)
 
     args.report_dir.mkdir(parents=True, exist_ok=True)

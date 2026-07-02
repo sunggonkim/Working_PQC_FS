@@ -1,0 +1,63 @@
+{
+  "cleanup": {
+    "argv": [
+      "fusermount3",
+      "-u",
+      "/tmp/aegisq-edge-baseline-matrix-oe4w9if_/gocryptfs/gocryptfs_mnt"
+    ],
+    "gocryptfs_returncode": 0,
+    "returncode": 0
+  },
+  "metadata": {
+    "mode": "gocryptfs",
+    "retains_secret_material": false,
+    "workload_count": 1
+  },
+  "mode": "gocryptfs",
+  "mount_metadata": {},
+  "pass": true,
+  "summary": {
+    "mode": "gocryptfs",
+    "pass": true,
+    "workloads": {
+      "opencv_frame_archive": {
+        "files": 480,
+        "latency_p99_or_wall_ms": 1.23601,
+        "pass": true,
+        "throughput_mib_s": 39.717154870791155,
+        "total_mib": 62.69163227081299
+      }
+    }
+  },
+  "wall_ms": 1905.491555,
+  "workloads": [
+    {
+      "category": "vision preprocessing/frame archive",
+      "directory_fsync_ms": 0.05,
+      "frames_requested": 480,
+      "framework": "OpenCV JPEG encode + mounted fsync",
+      "pass": true,
+      "resolution": [
+        640,
+        360
+      ],
+      "summary": {
+        "files": 480,
+        "sha256_first": "b6885aae82aa57e6b58f6c65f136400b06f0f32b945d02109e8cf9ee701878e7",
+        "sha256_last": "4199b84eafabf7a99b1d8192e7ba33063ae3718b76a154c08686c5ac5a7f8cea",
+        "total_bytes": 65736941,
+        "total_mib": 62.69163227081299
+      },
+      "throughput_mib_s": 39.717154870791155,
+      "wall_ms": 1578.452245,
+      "workload": "opencv_frame_archive",
+      "write_fsync_latency": {
+        "count": 480,
+        "max_ms": 1.916074,
+        "p50_ms": 0.788657,
+        "p95_ms": 0.943203,
+        "p99_ms": 1.23601
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+
+  ┌─────────────────────────────────────────────────────┐
+  │  PQC-FUSE v0.1 — Authenticated Encrypted Storage   │
+  │  CPU data plane; optional batch GPU helpers         │
+  └─────────────────────────────────────────────────────┘
+
+[PQC-FUSE 2026-07-02 13:11:18.123] ════════════════════════════════════════════════════════════
+[PQC-FUSE 2026-07-02 13:11:18.123]   PQC-FUSE Session Started
+[PQC-FUSE 2026-07-02 13:11:18.123]   Storage dir : /tmp/aegis_keyplane_cpu_only_nd8l1ax9/store
+[PQC-FUSE 2026-07-02 13:11:18.123]   Mount point : /tmp/aegis_keyplane_cpu_only_nd8l1ax9/mnt
+[PQC-FUSE 2026-07-02 13:11:18.123] ════════════════════════════════════════════════════════════
+[PQC] Admission controller initialized: trace=/home/thor/skim/pqc_encrpyted_fs/artifacts/validation/keyplane_rekey_phase_map_fixed/files_512/warmup_00/cpu_only/admission_trace.jsonl
+[PQC-FUSE 2026-07-02 13:11:18.124] KEM algorithm : ML-KEM-768
+[PQC-FUSE 2026-07-02 13:11:18.124]   public key  : 1184 bytes
+[PQC-FUSE 2026-07-02 13:11:18.124]   secret key  : 2400 bytes
+[PQC-FUSE 2026-07-02 13:11:18.124]   ciphertext  : 1088 bytes
+[PQC-FUSE 2026-07-02 13:11:18.124]   shared secret: 32 bytes
+[PQC-FUSE 2026-07-02 13:11:18.126] Keypair generated in 1406.92 µs
+[PQC-FUSE 2026-07-02 13:11:18.184] Master Key derived successfully (scrypt)
+[PQC-FUSE 2026-07-02 13:11:18.184] Scheduler policy: gpu_min_bytes=131072 coherence_penalty_ns=25000
+[PQC-FUSE 2026-07-02 13:11:18.184] QoS monitor startup skipped for this mount
+[PQC-FUSE 2026-07-02 13:11:18.184] Freshness anchor worker started
+[PQC-FUSE 2026-07-02 13:11:18.184] PQC background rekey worker started
+[PQC-FUSE 2026-07-02 13:11:18.184] Starting FUSE main loop...
+Ignoring invalid max threads value 4294967295 > max (100000).
+[PQC-FUSE 2026-07-02 13:11:18.455] REKEY WORKER: batched 512 files 11293.7µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 13:11:18.455] REKEY WORKER DETAIL: work_bytes=573440 budget_ns=0 decision_reason=0 deferral_reason=0
+[PQC-FUSE 2026-07-02 13:11:22.499] authenticated flush failed: No space left on device
+[PQC-FUSE 2026-07-02 13:11:23.119] Shutting down PQC-FUSE filesystem...
+[PQC-FUSE 2026-07-02 13:11:23.121] PQC background rekey worker stopped
+[PQC-FUSE 2026-07-02 13:11:23.121] Rekey queue stats: accepted=512 duplicate=0 invalid_fd=0 queue_full=0
+[PQC-FUSE 2026-07-02 13:11:23.121] Scheduler stats: submitted=1023 cpu=1023 gpu=0 bytes_cpu=2093056 bytes_gpu=0 migration_ns=0
+[PQC-FUSE 2026-07-02 13:11:23.121] Durability sync stats: fdatasync=0 failures=0 total_ns=0 fsync=0 failures=0 total_ns=0 syncfs=0 failures=0 total_ns=0 user_file=0 data_sidecar=0 journal_sidecar=0 epoch_log=0 anchor_file=0 marker_metadata=0 keyring_metadata=0 parent_dir=0 other=0
+[PQC-FUSE 2026-07-02 13:11:23.121] Durability mounted-operation sync stats: fdatasync=0 failures=0 total_ns=0 fsync=0 failures=0 total_ns=0 syncfs=0 failures=0 total_ns=0 user_file=0 data_sidecar=0 journal_sidecar=0 epoch_log=0 anchor_file=0 marker_metadata=0 keyring_metadata=0 parent_dir=0 other=0
+[PQC] Admission stats: total=0, gpu=0, cpu=0, ai_exhausted=0, deadline=0, size_small=0, stale=0

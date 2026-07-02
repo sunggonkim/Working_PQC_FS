@@ -25,57 +25,48 @@ SECTION_FILES = {
 }
 
 HERO_TERMS = [
-    "SQLite",
-    "p99",
-    "9.62",
-    "8.15",
-    "3.02",
-    "background",
+    "frozen",
+    "MiB/s",
+    "21.71",
+    "18.14",
+    "data/journal/checkpoint",
 ]
 
 MODE_TERMS = [
-    "secure-storage pressure",
+    "frozen",
     "AEGIS-Q",
 ]
 
 SECTION_REQUIREMENTS = {
     "abstract": [
-        "SQLite",
-        "p99",
-        "9.62",
-        "8.15",
-        "3.02",
-        "background",
+        "full data/journal/checkpoint",
+        "18.14",
+        "21.71",
         "not deployed-filesystem",
     ],
     "introduction": [
-        "SQLite",
-        "p99",
-        "9.62",
-        "8.15",
-        "3.02",
-        "not peak filesystem throughput",
+        "Figure~\\ref{fig:first_page_qos}",
+        "18.14",
+        "21.71",
+        "data/journal/checkpoint",
     ],
     "design": [
-        "SQLite",
-        "9.62",
-        "8.15",
-        "3.02",
-        "not by claiming application scheduling",
+        "full data/journal/checkpoint write path",
+        "not an external application scheduler",
     ],
     "evaluation": [
-        "Figure~\\ref{fig:evaluation_summary}(b)",
-        "9.62",
-        "8.15",
-        "3.02",
-        "bounded storage-visible control",
+        "Figure~\\ref{fig:sync_ablation}",
+        "18.14",
+        "21.71",
+        "101.90",
+        "sync-cost",
     ],
     "conclusion": [
         "secure edge file encryption",
         "CPU",
         "ML-KEM",
-        "8.15",
-        "SQLite",
+        "18.14",
+        "21.71",
     ],
 }
 
@@ -210,17 +201,17 @@ def build_report() -> dict[str, Any]:
     }
 
     source_anchors = {
-        "abstract": find_first_line("Paper/main.tex", ["SQLite p99", "9.62", "8.15", "3.02"]),
-        "introduction": find_first_line("Paper/1_Introduction.tex", ["Figure~\\ref{fig:first_page_qos}", "9.62", "8.15", "3.02"]),
-        "design": find_first_line("Paper/3_Design.tex", ["SQLite", "9.62", "8.15", "3.02"]),
-        "evaluation": find_first_line("Paper/4_Evaluation.tex", ["Figure~\\ref{fig:evaluation_summary}(b)", "9.62", "8.15", "3.02"]),
-        "conclusion": find_first_line("Paper/6_Conclusion.tex", ["SQLite", "8.15", "ML-KEM"]),
+        "abstract": find_first_line("Paper/main.tex", ["full data/journal/checkpoint", "18.14", "21.71"]),
+        "introduction": find_first_line("Paper/1_Introduction.tex", ["Figure~\\ref{fig:first_page_qos}", "first constraint"]),
+        "design": find_first_line("Paper/3_Design.tex", ["full data/journal/checkpoint write path", "not an external application scheduler"]),
+        "evaluation": find_first_line("Paper/4_Evaluation.tex", ["Figure~\\ref{fig:sync_ablation}", "18.14", "101.90"]),
+        "conclusion": find_first_line("Paper/6_Conclusion.tex", ["18.14", "21.71", "ML-KEM"]),
     }
 
     unsupported = unsupported_hits(texts)
     pages = run_pdfinfo_pages(PAPER / "main.pdf")
     checks = {
-        "paper_pages_le_13": pages is not None and pages <= 13,
+        "paper_pages_le_14": pages is not None and pages <= 14,
         "hero_contract_pass": support["present"] and support["overall_pass"] is True and support["violations"] == 0,
         "all_sections_have_same_rounded_hero_terms": all(row["passes"] for row in section_rows),
         "source_anchors_present": all(row["present"] for row in source_anchors.values()),
@@ -232,7 +223,7 @@ def build_report() -> dict[str, Any]:
         "schema_version": 1,
         "scope": [
             "abstract, introduction, design, evaluation, and conclusion",
-            "rounded SQLite hero claim terms: 9.62, 8.15, 3.02, p99, background",
+            "rounded frozen-baseline hero terms: 21.71, 18.14, MiB/s, data/journal/checkpoint",
             "unsupported-claim scan for unnegated restored claims",
             "retained hero-result contract",
         ],

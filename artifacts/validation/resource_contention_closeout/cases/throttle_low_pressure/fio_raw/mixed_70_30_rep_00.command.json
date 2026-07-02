@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "fio",
+    "--name=resource_70_30",
+    "--ioengine=psync",
+    "--rw=randrw",
+    "--rwmixread=70",
+    "--bs=4k",
+    "--direct=0",
+    "--fdatasync=1",
+    "--iodepth=1",
+    "--numjobs=1",
+    "--filename=/tmp/aegisq_resource_contention_n798dl0o/throttle_low_pressure/mnt/resource/mixed.dat",
+    "--time_based",
+    "--runtime=4",
+    "--ramp_time=1",
+    "--output-format=json"
+  ],
+  "daemon": {
+    "available": true,
+    "cpu_percent_one_core": 14.507003044611375,
+    "cpu_seconds": 0.96,
+    "pid": 518413,
+    "rss_mib": 75.0546875,
+    "rss_mib_median": 72.9296875,
+    "rss_mib_peak": 72.9296875
+  },
+  "returncode": 0,
+  "stderr": "artifacts/validation/resource_contention_closeout/cases/throttle_low_pressure/fio_raw/mixed_70_30_rep_00.stderr.txt",
+  "stdout_json": "artifacts/validation/resource_contention_closeout/cases/throttle_low_pressure/fio_raw/mixed_70_30_rep_00.json",
+  "timed_out": false,
+  "timeout_s": 90.0,
+  "wall_s": 5.307571150362492
+}

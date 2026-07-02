@@ -1,0 +1,45 @@
+{
+  "acceptable": true,
+  "admission": {
+    "ai_qos_exhausted_records": [],
+    "path": "artifacts/validation/keyplane_rekey_phase_map_fixed/files_2048/warmup_00/cpu_only/admission_trace.jsonl",
+    "records": [],
+    "targets": {
+      "CPU": 0,
+      "GPU": 0
+    }
+  },
+  "files_requested": 2048,
+  "mode": "cpu_only",
+  "rekey": {
+    "event_count": 1,
+    "events": [
+      {
+        "budget_ns": 0,
+        "decision_reason": 0,
+        "deferral_reason": 0,
+        "detail_line": "[PQC-FUSE 2026-07-02 13:13:26.083] REKEY WORKER DETAIL: work_bytes=2293760 budget_ns=0 decision_reason=0 deferral_reason=0",
+        "files": 2048,
+        "line": "[PQC-FUSE 2026-07-02 13:13:26.083] REKEY WORKER: batched 2048 files 45292.4\u00b5s (target=CPU, run=CPU)",
+        "run": "CPU",
+        "target": "CPU",
+        "usec": 45292.4,
+        "work_bytes": 2293760
+      }
+    ],
+    "files_refreshed": 2048,
+    "path": "artifacts/validation/keyplane_rekey_phase_map_fixed/files_2048/warmup_00/cpu_only/mount_logs/pqc_fuse.stderr.txt",
+    "run_counts": {
+      "CPU": 1,
+      "GPU": 0
+    },
+    "sha256": "46e5169ce814a10d05e1d2e0a7ec04b4cff1f92696850b8469d23dddfcd869ca",
+    "target_counts": {
+      "CPU": 1,
+      "GPU": 0
+    }
+  },
+  "scope": "Mounted open-file envelope refresh; not deployed key lifecycle, persistent KEM hierarchy, or foreground QoS recovery.",
+  "throughput_files_per_s": 45217.29914952619,
+  "total_rekey_usec": 45292.4
+}

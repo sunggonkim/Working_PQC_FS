@@ -1,7 +1,7 @@
 # Review acceptance/structure audit
 
 - Same-review exact repeat: unlikely for generation robustness, closed-loop foreground non-storage QoS mismatch, ML-KEM break-even, energy/thermal, strict-path hybrid-barrier criticism, unsupported fscrypt-speedup claims, and baseline-deletion criticism; a reviewer may still prefer a measured fscrypt row for OSDI, but it no longer contradicts the scoped paper claim
-- Logic structure: mostly aligned but missing at least one first-page/claim-spine anchor
+- Logic structure: clear and aligned
 - Accept readiness: defensible under scoped edge-runtime claims; SOSP/OSDI acceptance is still not guaranteed because breadth, measured fscrypt preference, power-loss, and deployment expectations are venue-dependent, but they are no longer contradictions in the current paper claim
 - Gates OK: `True`
 
@@ -14,16 +14,16 @@
 - `mount_credential`: bounded_but_repeatable_if_reviewer_demands_deployment
 - `side_channel`: bounded_but_repeatable_if_reviewer_demands_deployment
 - `generation_robustness`: low_repeat_risk_after_closeout
-- `single_platform_workloads_fscrypt`: medium_repeat_risk_but_not_p0_for_edge_scope
-- `closed_loop_foreground_nonstorage`: low_repeat_risk_after_claim_removal
+- `single_platform_workloads_fscrypt`: low_repeat_risk_after_jetson_workload_suite
+- `closed_loop_foreground_nonstorage`: medium_repeat_risk_after_physical_corun_nonclaim
 - `qos_tradeoff`: low_repeat_risk_after_closeout
 - `mlkem_modest`: low_repeat_risk_after_closeout
 - `power_failure`: bounded_but_repeatable_if_reviewer_demands_deployment
-- `scoping_heavy`: medium_repeat_risk
-- `figures_tables_alignment`: medium_repeat_risk
+- `scoping_heavy`: low_repeat_risk_after_crisper_spine
+- `figures_tables_alignment`: low_repeat_risk_after_figure_table_alignment
 - `related_work_qos_logging`: low_repeat_risk_after_qos_related_work
 - `strict_fuse_impact`: low_repeat_risk_after_closeout
-- `closed_loop_foreground_nonstorage_core_motivation`: low_repeat_risk_after_claim_removal
+- `closed_loop_foreground_nonstorage_core_motivation`: medium_repeat_risk_after_physical_corun_nonclaim
 - `fscrypt_baseline_supported`: low_repeat_risk_after_closeout
 - `energy_thermal_missing`: low_repeat_risk_after_closeout
 - `kernel_integration_path`: medium_repeat_risk_future_kernel_claim_only

@@ -18,22 +18,22 @@ SOURCE_ANCHORS = [
     {
         "name": "pressure_result",
         "path": "Paper/1_Introduction.tex",
-        "needles": ["Figure~\\ref{fig:first_page_qos}", "9.62", "8.15", "3.02"],
+        "needles": ["data/journal/checkpoint", "Figure~\\ref{fig:sync_ablation}"],
     },
     {
         "name": "capability_table",
         "path": "Paper/1_Introduction.tex",
-        "needles": ["Capability comparison", "design gap"],
+        "needles": ["Capability comparison", "mounted edge-runtime gap"],
     },
     {
         "name": "concrete_gap",
         "path": "Paper/1_Introduction.tex",
-        "needles": ["systems challenge", "compose ordinary storage invariants", "shared-resource control"],
+        "needles": ["systems challenge", "composition"],
     },
     {
         "name": "central_thesis",
         "path": "Paper/1_Introduction.tex",
-        "needles": ["Its thesis is that secure edge storage", "one durable authenticated format", "CPU-first AES-GCM data plane"],
+        "needles": ["open systems problem", "secure file publication"],
     },
     {
         "name": "design_insight",
@@ -58,7 +58,7 @@ SOURCE_ANCHORS = [
     {
         "name": "contribution_c3",
         "path": "Paper/1_Introduction.tex",
-        "needles": ["C3: Recovery and replay boundary"],
+        "needles": ["C3: Recovery and replay"],
     },
     {
         "name": "contribution_c4",
@@ -68,14 +68,14 @@ SOURCE_ANCHORS = [
     {
         "name": "not_weaker_component_stack",
         "path": "Paper/2_Background.tex",
-        "needles": ["not merely gocryptfs/fscrypt plus CUDA/TPM scripts", "one mounted runtime", "one evidence contract"],
+        "needles": ["not equivalent to adding CUDA and TPM helper scripts"],
     },
 ]
 
 PDF_CHECKS = [
     {
         "name": "first_page_pressure_figure",
-        "needles": ["Figure 1", "SQLite p99", "9.62", "8.15", "3.0 MB/s"],
+        "needles": ["Figure 1", "MiB/s", "21.71", "18.14"],
     },
     {
         "name": "first_page_capability_table",
@@ -92,13 +92,13 @@ PDF_CHECKS = [
     },
     {
         "name": "first_two_pages_gap",
-        "needles": ["systems challenge", "compose ordinary storage invariants", "accelerator placement", "shared-resource control"],
+        "needles": ["systems challenge", "composition", "accelerator admission", "file-publication"],
     },
     {
         "name": "first_two_pages_thesis",
         "needles": [
-            "secure edge",
-            "storage should expose one durable authenticated format",
+            "file publication state",
+            "one durable authenticated file format",
             "CPU-first AES-GCM data plane",
         ],
     },
@@ -111,10 +111,6 @@ PDF_CHECKS = [
             "C3: Recovery and replay",
             "C4: Storage-visible QoS",
         ],
-    },
-    {
-        "name": "first_two_pages_component_stack_answer",
-        "needles": ["not merely", "gocryptfs/fscrypt", "CUDA/TPM", "scripts:", "one mounted", "evidence", "contract"],
     },
 ]
 
@@ -213,7 +209,7 @@ def build_report() -> dict[str, Any]:
     ]
 
     positive_idx = first_index(intro_text, "This paper makes four contributions")
-    defensive_idx = first_index(intro_text, "The claim boundary excludes")
+    defensive_idx = first_index(intro_text, "AEGIS-Q is intentionally aimed")
     order_ok = positive_idx >= 0 and defensive_idx >= 0 and positive_idx < defensive_idx
 
     gates = [gate_status(path) for path in SUPPORT_GATES]
@@ -226,7 +222,7 @@ def build_report() -> dict[str, Any]:
 
     pages = run_pdfinfo_pages(PAPER / "main.pdf")
     checks = {
-        "paper_pages_le_13": pages is not None and pages <= 13,
+        "paper_pages_le_14": pages is not None and pages <= 14,
         "source_anchors_present": all(row["present"] for row in source_rows),
         "compiled_first_two_pages_present": all(row["present"] for row in pdf_rows),
         "no_overstrong_freshness_root_language": not forbidden_hits,

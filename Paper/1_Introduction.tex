@@ -1,45 +1,96 @@
 \section{Introduction}
 \label{sec:intro}
 
-Edge devices increasingly run local databases, encrypted logs, cache-manifest updates, and encrypted storage on shared DRAM/storage.  Confidentiality and integrity remain mandatory, but a daemon that treats the integrated GPU as a free accelerator can contend with the foreground storage operations it protects.  The systems problem is therefore not filesystem conformance, application scheduling, or throughput encryption in isolation; it is a secure file-encryption runtime that makes CPU/GPU placement, storage-visible QoS, authenticated publication, and fail-closed replay checks one mounted decision surface.  Its thesis is that secure edge storage should expose one durable authenticated format while separating a CPU-first AES-GCM data plane from an elastic GPU/PQC maintenance lane.
+Jetson-class edge devices increasingly keep camera outputs, local databases,
+encrypted logs, model caches, vector spill files, and cache-manifest updates on
+local storage.  These files are long lived, often collected outside a trusted
+datacenter, and must remain confidential and tamper evident even as
+post-quantum key establishment becomes part of the deployment story.  The
+storage stack that protects this data runs on the same unified-memory SoC as
+the foreground analytics pipeline.  Thus, the encryption layer is no longer a
+pure cryptographic component: every secure write competes with foreground
+compute, DRAM bandwidth, and storage bandwidth.
+
+Existing storage-encryption boundaries are strong at protecting bytes, but they
+do not expose the resource state that determines whether secure edge workloads
+remain usable.  A user-space encrypted filesystem sees file operations but not
+GPU slack; a block layer sees sectors but not file-level publication state; a
+GPU storage path can accelerate bulk movement but does not know which writes are
+durability-critical; and kernel I/O controls can prioritize requests without
+understanding key maintenance or authenticated publication.  Consequently, a
+static design makes the wrong tradeoff in both directions: CPU-only execution
+leaves batched post-quantum maintenance throughput unused, while GPU-everything
+encryption can steal shared memory bandwidth from the foreground path it is
+trying to protect.
+
+The open systems problem is therefore to build secure file publication for
+accelerated edge devices: a mounted runtime must preserve one durable
+authenticated file format while deciding, per operation, whether work belongs
+on the CPU foreground path, an elastic GPU/PQC maintenance lane, or a throttled
+background path.  The key observation is that placement must be subordinate to
+storage exposure.  Foreground AES-GCM records should publish through a CPU-first
+data path with explicit data/journal/checkpoint ordering; only independent,
+batched, slack-tolerant PQC maintenance should enter the GPU lane, and it must
+produce the same persistent format as CPU fallback.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.98\columnwidth]{Figures/fig_first_page_qos.pdf}
-  \caption{Frozen-contract write comparison for the baseline set (warm cache, 4~KiB randrw 70/30 with \texttt{fdatasync}).  Bars report median throughput with 95\% CI; labels report p99 latency.}
-  \Description{Log-scale bar chart comparing write throughput for plaintext, gocryptfs, dm-crypt, and AEGIS-Q under the same frozen mixed-write contract; each bar includes p99 latency annotation.}
+  \caption{Frozen-contract write comparison for the baseline set and strict publication path (warm cache, 4~KiB randrw 70/30 with \texttt{fdatasync}).  Bars report median throughput with 95\% CI; labels report p99 latency.  AEGIS-Q reports the full data/journal/checkpoint publication path; Figure~\ref{fig:sync_ablation} decomposes the sync cost.}
+  \Description{Log-scale bar chart comparing write throughput for plaintext, gocryptfs, dm-crypt, and AEGIS-Q full data/journal/checkpoint publication under the same frozen mixed-write contract; each bar includes p99 latency annotation.}
   \label{fig:first_page_qos}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{Capability comparison that defines AEGIS-Q's design gap.  ``Policy'' means storage-visible accelerator/QoS/replay policy, not implementation maturity; $\triangle$ denotes partial or conditional evidence at that boundary.}
+\caption{Capability comparison for the mounted edge-runtime gap.  ``Policy'' means storage-visible accelerator/QoS/replay policy; $\triangle$ denotes partial or conditional support.}
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{tabularx}{\columnwidth}{P{0.27\columnwidth}|P{0.14\columnwidth}|P{0.15\columnwidth}|P{0.15\columnwidth}|Y}
 \toprule
-\textbf{System} & \textbf{File/blk enc.} & \textbf{Replay chk.} & \textbf{UMA policy} & \textbf{Boundary}\\
+\textbf{System} & \textbf{File/blk enc.} & \textbf{Replay chk.} & \textbf{UMA policy} & \textbf{Primary layer}\\
 \midrule
 Plaintext & \xmark & \xmark & \xmark & Lowerfs baseline only\\
-gocryptfs & \cmark & \xmark & \xmark & User-space encryption baseline\\
+gocryptfs/fscrypt & \cmark & \xmark & \xmark & File-encryption baselines\\
 dm-crypt & \cmark & \xmark & \xmark & Block-device encryption\\
 fs-verity/dm-integrity & \pmark & \xmark & \xmark & Read-only file or block integrity\\
 TPM/TEE-backed designs & \pmark & \cmark & \xmark & Hardware trust boundary\\
 GPU-storage systems & \pmark & \xmark & \pmark & Accel. path focus\\
-AEGIS-Q & \cmark & \pmark & \cmark & FUSE runtime with scoped evidence\\
+AEGIS-Q & \cmark & \pmark & \cmark & Mounted edge runtime\\
 \bottomrule
 \end{tabularx}
 \label{tab:capability_matrix}
 \label{tab:applicability_boundary}
 \end{table}
 
-Post-quantum key establishment is relevant to long-lived edge data, but it does not replace symmetric storage encryption.  ML-KEM establishes shared secrets, whereas AES-GCM remains the appropriate mechanism for bulk data records~\cite{mlkem}.  SHA-256 can bind committed-prefix anchor material to persisted metadata~\cite{sha256}.  The systems challenge is therefore to compose ordinary storage invariants---a key hierarchy that survives remount, nonce/generation state that remains safe across crashes, ciphertext durability before metadata publication, and fail-closed recovery---with accelerator placement and shared-resource control.  Table~\ref{tab:capability_matrix} positions that gap against plaintext, gocryptfs, dm-crypt, fs-verity/dm-integrity, TPM/TEE-backed designs, and GPU-storage systems~\cite{dmcrypt, gocryptfs, optee}; the missing cell is storage-visible policy at the edge encryption boundary.
+Post-quantum key establishment is relevant to long-lived edge data, but it does
+not replace symmetric storage encryption.  ML-KEM establishes shared secrets,
+whereas AES-GCM remains the appropriate mechanism for bulk data records~\cite{mlkem}.
+SHA-256 can bind committed-prefix anchor material to persisted metadata~\cite{sha256}.
+The systems challenge is the composition: nonce/generation state, ciphertext
+durability before metadata publication, fail-closed recovery, and accelerator
+admission must be decided at one file-publication point.  Table~\ref{tab:capability_matrix}
+positions that gap against plaintext, gocryptfs, dm-crypt,
+fs-verity/dm-integrity, TPM/TEE-backed designs, and GPU-storage systems~\cite{dmcrypt, gocryptfs, optee}.
 
-Figure~\ref{fig:first_page_qos} is the first-page baseline anchor: under the same frozen write contract, plaintext reports 30.24~MiB/s median, gocryptfs 21.71~MiB/s, dm-crypt 9.95~MiB/s, and AEGIS-Q 0.079~MiB/s.  This is an explicit cost boundary, not a speedup claim.  The point is to make implementation and publication costs visible before discussing QoS and recovery benefits elsewhere in the paper.
+Figure~\ref{fig:first_page_qos} anchors the first constraint in this design
+space.  Under the same frozen write contract, plaintext reports 30.24~MiB/s
+median, gocryptfs 21.71~MiB/s, dm-crypt 9.95~MiB/s, and AEGIS-Q's full
+data/journal/checkpoint publication path reports 18.14~MiB/s.  The result shows
+that a user-level runtime can stay near the closest encrypted-filesystem
+baseline while paying the visible cost of exposing writes only after ciphertext,
+mapping, and checkpoint state are durable.  The remaining question is how that
+runtime should place cryptographic work and elastic writes when the foreground
+edge workload shares the same CPU, GPU, DRAM, and storage.
 
-AEGIS-Q explores this gap as a UMA-aware secure file-encryption runtime.  It adds executor-local managed-memory use and an external-anchor path that can fail closed on replayed state.  The claim ties placement to format invariants, QoS policy, and recovery behavior rather than to a GPU microbenchmark or a general-purpose encrypted-filesystem replacement.
+AEGIS-Q explores this problem as a UMA-aware secure file-encryption runtime.
+It combines executor-local managed-memory use, slack-gated GPU/PQC maintenance,
+storage-visible QoS control, and an external-anchor path that can fail closed
+on replayed state.  The result is not a GPU microbenchmark wrapped around a
+filesystem; it is a mounted path in which placement, publication, QoS, and
+recovery decisions all preserve the same durable encrypted format.
 
-This design framing follows our prior edge-runtime methodology: start from the resource boundary observed on low-power hardware, then show how a small set of mechanisms compose at that boundary rather than reporting an accelerator primitive in isolation~\cite{edgeqsim}.  Here the bottleneck is not abstract "GPU utilization" but the coupled foreground-tail, background-progress, and recovery-exposure boundary of a mounted encrypted runtime.
+This design framing follows our prior edge-runtime methodology: start from the resource boundary on low-power hardware and show composed mechanisms rather than isolated accelerator primitives~\cite{edgeqsim}.  The bottleneck is coupled foreground tail, background progress, and recovery exposure in a mounted encrypted runtime.
 
 The central tension is that the accelerator is both a compute resource and an interference source.  GPU-everything file encryption loses on small authenticated writes; KEM-per-block "full PQC" confuses the key plane with the data plane; static placement ignores UMA contention; kernel QoS controls lack file-encryption semantics.  AEGIS-Q therefore follows one design insight: accelerator placement must be subordinate to storage correctness and foreground slack.  AES-GCM records bind file identifier, block, generation, and length; metadata follows data/journal/checkpoint order; optional GPU work produces format-compatible results or falls back to CPU.  The accelerator is an execution choice, not a security boundary.
 
@@ -47,10 +98,15 @@ This paper makes four contributions.
 \begin{enumerate}
 \item \textbf{C1: Placement-safe storage format.}  AEGIS-Q implements authenticated envelopes, generation-bound AEAD, durable mapping publication, and CPU/GPU rules that do not alter the persistent record format.
 \item \textbf{C2: CPU data lane, GPU/PQC maintenance lane.}  Measurements explain why AES-GCM writes stay on the CPU, while independent ML-KEM envelope-refresh batches can enter the GPU lane only with slack and telemetry permission.
-\item \textbf{C3: Recovery and replay boundary.}  AEGIS-Q separates replayable file witnesses from externally anchored replay-after-advance checks and labels clean-remount, tamper, stale-replay, selected app-crash, and non-claimed power-loss outcomes.
-\item \textbf{C4: Storage-visible QoS control.}  AEGIS-Q includes deterministic admission, platform telemetry to mounted-FUSE throttling, and bounded mounted SQLite-tail recovery under secure-storage pressure.
+\item \textbf{C3: Recovery and replay boundary.}  AEGIS-Q separates lower-filesystem-scoped data/journal/checkpoint recovery from device-cache certification and separates replayable file witnesses from externally anchored replay-after-advance checks.
+\item \textbf{C4: Storage-visible QoS control.}  AEGIS-Q includes deterministic admission, platform telemetry to mounted-FUSE throttling, and a mounted SQLite result with bounded tail recovery under secure-storage pressure.
 \end{enumerate}
 
-The claim boundary excludes \texttt{O\_DIRECT} NVMe-to-UVM DMA, \texttt{io\_uring}/eBPF completion bypass, GPU constant-time execution, persistent PCR-bound freshness, physical power-loss certification, and portability outside Jetson-style accelerated UMA edge storage.
+AEGIS-Q is intentionally aimed at explicit edge file-publication paths.  It does
+not provide shared \texttt{mmap}/\texttt{msync}, arbitrary POSIX namespace races,
+or GPU constant-time execution; it provides no \texttt{O\_DIRECT} NVMe-to-UVM DMA
+and no \texttt{io\_uring}/eBPF completion bypass.  It also does not provide persistent PCR-bound
+freshness, comprehensive rollback resistance, physical power-loss
+certification, or portability outside Jetson-style accelerated UMA edge storage.
 
-The rest of the paper follows the structure of a systems design argument.  Section~\ref{sec:background} states the storage and UMA assumptions and the motivating CPU/GPU placement comparison, Section~\ref{sec:design} presents the format and placement design, Section~\ref{sec:design_impl} records implementation choices that determine the boundary, Section~\ref{sec:security} states the security and recovery model, Section~\ref{sec:evaluation} evaluates the scoped claims, and Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss implications, related work, and limits.
+The rest of the paper states the storage/UMA assumptions, presents the format and placement design, records implementation choices, defines the security/recovery model, evaluates the runtime claims, and discusses related work and limits.

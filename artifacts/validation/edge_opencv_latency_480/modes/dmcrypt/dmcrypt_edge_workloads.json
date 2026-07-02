@@ -1,0 +1,139 @@
+{
+  "cleanup": {
+    "loopdev": "/dev/loop9",
+    "mapper_name": "aegisq_dmcrypt_486144",
+    "removed": true,
+    "steps": [
+      {
+        "artifact": "artifacts/validation/edge_opencv_latency_480/dmcrypt/teardown_logs/00_sync.json",
+        "name": "sync",
+        "result": {
+          "argv": [
+            "sudo",
+            "-S",
+            "-p",
+            "",
+            "sync"
+          ],
+          "available": true,
+          "password_supplied": true,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": ""
+        }
+      },
+      {
+        "artifact": "artifacts/validation/edge_opencv_latency_480/dmcrypt/teardown_logs/01_umount.json",
+        "name": "umount",
+        "result": {
+          "argv": [
+            "sudo",
+            "-S",
+            "-p",
+            "",
+            "umount",
+            "/tmp/dmcrypt_frozen_root_zw3ats55/mnt"
+          ],
+          "available": true,
+          "password_supplied": true,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": ""
+        }
+      },
+      {
+        "artifact": "artifacts/validation/edge_opencv_latency_480/dmcrypt/teardown_logs/02_cryptsetup_close.json",
+        "name": "cryptsetup_close",
+        "result": {
+          "argv": [
+            "sudo",
+            "-S",
+            "-p",
+            "",
+            "cryptsetup",
+            "close",
+            "aegisq_dmcrypt_486144"
+          ],
+          "available": true,
+          "password_supplied": true,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": ""
+        }
+      },
+      {
+        "artifact": "artifacts/validation/edge_opencv_latency_480/dmcrypt/teardown_logs/03_losetup_detach.json",
+        "name": "losetup_detach",
+        "result": {
+          "argv": [
+            "sudo",
+            "-S",
+            "-p",
+            "",
+            "losetup",
+            "-d",
+            "/dev/loop9"
+          ],
+          "available": true,
+          "password_supplied": true,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": ""
+        }
+      }
+    ],
+    "work_dir": "/tmp/dmcrypt_frozen_root_zw3ats55"
+  },
+  "metadata": {
+    "mode": "dmcrypt",
+    "retains_secret_material": false,
+    "workload_count": 1
+  },
+  "mode": "dmcrypt",
+  "mount_metadata": {},
+  "pass": true,
+  "summary": {
+    "mode": "dmcrypt",
+    "pass": true,
+    "workloads": {
+      "opencv_frame_archive": {
+        "files": 480,
+        "latency_p99_or_wall_ms": 12.133982,
+        "pass": true,
+        "throughput_mib_s": 9.056420100846102,
+        "total_mib": 62.69163227081299
+      }
+    }
+  },
+  "wall_ms": 8473.559817,
+  "workloads": [
+    {
+      "category": "vision preprocessing/frame archive",
+      "directory_fsync_ms": 0.008787,
+      "frames_requested": 480,
+      "framework": "OpenCV JPEG encode + mounted fsync",
+      "pass": true,
+      "resolution": [
+        640,
+        360
+      ],
+      "summary": {
+        "files": 480,
+        "sha256_first": "b6885aae82aa57e6b58f6c65f136400b06f0f32b945d02109e8cf9ee701878e7",
+        "sha256_last": "4199b84eafabf7a99b1d8192e7ba33063ae3718b76a154c08686c5ac5a7f8cea",
+        "total_bytes": 65736941,
+        "total_mib": 62.69163227081299
+      },
+      "throughput_mib_s": 9.056420100846102,
+      "wall_ms": 6922.341452,
+      "workload": "opencv_frame_archive",
+      "write_fsync_latency": {
+        "count": 480,
+        "max_ms": 479.318517,
+        "p50_ms": 10.882019,
+        "p95_ms": 11.354889,
+        "p99_ms": 12.133982
+      }
+    }
+  ]
+}

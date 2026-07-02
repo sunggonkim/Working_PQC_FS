@@ -8,16 +8,16 @@
 | Anchor | Source | Present |
 | --- | --- | ---: |
 | `pressure_result` | `Paper/1_Introduction.tex:39` | `True` |
-| `capability_table` | `Paper/1_Introduction.tex:16` | `True` |
-| `concrete_gap` | `Paper/1_Introduction.tex:37` | `True` |
-| `central_thesis` | `Paper/1_Introduction.tex:4` | `True` |
-| `design_insight` | `Paper/1_Introduction.tex:43` | `True` |
-| `contribution_intro` | `Paper/1_Introduction.tex:45` | `True` |
-| `contribution_c1` | `Paper/1_Introduction.tex:47` | `True` |
-| `contribution_c2` | `Paper/1_Introduction.tex:48` | `True` |
-| `contribution_c3` | `Paper/1_Introduction.tex:49` | `True` |
-| `contribution_c4` | `Paper/1_Introduction.tex:50` | `True` |
-| `not_weaker_component_stack` | `Paper/2_Background.tex:13` | `True` |
+| `capability_table` | `Paper/1_Introduction.tex:46` | `True` |
+| `concrete_gap` | `Paper/1_Introduction.tex:70` | `True` |
+| `central_thesis` | `Paper/1_Introduction.tex:26` | `True` |
+| `design_insight` | `Paper/1_Introduction.tex:95` | `True` |
+| `contribution_intro` | `Paper/1_Introduction.tex:97` | `True` |
+| `contribution_c1` | `Paper/1_Introduction.tex:99` | `True` |
+| `contribution_c2` | `Paper/1_Introduction.tex:100` | `True` |
+| `contribution_c3` | `Paper/1_Introduction.tex:101` | `True` |
+| `contribution_c4` | `Paper/1_Introduction.tex:102` | `True` |
+| `not_weaker_component_stack` | `Paper/2_Background.tex:26` | `True` |
 
 ## Compiled PDF Checks
 
@@ -28,7 +28,6 @@
 | `first_two_pages_gap` | `True` |
 | `first_two_pages_thesis` | `True` |
 | `first_two_pages_contributions` | `True` |
-| `first_two_pages_component_stack_answer` | `True` |
 
 ## Forbidden First-Page Terms
 

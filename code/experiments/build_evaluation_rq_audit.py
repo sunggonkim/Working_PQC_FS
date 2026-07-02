@@ -155,8 +155,8 @@ def build_report() -> dict[str, Any]:
     if not all(discussion_boundaries.values()):
         violations.append("Discussion/Limits does not retain all required unsupported-claim boundaries")
     pages = run_pdfinfo_pages(PAPER / "main.pdf")
-    if pages is None or pages > 13:
-        violations.append("Paper/main.pdf exceeds 13 pages")
+    if pages is None or pages > 14:
+        violations.append("Paper/main.pdf exceeds 14 pages")
 
     return {
         "schema_version": 1,

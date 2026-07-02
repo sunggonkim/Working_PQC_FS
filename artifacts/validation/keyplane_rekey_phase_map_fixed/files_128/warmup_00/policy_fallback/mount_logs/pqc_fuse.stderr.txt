@@ -1,0 +1,34 @@
+
+  ┌─────────────────────────────────────────────────────┐
+  │  PQC-FUSE v0.1 — Authenticated Encrypted Storage   │
+  │  CPU data plane; optional batch GPU helpers         │
+  └─────────────────────────────────────────────────────┘
+
+[PQC-FUSE 2026-07-02 13:10:35.763] ════════════════════════════════════════════════════════════
+[PQC-FUSE 2026-07-02 13:10:35.763]   PQC-FUSE Session Started
+[PQC-FUSE 2026-07-02 13:10:35.763]   Storage dir : /tmp/aegis_keyplane_policy_fallback_356v37ru/store
+[PQC-FUSE 2026-07-02 13:10:35.763]   Mount point : /tmp/aegis_keyplane_policy_fallback_356v37ru/mnt
+[PQC-FUSE 2026-07-02 13:10:35.763] ════════════════════════════════════════════════════════════
+[PQC] Admission controller initialized: trace=/home/thor/skim/pqc_encrpyted_fs/artifacts/validation/keyplane_rekey_phase_map_fixed/files_128/warmup_00/policy_fallback/admission_trace.jsonl
+[PQC-FUSE 2026-07-02 13:10:35.765] KEM algorithm : ML-KEM-768
+[PQC-FUSE 2026-07-02 13:10:35.765]   public key  : 1184 bytes
+[PQC-FUSE 2026-07-02 13:10:35.765]   secret key  : 2400 bytes
+[PQC-FUSE 2026-07-02 13:10:35.765]   ciphertext  : 1088 bytes
+[PQC-FUSE 2026-07-02 13:10:35.765]   shared secret: 32 bytes
+[PQC-FUSE 2026-07-02 13:10:35.766] Keypair generated in 1405.43 µs
+[PQC-FUSE 2026-07-02 13:10:35.826] Master Key derived successfully (scrypt)
+[PQC-FUSE 2026-07-02 13:10:35.826] Scheduler policy: gpu_min_bytes=131072 coherence_penalty_ns=25000
+[PQC-FUSE 2026-07-02 13:10:35.826] QoS monitor startup skipped for this mount
+[PQC-FUSE 2026-07-02 13:10:35.826] Freshness anchor worker started
+[PQC-FUSE 2026-07-02 13:10:35.943] PQC background rekey worker started
+[PQC-FUSE 2026-07-02 13:10:35.943] Starting FUSE main loop...
+Ignoring invalid max threads value 4294967295 > max (100000).
+[PQC-FUSE 2026-07-02 13:10:36.083] REKEY WORKER: batched 128 files 2972.0µs (target=CPU, run=CPU)
+[PQC-FUSE 2026-07-02 13:10:36.083] REKEY WORKER DETAIL: work_bytes=143360 budget_ns=0 decision_reason=2 deferral_reason=2
+[PQC-FUSE 2026-07-02 13:10:39.864] Shutting down PQC-FUSE filesystem...
+[PQC-FUSE 2026-07-02 13:10:39.866] PQC background rekey worker stopped
+[PQC-FUSE 2026-07-02 13:10:39.866] Rekey queue stats: accepted=128 duplicate=0 invalid_fd=0 queue_full=0
+[PQC-FUSE 2026-07-02 13:10:39.866] Scheduler stats: submitted=256 cpu=256 gpu=0 bytes_cpu=524288 bytes_gpu=0 migration_ns=0
+[PQC-FUSE 2026-07-02 13:10:39.866] Durability sync stats: fdatasync=0 failures=0 total_ns=0 fsync=0 failures=0 total_ns=0 syncfs=0 failures=0 total_ns=0 user_file=0 data_sidecar=0 journal_sidecar=0 epoch_log=0 anchor_file=0 marker_metadata=0 keyring_metadata=0 parent_dir=0 other=0
+[PQC-FUSE 2026-07-02 13:10:39.866] Durability mounted-operation sync stats: fdatasync=0 failures=0 total_ns=0 fsync=0 failures=0 total_ns=0 syncfs=0 failures=0 total_ns=0 user_file=0 data_sidecar=0 journal_sidecar=0 epoch_log=0 anchor_file=0 marker_metadata=0 keyring_metadata=0 parent_dir=0 other=0
+[PQC] Admission stats: total=1, gpu=0, cpu=0, ai_exhausted=1, deadline=0, size_small=0, stale=0

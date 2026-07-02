@@ -4,13 +4,37 @@
 \subsection{Secure storage primitives}
 \label{sec:bg_sim}
 
-Secure-storage systems choose a protection boundary as well as a cipher.  User-space encrypted filesystems, block encryption, and TEEs occupy different boundaries and trust assumptions~\cite{gocryptfs, dmcrypt, optee}.  Those systems make encryption deployable at mature user, block, or hardware boundaries; AEGIS-Q asks a different runtime question at the mounted edge boundary.  It protects files represented by its own backing format and depends on the kernel, FUSE daemon, OpenSSL/liboqs, and the mount credential.  It is therefore evaluated as a placement/QoS/recovery runtime artifact, not as a replacement for mature encrypted filesystems.
+Secure-storage systems choose a protection layer as well as a cipher.
+User-space encrypted filesystems, block encryption, and TEEs occupy different
+layers and trust assumptions~\cite{gocryptfs, dmcrypt, optee}.  These systems
+make encryption deployable and mature, but their layers separate decisions that
+are coupled on an accelerated edge device.  File encryption can authenticate
+bytes without knowing accelerator slack; block encryption can protect sectors
+without seeing file-level publication; and a TEE can protect a secret without
+controlling storage-visible background pressure.  AEGIS-Q asks the runtime
+question left between those layers: can the mounted file-encryption path make
+publication, accelerator placement, QoS, and remount exposure decisions together
+while keeping one persistent format?
 
 The cryptographic roles are deliberately distinct.  AES-GCM encrypts and authenticates each data block; SHA-256 constructs the committed-prefix root used by the anchor helper; and ML-KEM-768 is a key-establishment primitive rather than a bulk-data primitive~\cite{mlkem, sha256}.  We use ML-KEM only for the optional batched key-plane experiment.  The production FUSE data path derives a random file data-encryption key (DEK), wraps it under a mount-derived key, and uses that DEK for AES-GCM.  This avoids the atypical and expensive design of performing a KEM operation for every block.
 
+The operational reason for a batched key plane is edge lifecycle maintenance, not per-write encryption.  A gateway may refresh envelopes after device enrollment, tenant or camera-group rotation, model-cache credential rollover, or incident response.  These operations touch many long-lived files, tolerate bounded delay, and can fall back to CPU without changing the file format.  They are therefore the right class of work for an elastic GPU/cuPQC lane.
+
 \subsection{Why a mounted runtime?}
 
-AEGIS-Q distinguishes itself by making placement and recovery policy visible at the same boundary as file encryption.  It is not merely gocryptfs plus CUDA/TPM scripts: the research question is whether one mounted runtime can keep authenticated-block publication, storage-visible QoS/admission, optional batched GPU key-plane work, and external replay-after-advance checks under one evidence contract.  The capability matrix on the first page and Figure~\ref{fig:problem_boundary} are not performance rankings.  They explain why AEGIS-Q is evaluated as a placement/QoS runtime rather than as a replacement for mature deployed filesystems: existing encryption layers protect bytes, GPU-storage systems optimize data movement, and kernel controls shape I/O priority, but none of those boundaries simultaneously sees file-encryption state, accelerator slack, UMA pressure, and replay-aware recovery exposure.
+AEGIS-Q places this logic in a mounted runtime because that is the first layer
+that simultaneously observes file identity, write/\texttt{fsync} publication,
+application-visible latency classes, and maintenance work that can be delayed.
+This is not equivalent to adding CUDA and TPM helper scripts to gocryptfs.  The
+research question is whether one mounted path can keep authenticated-block
+publication, storage-visible QoS/admission, optional batched GPU key-plane work,
+and external replay-after-advance checks coordinated.  The capability matrix on
+the first page and Figure~\ref{fig:problem_boundary} are therefore not
+performance rankings.  They show why the edge-runtime layer matters: existing
+encryption layers protect bytes, GPU-storage systems optimize data movement,
+and kernel controls shape I/O priority, but no single layer sees
+file-encryption state, accelerator slack, UMA pressure, and recovery exposure
+at the same time.
 
 \begin{figure}[t]
   \centering
@@ -20,16 +44,45 @@ AEGIS-Q distinguishes itself by making placement and recovery policy visible at 
   \label{fig:problem_boundary}
 \end{figure}
 
-\subsection{Unified memory is not a DMA contract}
+\subsection{Unified memory creates placement pressure}
 \label{sec:bg_mem}
 
-On a unified-memory SoC, CPU and GPU share DRAM capacity and bandwidth; Jetson-class systems are a representative deployment setting~\cite{jetson}.  This makes placement a QoS problem: a GPU job can improve an elastic batch while delaying the foreground path that shares the same memory system.  CUDA managed memory makes an allocation accessible to CPU and GPU code, and prefetch is a performance hint; neither API is a permission bit nor a storage-DMA registration protocol.  The present implementation allocates managed buffers only inside the CUDA executor, prefetches them around a GPU operation, synchronizes the stream before CPU reuse, and accesses backing files with ordinary \texttt{pread}/\texttt{pwrite}.  It does \emph{not} call \texttt{cudaHostRegister}, issue \texttt{O\_DIRECT} into managed memory, or rely on \texttt{cudaStreamAttachMemAsync} as mutual exclusion.
+On a unified-memory SoC, CPU and GPU share DRAM capacity and bandwidth;
+Jetson-class systems are a representative deployment setting~\cite{jetson}.
+This makes placement a QoS problem rather than a simple accelerator decision:
+a GPU job can improve an elastic batch while delaying the foreground file path
+that shares the same memory system.  CUDA managed memory makes an allocation
+accessible to CPU and GPU code, and prefetch is a performance hint; neither API
+is a permission bit nor a storage-DMA registration protocol.  The present
+implementation allocates managed buffers only inside the CUDA executor,
+prefetches them around a GPU operation, synchronizes the stream before CPU
+reuse, and accesses backing files with ordinary \texttt{pread}/\texttt{pwrite}.
+It does \emph{not} call \texttt{cudaHostRegister}, issue \texttt{O\_DIRECT}
+into managed memory, or rely on \texttt{cudaStreamAttachMemAsync} as mutual
+exclusion.
 
-This scope separates API correctness from an optimization hypothesis.  Same-buffer CUDA checksums show executor visibility after a storage read; they do not prove safe registration of every file-cache page, NVMe DMA into managed memory, or deployed page-fault/coherence counter support.  A future direct-I/O path would need a driver/version matrix, pinning and IOMMU evidence, memory-pressure fault injection, and a protocol that excludes DMA, CPU, and GPU concurrent access.
+This distinction separates API correctness from an optimization hypothesis.
+Same-buffer CUDA checksums show executor visibility after a storage read; they
+do not prove safe registration of every file-cache page, NVMe DMA into managed
+memory, or deployed page-fault/coherence counter support.  A future direct-I/O
+path would need a driver/version matrix, pinning, SVA/PASID/IOMMU evidence,
+memory-pressure fault injection, and a protocol that excludes DMA, CPU, and GPU
+concurrent access.
 
 \subsection{Motivating placement comparison}
 
-GPU acceleration is useful only when it amortizes launch, placement, and synchronization costs.  Prior out-of-core systems such as FlashNeuron and Fastensor focus on moving large GPU workloads through storage hierarchies~\cite{flashneuron, fastensor}; their complementary staging perspectives are relevant to the batch boundary considered here~\cite{fastensor, flashneuron}.  GPU-oriented encryption work motivates separating batch placement from the storage format~\cite{spec_gpu_cfs, flashneuron}.  They do not validate this FUSE format or its durability protocol.  Likewise, storage-oriented systems such as SnuQS motivate explicit staging but do not make an NVMe/UVM correctness claim for AEGIS-Q~\cite{snuqs_storage}.  The evaluation therefore asks when a secure-storage runtime should use the CPU fast path, GPU elastic lane, or conservative fallback on the tested platform.
+GPU acceleration is useful only when it amortizes launch, placement, and
+synchronization costs.  Prior out-of-core systems such as FlashNeuron and
+Fastensor focus on moving large GPU workloads through storage hierarchies~\cite{flashneuron, fastensor};
+their complementary staging perspectives are relevant to the batch boundary
+considered here~\cite{fastensor, flashneuron}.  GPU-oriented encryption work
+motivates separating batch placement from the storage format~\cite{spec_gpu_cfs, flashneuron}.
+Likewise, storage-oriented systems such as SnuQS motivate explicit
+staging~\cite{snuqs_storage}.  AEGIS-Q applies the same systems lesson at a
+different layer: acceleration is profitable only for the work unit that can
+tolerate staging, delay, and fallback.  The evaluation therefore asks when a
+secure-storage runtime should use the CPU fast path, GPU elastic lane, or
+conservative fallback on the tested platform.
 
 \begin{figure}[t]
   \centering
@@ -39,7 +92,7 @@ GPU acceleration is useful only when it amortizes launch, placement, and synchro
   \label{fig:dataplane_negative_control}
 \end{figure}
 
-Figure~\ref{fig:dataplane_negative_control} motivates the CPU side of dynamic placement.  AEGIS-Q publishes data in 4~KiB logical blocks, matching the granularity at which many file and page-cache paths expose small writes.  On this path, GPU AES-GCM is not merely slower at 4~KiB; it remains 20.1--2057$\times$ slower through 1~MiB because launch, managed-buffer placement, and synchronization dominate.  CPU-only execution, however, leaves batched PQC throughput unused: cuPQC ML-KEM reaches 1.50~M operations/s versus 64.8~K operations/s on CPU, and the mounted refresh workflow improves from 24.575 to 20.729~ms only when slack admits the GPU.  A static threshold is therefore insufficient because the crossover moves with batch shape, slack, telemetry freshness, and foreground tail latency.  AEGIS-Q keeps bulk data encryption on the CPU path and admits only large, independent, slack-tolerant work into the elastic GPU lane.
+Figure~\ref{fig:dataplane_negative_control} motivates the CPU side of dynamic placement.  AEGIS-Q publishes data in 4~KiB logical blocks, matching the granularity at which many file and page-cache paths expose small writes.  On this path, GPU AES-GCM is not merely slower at 4~KiB; it remains 20.1--2057$\times$ slower through 1~MiB because launch, managed-buffer placement, and synchronization dominate.  CPU-only execution, however, leaves batched PQC throughput unused: cuPQC ML-KEM reaches 1.50~M operations/s versus 64.8~K operations/s on CPU, and the mounted 1,024-file refresh workflow improves from 22.48 to 8.94~ms only when slack admits a warmed GPU lane.  A static threshold is therefore insufficient because the crossover moves with batch shape, slack, telemetry freshness, and foreground tail latency.  AEGIS-Q keeps bulk data encryption on the CPU path and admits only large, independent, slack-tolerant work into the elastic GPU lane.
 
 \subsection{Design requirements}
 
@@ -52,4 +105,7 @@ The resulting system requirements are:
 \item \textbf{Admission before acceleration.} A job with no explicit slack or stale telemetry must take the CPU path even if the GPU is present.
 \end{enumerate}
 
-These requirements shape the rest of the design.  They also explain the paper's evaluation style: negative controls and scoped failures are part of the evidence because they prevent the runtime from inheriting guarantees from mechanisms it does not actually implement.
+These requirements shape the rest of the design.  They also explain the
+evaluation style: negative controls show where acceleration should not be used,
+while recovery and replay tests show which committed file states the mounted
+runtime may expose.

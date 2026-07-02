@@ -1,55 +1,55 @@
 # TensorRT/YOLO CI report
 
-This report is derived from the retained per-trial TensorRT/YOLO interference traces.
+This report is derived from per-trial TensorRT/YOLO physical co-run measurements.
 
-- bootstrap trials: 10000
+- bootstrap trials: 1000
 - statistic: median
 - confidence level: 95%
 
 ## yolov8:adaptive
-- engine: /home/thor/skim/pqc_encrpyted_fs/artifacts/yolov8n.plan
+- engine: /home/thor/skim/pqc_encrpyted_fs/artifacts/models/yolov8n.plan
 - duration_s: 5.0
 - trials: 3
-- pooled sample count: 9361
-- median of trial medians: 0.834357 ms (95% CI 0.829176--0.834967)
-- pooled median: 0.833343 ms
+- pooled sample count: 8885
+- median of trial medians: 0.841103 ms (95% CI 0.836513--0.841921)
+- pooled median: 0.840509 ms
 - trial summaries:
-  - trial 0: median 0.834357 ms (95% CI 0.833852--0.834921), p95 2.637804 ms, p99 2.804910 ms, n=3134
-  - trial 1: median 0.829176 ms (95% CI 0.828704--0.829704), p95 2.639872 ms, p99 2.853056 ms, n=3143
-  - trial 2: median 0.834967 ms (95% CI 0.834351--0.835648), p95 2.640597 ms, p99 2.841459 ms, n=3084
+  - trial 0: median 0.841921 ms (95% CI 0.841333--0.842639), p95 2.767979 ms, p99 2.851836 ms, n=2964
+  - trial 1: median 0.836513 ms (95% CI 0.835732--0.837278), p95 2.761706 ms, p99 2.835583 ms, n=2960
+  - trial 2: median 0.841103 ms (95% CI 0.840510--0.841879), p95 2.775741 ms, p99 2.844946 ms, n=2961
 
 ## yolov8:cpu_only
-- engine: /home/thor/skim/pqc_encrpyted_fs/artifacts/yolov8n.plan
+- engine: /home/thor/skim/pqc_encrpyted_fs/artifacts/models/yolov8n.plan
 - duration_s: 5.0
 - trials: 3
-- pooled sample count: 11914
-- median of trial medians: 0.831991 ms (95% CI 0.827463--0.834527)
-- pooled median: 0.831705 ms
+- pooled sample count: 11683
+- median of trial medians: 0.835417 ms (95% CI 0.834898--0.842278)
+- pooled median: 0.837314 ms
 - trial summaries:
-  - trial 0: median 0.834527 ms (95% CI 0.834296--0.834778), p95 0.893872 ms, p99 0.910291 ms, n=3969
-  - trial 1: median 0.831991 ms (95% CI 0.831741--0.832231), p95 0.904399 ms, p99 0.920638 ms, n=3958
-  - trial 2: median 0.827463 ms (95% CI 0.827194--0.827815), p95 0.890624 ms, p99 0.911423 ms, n=3987
+  - trial 0: median 0.835417 ms (95% CI 0.835138--0.835713), p95 0.898662 ms, p99 0.915326 ms, n=3907
+  - trial 1: median 0.834898 ms (95% CI 0.834620--0.835130), p95 0.896093 ms, p99 0.912308 ms, n=3883
+  - trial 2: median 0.842278 ms (95% CI 0.841944--0.842693), p95 0.904324 ms, p99 0.922367 ms, n=3893
 
 ## yolov8:gpu_only
-- engine: /home/thor/skim/pqc_encrpyted_fs/artifacts/yolov8n.plan
+- engine: /home/thor/skim/pqc_encrpyted_fs/artifacts/models/yolov8n.plan
 - duration_s: 5.0
 - trials: 3
-- pooled sample count: 6402
-- median of trial medians: 0.938852 ms (95% CI 0.901667--0.946403)
-- pooled median: 0.932292 ms
+- pooled sample count: 5633
+- median of trial medians: 0.966736 ms (95% CI 0.934537--0.970269)
+- pooled median: 0.953658 ms
 - trial summaries:
-  - trial 0: median 0.938852 ms (95% CI 0.922658--0.953731), p95 4.861509 ms, p99 5.458449 ms, n=2151
-  - trial 1: median 0.901667 ms (95% CI 0.888926--0.917472), p95 4.784871 ms, p99 4.950362 ms, n=2109
-  - trial 2: median 0.946403 ms (95% CI 0.933518--0.953279), p95 3.003228 ms, p99 3.959701 ms, n=2142
+  - trial 0: median 0.934537 ms (95% CI 0.927713--0.944037), p95 4.844035 ms, p99 5.404368 ms, n=1893
+  - trial 1: median 0.970269 ms (95% CI 0.952889--0.990801), p95 4.861936 ms, p99 5.431833 ms, n=1874
+  - trial 2: median 0.966736 ms (95% CI 0.948029--0.984370), p95 4.820160 ms, p99 5.420399 ms, n=1866
 
 ## yolov8:inference_only
-- engine: /home/thor/skim/pqc_encrpyted_fs/artifacts/yolov8n.plan
+- engine: /home/thor/skim/pqc_encrpyted_fs/artifacts/models/yolov8n.plan
 - duration_s: 5.0
 - trials: 3
-- pooled sample count: 11866
-- median of trial medians: 0.837231 ms (95% CI 0.830093--0.843482)
-- pooled median: 0.837343 ms
+- pooled sample count: 11919
+- median of trial medians: 0.833917 ms (95% CI 0.827556--0.835194)
+- pooled median: 0.832741 ms
 - trial summaries:
-  - trial 0: median 0.843482 ms (95% CI 0.843101--0.843857), p95 0.916288 ms, p99 1.081453 ms, n=3930
-  - trial 1: median 0.837231 ms (95% CI 0.836852--0.837528), p95 0.898324 ms, p99 0.916031 ms, n=3971
-  - trial 2: median 0.830093 ms (95% CI 0.829815--0.830315), p95 0.892933 ms, p99 0.911111 ms, n=3965
+  - trial 0: median 0.827556 ms (95% CI 0.827352--0.827741), p95 0.893814 ms, p99 0.909127 ms, n=4006
+  - trial 1: median 0.835194 ms (95% CI 0.834940--0.835412), p95 0.901325 ms, p99 0.915489 ms, n=3956
+  - trial 2: median 0.833917 ms (95% CI 0.833676--0.834204), p95 0.898111 ms, p99 0.912519 ms, n=3957

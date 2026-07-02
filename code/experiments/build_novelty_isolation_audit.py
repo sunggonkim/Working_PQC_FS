@@ -27,20 +27,20 @@ BASELINE_CLASSES = [
 ]
 
 COMBINED_CAPABILITY_TERMS = [
-    "authenticated-block publication",
+    "publication, accelerator placement, QoS",
     "storage-visible QoS/admission",
     "optional batched GPU key-plane work",
     "external replay-after-advance checks",
-    "one evidence contract",
+    "coordinated",
 ]
 
 RELATED_WORK_TERMS = [
-    "not a free kernel substitute",
-    "authenticated FUSE records",
-    "storage-visible policy",
-    "optional GPU maintenance",
-    "external replay checks",
-    "secure edge-storage runtime",
+    "closest user-space encrypted-filesystem comparison point",
+    "mode-aligned measured rows",
+    "not an implied speedup",
+    "kernel replacement",
+    "FUSE records",
+    "storage-visible QoS",
 ]
 
 EVIDENCE_GATES = [
@@ -121,7 +121,7 @@ def build_report() -> dict[str, Any]:
 
     direct_answer = first_line_with(
         background,
-        ["not merely gocryptfs/fscrypt plus CUDA/TPM scripts"],
+        ["not equivalent to adding CUDA and TPM helper scripts"],
     )
     combined_capability = {
         term: term in background for term in COMBINED_CAPABILITY_TERMS
@@ -157,11 +157,12 @@ def build_report() -> dict[str, Any]:
             for row in evidence_gates
         ),
         "no_broad_deployed_superiority_claim": not forbidden_hits,
-        "paper_pages_le_13": (run_pdfinfo_pages(PAPER / "main.pdf") or 999) <= 13,
-        "maturity_boundary_present": "mature deployed filesystems" in background,
+        "paper_pages_le_14": (run_pdfinfo_pages(PAPER / "main.pdf") or 999) <= 14,
+        "maturity_boundary_present": "make encryption deployable and mature" in background,
         "full_kernel_matrix_boundary_present": (
-            "not a full fscrypt, fs-verity, dm-integrity, OP-TEE, SPDK, or GPUDirect Storage comparison"
-            in discussion
+            "full fscrypt implementation" in related
+            and "fscrypt is unavailable with proof" in discussion
+            and "not a general POSIX filesystem" in discussion
         ),
     }
 

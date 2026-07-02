@@ -1,0 +1,221 @@
+{
+  "created_utc": "2026-07-02T06:31:27Z",
+  "fuse_bin": "build/pqc_fuse",
+  "overall_pass": true,
+  "remount_verify": {
+    "checks": {
+      "encoded_video": {
+        "files": 1,
+        "sha256_first": "d0819966d42896f1c42c6d0892474b41902f02bacf080aca8cc15dc67bc25fd8",
+        "sha256_last": "d0819966d42896f1c42c6d0892474b41902f02bacf080aca8cc15dc67bc25fd8",
+        "total_bytes": 260318,
+        "total_mib": 0.2482585906982422
+      },
+      "gstreamer_frames": {
+        "files": 48,
+        "sha256_first": "b9dc028104155ff4b270db998a157cfda4d7f950e637d077d450d490484e7587",
+        "sha256_last": "9ba33fa5e7725b517487b41faab5d92ad341778ff9a1226b98213d1fb1d4ad3d",
+        "total_bytes": 1286508,
+        "total_mib": 1.2269096374511719
+      },
+      "mcap_sensor_bag": {
+        "files": 1,
+        "sha256_first": "581c50ab2f76aa540782a4d9cceadba666931e743b8cdfb5a1db01a3f60b6477",
+        "sha256_last": "581c50ab2f76aa540782a4d9cceadba666931e743b8cdfb5a1db01a3f60b6477",
+        "total_bytes": 4609322,
+        "total_mib": 4.395792007446289
+      },
+      "opencv_frames": {
+        "files": 48,
+        "sha256_first": "b6885aae82aa57e6b58f6c65f136400b06f0f32b945d02109e8cf9ee701878e7",
+        "sha256_last": "6f1e27b0653d6eabc7771a6f3ed79b98ef0ad5695c060a0471df1db5b6aced8f",
+        "total_bytes": 6573374,
+        "total_mib": 6.268857955932617
+      },
+      "vector_spill": {
+        "files": 24,
+        "sha256_first": "09bb228a1cb0c9c1e1a1f98259b39977e98991f3ee32333d4f7397c0f970275a",
+        "sha256_last": "28d5e9131f30e29c749cfed1ad4380497a39c3f90ad1a8bccd887ac4f2d89703",
+        "total_bytes": 25165824,
+        "total_mib": 24.0
+      }
+    },
+    "pass": true
+  },
+  "schema": "aegisq.edge_data_intensive_suite.v1",
+  "scope": [
+    "Mounted Jetson-style data-intensive edge workload suite.",
+    "Covers multimedia frame ingest, SVT-AV1 video encode output, OpenCV frame archive, robotics/sensor MCAP bags, and AI feature-vector spill.",
+    "Not a DeepStream, Autoware, OpenALPR, ROS2, or MLPerf compliance result."
+  ],
+  "unmount": {
+    "first": {
+      "fuse_rc": -2,
+      "unmount_rc": 0,
+      "unmount_stderr": ""
+    },
+    "second": {
+      "fuse_rc": -2,
+      "unmount_rc": 0,
+      "unmount_stderr": ""
+    }
+  },
+  "workloads": [
+    {
+      "category": "video/multimedia ingest",
+      "command": [
+        "gst-launch-1.0",
+        "-q",
+        "videotestsrc",
+        "num-buffers=48",
+        "pattern=smpte",
+        "!",
+        "video/x-raw,width=640,height=360,framerate=30/1",
+        "!",
+        "videoconvert",
+        "!",
+        "jpegenc",
+        "!",
+        "multifilesink",
+        "location=/tmp/aegisq-edge-data-suite-5gpvyspy/mnt/gstreamer_frames/frame-%05d.jpg"
+      ],
+      "directory_fsync_ms": 0.858231,
+      "frames_requested": 48,
+      "framework": "GStreamer videotestsrc/jpegenc/multifilesink",
+      "pass": true,
+      "resolution": [
+        640,
+        360
+      ],
+      "returncode": 0,
+      "stderr_tail": "",
+      "summary": {
+        "files": 48,
+        "sha256_first": "b9dc028104155ff4b270db998a157cfda4d7f950e637d077d450d490484e7587",
+        "sha256_last": "9ba33fa5e7725b517487b41faab5d92ad341778ff9a1226b98213d1fb1d4ad3d",
+        "total_bytes": 1286508,
+        "total_mib": 1.2269096374511719
+      },
+      "throughput_mib_s": 7.515372856201737,
+      "wall_ms": 163.253329,
+      "workload": "gstreamer_multimedia_frame_ingest"
+    },
+    {
+      "category": "video encode/stream archive",
+      "command": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-y",
+        "-f",
+        "lavfi",
+        "-i",
+        "testsrc2=size=640x360:rate=30",
+        "-frames:v",
+        "90",
+        "-c:v",
+        "libsvtav1",
+        "-preset",
+        "12",
+        "-crf",
+        "38",
+        "/tmp/aegisq-edge-data-suite-5gpvyspy/mnt/encoded_video/edge-stream-av1.mkv"
+      ],
+      "directory_fsync_ms": 0.664,
+      "file_fsync_ms": 0.054009,
+      "frames_requested": 90,
+      "framework": "FFmpeg libsvtav1 encoder",
+      "pass": true,
+      "resolution": [
+        640,
+        360
+      ],
+      "returncode": 0,
+      "stderr_tail": "lected : up to c]\nSvt[info]: -------------------------------------------\nSvt[info]: SVT [config]: main profile\ttier (auto)\tlevel (auto)\nSvt[info]: SVT [config]: width / height / fps numerator / fps denominator \t\t: 640 / 360 / 30 / 1\nSvt[info]: SVT [config]: bit-depth / color format \t\t\t\t\t: 8 / YUV420\nSvt[info]: SVT [config]: preset / tune / pred struct \t\t\t\t\t: 12 / PSNR / random access\nSvt[info]: SVT [config]: gop size / mini-gop size / key-frame type \t\t\t: 161 / 32 / key frame\nSvt[info]: SVT [config]: BRC mode / rate factor \t\t\t\t\t: CRF / 38 \nSvt[info]: -------------------------------------------\n",
+      "summary": {
+        "files": 1,
+        "sha256_first": "d0819966d42896f1c42c6d0892474b41902f02bacf080aca8cc15dc67bc25fd8",
+        "sha256_last": "d0819966d42896f1c42c6d0892474b41902f02bacf080aca8cc15dc67bc25fd8",
+        "total_bytes": 260318,
+        "total_mib": 0.2482585906982422
+      },
+      "throughput_mib_s": 0.27945612829993305,
+      "wall_ms": 888.36338,
+      "workload": "ffmpeg_svt_av1_video_encode"
+    },
+    {
+      "category": "vision preprocessing/frame archive",
+      "directory_fsync_ms": 0.041916,
+      "frames_requested": 48,
+      "framework": "OpenCV JPEG encode + mounted fsync",
+      "pass": true,
+      "resolution": [
+        640,
+        360
+      ],
+      "summary": {
+        "files": 48,
+        "sha256_first": "b6885aae82aa57e6b58f6c65f136400b06f0f32b945d02109e8cf9ee701878e7",
+        "sha256_last": "6f1e27b0653d6eabc7771a6f3ed79b98ef0ad5695c060a0471df1db5b6aced8f",
+        "total_bytes": 6573374,
+        "total_mib": 6.268857955932617
+      },
+      "throughput_mib_s": 17.027062212679787,
+      "wall_ms": 368.170262,
+      "workload": "opencv_frame_archive",
+      "write_fsync_latency": {
+        "count": 48,
+        "max_ms": 112.093289,
+        "p50_ms": 2.495398,
+        "p95_ms": 5.542009,
+        "p99_ms": 112.093289
+      }
+    },
+    {
+      "category": "robotics/autoware-style sensor bag",
+      "channels": 12,
+      "directory_fsync_ms": 0.060315,
+      "framework": "MCAP robotics log writer",
+      "pass": true,
+      "samples_per_segment": 4096,
+      "segments_requested": 24,
+      "summary": {
+        "files": 1,
+        "sha256_first": "581c50ab2f76aa540782a4d9cceadba666931e743b8cdfb5a1db01a3f60b6477",
+        "sha256_last": "581c50ab2f76aa540782a4d9cceadba666931e743b8cdfb5a1db01a3f60b6477",
+        "total_bytes": 4609322,
+        "total_mib": 4.395792007446289
+      },
+      "throughput_mib_s": 81.2637985137429,
+      "wall_ms": 54.092869,
+      "workload": "mcap_sensor_bag"
+    },
+    {
+      "batches_requested": 24,
+      "category": "AI feature/vector spill",
+      "dims": 256,
+      "directory_fsync_ms": 0.334324,
+      "framework": "NumPy float32 vector spill",
+      "pass": true,
+      "summary": {
+        "files": 24,
+        "sha256_first": "09bb228a1cb0c9c1e1a1f98259b39977e98991f3ee32333d4f7397c0f970275a",
+        "sha256_last": "28d5e9131f30e29c749cfed1ad4380497a39c3f90ad1a8bccd887ac4f2d89703",
+        "total_bytes": 25165824,
+        "total_mib": 24.0
+      },
+      "throughput_mib_s": 139.23449905077752,
+      "vectors_per_batch": 1024,
+      "wall_ms": 172.371073,
+      "workload": "feature_vector_spill",
+      "write_fsync_latency": {
+        "count": 24,
+        "max_ms": 29.399481,
+        "p50_ms": 4.549408,
+        "p95_ms": 5.540046,
+        "p99_ms": 29.399481
+      }
+    }
+  ]
+}

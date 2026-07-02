@@ -33,7 +33,7 @@
       "related_work_applicability": true
     }
   },
-  "generated_utc": "2026-07-01T23:17:28Z",
+  "generated_utc": "2026-07-02T01:48:13Z",
   "paper_strategy": [
     "Lead with the runtime-boundary thesis, not the artifact ledger.",
     "Use previous-paper pattern: early figure/table, concrete SOTA gap, named mechanism, quantitative outcome.",
@@ -235,13 +235,19 @@
   "priority_summary": {
     "p0_complete": false,
     "p0_next": [
+      "O1",
       "O2",
-      "O3"
+      "O3",
+      "X13"
     ],
-    "p1_complete": true,
-    "p1_next": [],
-    "p2_complete": true,
-    "p2_next": []
+    "p1_complete": false,
+    "p1_next": [
+      "R5"
+    ],
+    "p2_complete": false,
+    "p2_next": [
+      "R9"
+    ]
   },
   "rows": [
     {
@@ -302,14 +308,14 @@
     },
     {
       "claim_boundary_closed": null,
-      "claim_removed": true,
-      "complete_now": true,
+      "claim_removed": false,
+      "complete_now": false,
       "completion_kind": "paper_claim_removed",
       "evidence": {},
       "evidence_present_count": 0,
       "id": "O1",
       "new_work_required": false,
-      "next_action": "Keep guarded; no immediate implementation needed unless claims expand.",
+      "next_action": "Keep foreground non-storage QoS out of the venue-level claim, or add a same-run foreground workload before reintroducing it.",
       "paper_strategy": "The current target is claim removal: keep SQLite, encrypted logs, and cache-manifest updates as mounted edge-storage workloads.",
       "primary_artifact_pass": false,
       "priority": "P0",
@@ -450,7 +456,7 @@
     {
       "claim_boundary_closed": null,
       "claim_removed": null,
-      "complete_now": true,
+      "complete_now": false,
       "completion_kind": "new_experiment_required",
       "evidence": {
         "artifacts/validation/epoch_mode_depth/epoch_mode_depth.json": [
@@ -466,11 +472,11 @@
       "evidence_present_count": 3,
       "id": "R5",
       "new_work_required": true,
-      "next_action": "Keep guarded; no immediate implementation needed unless claims expand.",
+      "next_action": "Extend epoch publication comparison to multi-writer or higher queue-depth cases.",
       "paper_strategy": "Report wins and losses; do not imply epoch is universally better.",
       "primary_artifact_pass": true,
       "priority": "P1",
-      "required_terms_present": true,
+      "required_terms_present": false,
       "review_pressure": "The review asks how epoch mode behaves at higher queue depth and multi-writer pressure.",
       "target": "Extend epoch-mode evaluation to multi-writer or higher queue-depth workloads with replay-time and p99/p99.9 tradeoffs.",
       "title": "epoch-mode depth"
@@ -556,7 +562,7 @@
     {
       "claim_boundary_closed": null,
       "claim_removed": null,
-      "complete_now": true,
+      "complete_now": false,
       "completion_kind": "paper_positioning",
       "evidence": {
         "artifacts/reports/related_work_applicability/related_work_applicability.json": [
@@ -569,11 +575,11 @@
       "evidence_present_count": 2,
       "id": "R9",
       "new_work_required": false,
-      "next_action": "Keep guarded; no immediate implementation needed unless claims expand.",
+      "next_action": "Strengthen related work against TEE/attested storage without claiming TEE isolation.",
       "paper_strategy": "Use related work to say when AEGIS-Q loses and when its UMA/runtime boundary is the relevant tradeoff.",
       "primary_artifact_pass": true,
       "priority": "P2",
-      "required_terms_present": true,
+      "required_terms_present": false,
       "review_pressure": "The review wants sharper contrast with TEE-mediated secure storage.",
       "target": "Position AEGIS-Q against TEE systems without implying unsupported isolation.",
       "title": "TEE and attested-storage positioning"
@@ -581,7 +587,7 @@
     {
       "claim_boundary_closed": null,
       "claim_removed": null,
-      "complete_now": true,
+      "complete_now": false,
       "completion_kind": "paper_positioning",
       "evidence": {
         "artifacts/reports/evaluation_completeness_matrix/evaluation_completeness_matrix.json": [
@@ -597,11 +603,11 @@
       "evidence_present_count": 3,
       "id": "X13",
       "new_work_required": false,
-      "next_action": "Keep guarded; no immediate implementation needed unless claims expand.",
+      "next_action": "Keep measured plaintext/gocryptfs/dm-crypt/AEGIS-Q rows, keep fscrypt unavailable with proof, and keep GPU-storage/PQC systems as boundary comparisons unless claims expand.",
       "paper_strategy": "Do not delete baselines to avoid bad numbers; make the comparison family explicit in Related Work and Evaluation.",
       "primary_artifact_pass": true,
       "priority": "P0",
-      "required_terms_present": true,
+      "required_terms_present": false,
       "review_pressure": "The latest review asks whether removing baselines or leaving GPU-storage comparisons qualitative is enough.",
       "target": "Preserve direct measured baselines, keep fscrypt as unavailable with proof, and separate GPU-storage/PQC systems as boundary comparisons rather than same-contract baselines.",
       "title": "competitor and baseline boundary"
@@ -637,7 +643,7 @@
   ],
   "schema_version": 1,
   "surface_hygiene": {
-    "no_stale_workload_cues": true,
+    "no_stale_workload_cues": false,
     "policy": "Reviewer-facing surfaces must not reintroduce the old foreground non-storage workload cue unless a same-run workload row is added and the paper claim expands explicitly.",
     "scope": [
       "README.md",
@@ -656,11 +662,24 @@
       "Paper/main.bbl",
       "Paper/main.pdf"
     ],
-    "stale_workload_cue_hits": []
+    "stale_workload_cue_hits": [
+      {
+        "excerpt": "\\caption{Gap-closeout evidence.  Panel~(a) broadens workloads (SQLite, cache-manifest publish/remount, secure inference-log append).  Panel~(b) shows mounted key-plane GPU/CPU spee",
+        "line": 46,
+        "match": "inference",
+        "path": "Paper/4_Evaluation.tex"
+      },
+      {
+        "excerpt": "inference-log append). Panel (b) shows mounted key-plane GPU/CPU speedup versus file-batch size. Panel (c) reports",
+        "line": 908,
+        "match": "inference",
+        "path": "Paper/main.pdf"
+      }
+    ]
   },
   "verdict": {
     "answer_to_user": "Defensible for the scoped edge-runtime claim. O1 is closed by claim removal, O2 by fscrypt baseline-claim removal with kernel/filesystem proof, O3 by the hybrid strict/epoch barrier closeout, O4 by retained power/thermal observations, and X13 by preserving measured baselines while separating GPU-storage/PQC competitors as boundary comparisons. OSDI acceptance is still not guaranteed, but the repeated review no longer maps to an unsupported paper claim.",
     "osdi_strengthening_complete": false,
-    "submission_defense_ready": true
+    "submission_defense_ready": false
   }
 }

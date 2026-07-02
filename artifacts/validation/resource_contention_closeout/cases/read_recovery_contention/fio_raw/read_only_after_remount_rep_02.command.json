@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "fio",
+    "--name=read_only",
+    "--ioengine=psync",
+    "--rw=randread",
+    "--bs=4k",
+    "--direct=0",
+    "--iodepth=1",
+    "--numjobs=1",
+    "--filename=/tmp/aegisq_resource_contention_n798dl0o/read_recovery_contention/mnt/resource/read.dat",
+    "--time_based",
+    "--runtime=4",
+    "--ramp_time=1",
+    "--output-format=json"
+  ],
+  "daemon": {
+    "available": true,
+    "cpu_percent_one_core": 61.9846102805826,
+    "cpu_seconds": 9.95,
+    "pid": 518484,
+    "rss_mib": 71.921875,
+    "rss_mib_median": 71.921875,
+    "rss_mib_peak": 71.921875
+  },
+  "returncode": 0,
+  "stderr": "artifacts/validation/resource_contention_closeout/cases/read_recovery_contention/fio_raw/read_only_after_remount_rep_02.stderr.txt",
+  "stdout_json": "artifacts/validation/resource_contention_closeout/cases/read_recovery_contention/fio_raw/read_only_after_remount_rep_02.json",
+  "timed_out": false,
+  "timeout_s": 90.0,
+  "wall_s": 5.3075192254036665
+}

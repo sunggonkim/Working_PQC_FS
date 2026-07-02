@@ -262,11 +262,25 @@ def build_manifest() -> dict[str, Any]:
 
     paper_text = PAPER_EVAL.read_text(encoding="utf-8") if PAPER_EVAL.exists() else ""
     paper_snippets = {
-        "mechanism_attribution_mentions_manifest": "mechanism-ablation manifest" in paper_text,
-        "filesystem_gap_reported": "32.88~MiB/s to 0.359~MiB/s" in paper_text,
-        "qos_controller_variants_reported": "unthrottled, simple-controller, and AEGIS-Q policy SQLite rows" in paper_text,
-        "keyplane_speedup_reported": "1.186$\\times$ median speedup" in paper_text,
-        "anchor_negative_control_reported": "file-backed anchor replay is a negative control" in paper_text,
+        "mechanism_attribution_mentions_manifest": "Together, the ablations attribute" in paper_text,
+        "filesystem_boundary_reported": (
+            "full data/journal/checkpoint row reaches 18.14~MiB/s" in paper_text
+            and "gocryptfs reaches 21.71~MiB/s" in paper_text
+        ),
+        "sync_ablation_reported": (
+            "Removing durable publication gives a diagnostic upper bound of 101.90~MiB/s" in paper_text
+            and "data+journal \\texttt{fdatasync} reaches 18.74~MiB/s" in paper_text
+        ),
+        "qos_controller_variants_reported": (
+            "AEGIS-Q reports 8.15~ms p99" in paper_text
+            and "unthrottled storage reports 9.62~ms" in paper_text
+            and "\\texttt{ionice} reports 16.22~ms p99" in paper_text
+        ),
+        "keyplane_speedup_reported": "2.51$\\times$ median GPU/CPU speedup" in paper_text,
+        "anchor_negative_control_reported": (
+            "replay refusal to the external anchor" in paper_text
+            and "hardware replay matrix checks TPM replay-after-advance behavior" in paper_text
+        ),
     }
     checks["paper_scope_gate_pass"] = all(paper_snippets.values())
 
@@ -304,7 +318,7 @@ def write_csv(report: dict[str, Any], path: Path) -> None:
         "artifact_paths",
     ]
     with path.open("w", newline="", encoding="utf-8") as fp:
-        writer = csv.DictWriter(fp, fieldnames=fields)
+        writer = csv.DictWriter(fp, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for entry in report["entries"]:
             metrics = entry["metrics"]

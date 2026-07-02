@@ -17,13 +17,6 @@
       "source": "Paper/1_Introduction.tex"
     },
     {
-      "label": "tab:component_contracts",
-      "label_present": true,
-      "obligation": "architecture-indexed contract and invariant boundary",
-      "referenced": true,
-      "source": "Paper/3_Design.tex"
-    },
-    {
       "label": "fig:dataplane_negative_control",
       "label_present": true,
       "obligation": "data-plane placement motivation",
@@ -45,11 +38,11 @@
       "source": "Paper/3_Design.tex"
     },
     {
-      "label": "tab:threat_boundary",
+      "label": "tab:controller_parameters",
       "label_present": true,
-      "obligation": "security threat boundary",
+      "obligation": "admission/QoS parameter reproducibility",
       "referenced": true,
-      "source": "Paper/8_Security_Analysis.tex"
+      "source": "Paper/4_Evaluation.tex"
     },
     {
       "label": "fig:evaluation_summary",
@@ -84,7 +77,7 @@
       "design_needles": [
         "AES-GCM records",
         "file identifier",
-        "Table~\\ref{tab:component_contracts}"
+        "architecture contracts"
       ],
       "design_present": true,
       "evaluation_needles": [
@@ -115,12 +108,12 @@
       "design_present": true,
       "evaluation_needles": [
         "daemon campaign kills",
-        "D/J/C",
+        "data, journal, checkpoint",
         "previous committed payload",
         "latest committed payload"
       ],
       "evaluation_present": true,
-      "mechanism": "D/J/C publication",
+      "mechanism": "data/journal/checkpoint publication",
       "rq": "RQ4"
     },
     {
@@ -169,8 +162,8 @@
       "design_present": true,
       "evaluation_needles": [
         "SQLite transaction latency",
-        "sensitivity bundle",
-        "hysteresis records"
+        "QoS panel varies budget",
+        "hysteresis"
       ],
       "evaluation_present": true,
       "mechanism": "QoS controller",
@@ -211,7 +204,7 @@
     {
       "artifacts": [
         {
-          "path": "artifacts/validation/keyplane_rekey_workflow/keyplane_rekey_workflow.json",
+          "path": "artifacts/validation/keyplane_rekey_phase_map_fixed/files_1024/keyplane_rekey_workflow.json",
           "present": true
         },
         {
@@ -233,8 +226,8 @@
       "design_present": true,
       "evaluation_needles": [
         "ML-KEM-768",
-        "1.186$\\times$ median speedup",
-        "break-even model",
+        "2.51$\\times$ median GPU/CPU speedup",
+        "decision surface",
         "open-file envelope refresh"
       ],
       "evaluation_present": true,
@@ -243,14 +236,14 @@
     }
   ],
   "overall_pass": true,
-  "pages": 13,
+  "pages": 14,
   "previous_source_style_present": true,
   "schema_version": 1,
   "scope": [
     "six required design mechanisms from SUBMISSION_CHECKLIST.md",
     "unique evaluation closure id per mechanism",
     "main-paper figure/table obligation labels",
-    "paper source mapping paragraph and 13-page PDF gate"
+    "paper source mapping paragraph and 14-page PDF gate"
   ],
   "violations": []
 }

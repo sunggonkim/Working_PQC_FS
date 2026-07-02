@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "fio",
+    "--name=frozen_randrw_4k_fdatasync",
+    "--ioengine=psync",
+    "--rw=randrw",
+    "--rwmixread=70",
+    "--bs=4k",
+    "--direct=0",
+    "--fdatasync=1",
+    "--iodepth=1",
+    "--numjobs=1",
+    "--size=1G",
+    "--fallocate=none",
+    "--allow_file_create=0",
+    "--overwrite=1",
+    "--time_based",
+    "--runtime=60",
+    "--ramp_time=10",
+    "--directory=/tmp/aegisq_frozen_mnt__faqb0zs/contract",
+    "--output-format=json"
+  ],
+  "cwd": "/home/thor/skim/pqc_encrpyted_fs",
+  "end_realtime_ns": 1782969100431615042,
+  "label": "warm_rep_02",
+  "returncode": 0,
+  "start_realtime_ns": 1782969030156508259,
+  "stderr": "artifacts/validation/frozen_aegisq_ablation_data-journal/fio_raw/warm_rep_02.stderr.txt",
+  "stdout_json": "artifacts/validation/frozen_aegisq_ablation_data-journal/fio_raw/warm_rep_02.json",
+  "timed_out": false,
+  "timeout_s": null,
+  "wall_seconds": 70.275106783
+}

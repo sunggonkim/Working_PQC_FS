@@ -7,7 +7,7 @@
 
 #include "pqc_format.h"
 
-#define PQC_FILE_STATE_MAPPING_CACHE_CAPACITY 65536U
+#define PQC_FILE_STATE_MAPPING_CACHE_CAPACITY 262144U
 
 typedef struct {
     int present;

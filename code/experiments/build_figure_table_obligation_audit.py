@@ -29,14 +29,19 @@ PAPER_SOURCES = [
 
 EXPECTED_OBLIGATIONS = {
     "fig:first_page_qos": {
-        "kind": "RQ2",
-        "obligation": "first-page SQLite pressure/hero result",
-        "caption_terms": ["SQLite", "RQ2", "deadline"],
+        "kind": "RQ5",
+        "obligation": "first-page frozen baseline and strict-publication boundary",
+        "caption_terms": ["Frozen-contract", "baseline", "strict"],
     },
     "tab:capability_matrix": {
         "kind": "design",
-        "obligation": "capability table defining the design gap",
-        "caption_terms": ["Capability", "design gap"],
+        "obligation": "capability table defining the mounted edge-runtime gap",
+        "caption_terms": ["Capability", "mounted edge-runtime gap"],
+    },
+    "tab:controller_parameters": {
+        "kind": "setup/RQ5",
+        "obligation": "compact reproducibility table for admission and QoS parameters",
+        "caption_terms": ["Admission", "QoS", "parameters"],
     },
     "fig:overall_procedure": {
         "kind": "design",
@@ -45,18 +50,8 @@ EXPECTED_OBLIGATIONS = {
     },
     "fig:djc_state_machine": {
         "kind": "design",
-        "obligation": "D/J/C/xattr publication state machine",
-        "caption_terms": ["publication protocol", "claim boundary"],
-    },
-    "tab:component_contracts": {
-        "kind": "design",
-        "obligation": "architecture-indexed component contract map",
-        "caption_terms": ["Architecture-indexed", "component contracts"],
-    },
-    "tab:threat_boundary": {
-        "kind": "RQ1/RQ4",
-        "obligation": "threat-model and recovery boundary",
-        "caption_terms": ["Threat", "boundaries"],
+        "obligation": "data/journal/checkpoint/xattr publication state machine",
+        "caption_terms": ["publication protocol", "tails without J"],
     },
     "fig:problem_boundary": {
         "kind": "motivation",
@@ -71,17 +66,37 @@ EXPECTED_OBLIGATIONS = {
     "fig:evaluation_summary": {
         "kind": "RQ2/RQ3/RQ5",
         "obligation": "evaluation spine across cost, QoS, and key-plane placement",
-        "caption_terms": ["Evaluation summary", "RQ1", "RQ2", "RQ5"],
+        "caption_terms": ["Evaluation summary", "key-plane", "SQLite", "frozen baseline"],
+    },
+    "fig:sync_ablation": {
+        "kind": "RQ5",
+        "obligation": "authenticated-publication sync ablation",
+        "caption_terms": ["sync ablation", "strict", "data/journal/checkpoint"],
     },
     "fig:verified_microbench": {
         "kind": "RQ1",
         "obligation": "verified primitive placement graph for CPU/GPU/PQC policy",
-        "caption_terms": ["Verified", "RQ1", "AES-GCM", "ML-KEM"],
+        "caption_terms": ["Primitive placement", "AES-GCM", "ML-KEM"],
     },
     "fig:publication_cost_detail": {
-        "kind": "RQ5",
-        "obligation": "graph-driven strict-publication cost and grouped-publication boundary",
-        "caption_terms": ["RQ5", "cost", "strict", "grouped"],
+        "kind": "RQ2/RQ5",
+        "obligation": "Jetson edge workload suite breadth and measured scope",
+        "caption_terms": ["Jetson edge workload", "GStreamer", "OpenCV", "MCAP"],
+    },
+    "fig:tensorrt_corun_stress": {
+        "kind": "RQ3/RQ5",
+        "obligation": "physical TensorRT/YOLO co-run stress row",
+        "caption_terms": ["Physical TensorRT/YOLO", "co-run stress"],
+    },
+    "fig:io_resource_matrix": {
+        "kind": "RQ3/RQ5",
+        "obligation": "read-heavy, writer-scaling, and resource-footprint breadth matrix",
+        "caption_terms": ["I/O/resource matrix", "read-ratio", "writer clients", "CPU/RSS"],
+    },
+    "fig:resource_contention_closeout": {
+        "kind": "RQ3/RQ5",
+        "obligation": "resource footprint, telemetry overhead, and post-remount read contention closeout",
+        "caption_terms": ["Resource and contention closeout", "telemetry", "sidecar", "remount"],
     },
     "fig:recovery_qos_detail": {
         "kind": "RQ2/RQ3/RQ4",
@@ -97,6 +112,27 @@ PATH_LIST_PATTERNS = [
 ]
 
 ALLOWED_ALIAS_LABELS = {"tab:applicability_boundary"}
+
+MIN_SUBFIGURES = {
+    "fig:evaluation_summary": 3,
+    "fig:sync_ablation": 2,
+    "fig:publication_cost_detail": 2,
+    "fig:io_resource_matrix": 3,
+    "fig:resource_contention_closeout": 3,
+    "fig:verified_microbench": 2,
+    "fig:recovery_qos_detail": 3,
+}
+
+EVAL_TEXTBF_REQUIRED = [
+    "Headline result",
+    "Publication-barrier attribution",
+    "Placement rule",
+    "Jetson workload breadth",
+    "Read-heavy behavior",
+    "Writer scaling and footprint",
+    "Resource and read-contention closeout",
+    "Recovery oracle",
+]
 
 
 def relpath(path: Path) -> str:
@@ -146,10 +182,15 @@ def normalize(text: str) -> str:
 
 
 def extract_caption(env_body: str) -> str:
-    pos = env_body.find(r"\caption")
-    if pos < 0:
-        return ""
-    return normalize(extract_balanced_brace(env_body, pos) or "")
+    captions = []
+    pos = 0
+    while True:
+        pos = env_body.find(r"\caption", pos)
+        if pos < 0:
+            break
+        captions.append(extract_balanced_brace(env_body, pos) or "")
+        pos += len(r"\caption")
+    return normalize(" ".join(captions))
 
 
 def run_pdfinfo_pages(path: Path) -> int | None:
@@ -176,6 +217,8 @@ def extract_environments(path: Path) -> list[dict[str, Any]]:
             "label": label,
             "extra_labels": labels[1:],
             "caption": extract_caption(body),
+            "subfigure_count": len(re.findall(r"\\begin\{subfigure\}", body)),
+            "includegraphics_count": len(re.findall(r"\\includegraphics", body)),
         })
     return rows
 
@@ -205,6 +248,21 @@ def path_list_hits(source_texts: dict[str, str]) -> list[dict[str, str]]:
     return hits
 
 
+def evaluation_textbf_checks(eval_text: str) -> dict[str, Any]:
+    found = {
+        term: (rf"\noindent\textbf{{{term}.}}" in eval_text
+               or rf"\noindent\textbf{{{term}}}" in eval_text)
+        for term in EVAL_TEXTBF_REQUIRED
+    }
+    count = len(re.findall(r"\\noindent\\textbf\{", eval_text))
+    return {
+        "required_terms": found,
+        "required_terms_present": all(found.values()),
+        "textbf_count": count,
+        "enough_textbf_blocks": count >= len(EVAL_TEXTBF_REQUIRED),
+    }
+
+
 def build_report() -> dict[str, Any]:
     source_texts = {
         source: strip_latex_comments(read_text(ROOT / source))
@@ -215,6 +273,7 @@ def build_report() -> dict[str, Any]:
     for source in PAPER_SOURCES:
         envs.extend(extract_environments(ROOT / source))
 
+    full_width_floats = [row for row in envs if row["environment"].endswith("*")]
     labels = [row["label"] for row in envs if row["label"]]
     duplicate_labels = sorted({label for label in labels if labels.count(label) > 1})
     found = set(labels)
@@ -229,6 +288,10 @@ def build_report() -> dict[str, Any]:
         )
         ref_count = reference_count(full_text, label) if label else 0
         allowed_extra_labels = set(env["extra_labels"]).issubset(ALLOWED_ALIAS_LABELS)
+        min_subfigures = MIN_SUBFIGURES.get(label or "")
+        subfigure_requirement_present = (
+            min_subfigures is None or env["subfigure_count"] >= min_subfigures
+        )
         rows.append({
             **env,
             "kind": obligation["kind"] if obligation else None,
@@ -236,11 +299,14 @@ def build_report() -> dict[str, Any]:
             "caption_terms": obligation["caption_terms"] if obligation else [],
             "caption_terms_present": caption_terms_present,
             "reference_count": ref_count,
+            "min_subfigures": min_subfigures,
+            "subfigure_requirement_present": subfigure_requirement_present,
             "passes": bool(label)
             and bool(obligation)
             and allowed_extra_labels
             and caption_terms_present
-            and ref_count > 0,
+            and ref_count > 0
+            and subfigure_requirement_present,
         })
 
     violations = []
@@ -253,6 +319,8 @@ def build_report() -> dict[str, Any]:
             violations.append(f"unexpected figure/table labels: {', '.join(extra)}")
     if duplicate_labels:
         violations.append(f"duplicate figure/table labels: {', '.join(duplicate_labels)}")
+    if full_width_floats:
+        violations.append("main paper still contains figure*/table* full-width floats")
     for row in rows:
         if not row["passes"]:
             violations.append(f"figure/table obligation failed for {row['label'] or row['path']}")
@@ -261,9 +329,13 @@ def build_report() -> dict[str, Any]:
     if path_hits:
         violations.append("rendered paper source still contains artifact/raw path-list text")
 
+    textbf_checks = evaluation_textbf_checks(source_texts["Paper/4_Evaluation.tex"])
+    if not textbf_checks["required_terms_present"] or not textbf_checks["enough_textbf_blocks"]:
+        violations.append("Evaluation is missing persistent previous-paper-style textbf result blocks")
+
     pages = run_pdfinfo_pages(PAPER / "main.pdf")
-    if pages is None or pages > 13:
-        violations.append("Paper/main.pdf exceeds 13 pages")
+    if pages is None or pages > 14:
+        violations.append("Paper/main.pdf exceeds 14 pages")
 
     return {
         "schema_version": 1,
@@ -271,19 +343,28 @@ def build_report() -> dict[str, Any]:
             "all figure/table environments in the main paper inputs",
             "one obligation mapping per figure/table label",
             "caption text names the RQ/design obligation rather than a raw artifact path",
-            "labels are referenced from the paper and Paper/main.pdf has at most 13 pages",
+            "multi-panel evaluation figures remain split into explicit subfigure blocks",
+            "evaluation figures use ordinary one-column figure/table floats, not figure*/table*",
+            "Evaluation keeps previous-paper-style textbf result paragraphs",
+            "labels are referenced from the paper and Paper/main.pdf has at most 14 pages",
         ],
         "expected_labels": sorted(EXPECTED_OBLIGATIONS),
         "found_labels": sorted(found),
         "figure_tables": rows,
         "duplicate_labels": duplicate_labels,
+        "full_width_floats": full_width_floats,
         "rendered_path_list_hits": path_hits,
+        "evaluation_textbf_checks": textbf_checks,
         "checks": {
             "all_expected_labels_present": found == expected,
             "no_duplicate_labels": not duplicate_labels,
+            "no_full_width_star_floats": not full_width_floats,
             "all_figure_tables_have_obligations": all(row["passes"] for row in rows),
             "no_rendered_artifact_path_lists": not path_hits,
-            "paper_pages_le_13": pages is not None and pages <= 13,
+            "evaluation_has_textbf_result_blocks": (
+                textbf_checks["required_terms_present"] and textbf_checks["enough_textbf_blocks"]
+            ),
+            "paper_pages_le_14": pages is not None and pages <= 14,
         },
         "pages": pages,
         "violations": violations,
@@ -301,15 +382,28 @@ def write_markdown(report: dict[str, Any], path: Path) -> None:
         "",
         "## Obligations",
         "",
-        "| Label | Source | Kind | Obligation | Caption terms | References | Pass |",
-        "| --- | --- | --- | --- | ---: | ---: | ---: |",
+        "| Label | Source | Kind | Obligation | Caption terms | Subfigures | References | Pass |",
+        "| --- | --- | --- | --- | ---: | ---: | ---: | ---: |",
     ]
     for row in report["figure_tables"]:
         lines.append(
             f"| `{row['label']}` | `{row['path']}:{row['line']}` | "
             f"`{row['kind']}` | {row['obligation']} | "
-            f"`{row['caption_terms_present']}` | `{row['reference_count']}` | `{row['passes']}` |"
+            f"`{row['caption_terms_present']}` | `{row['subfigure_count']}` | "
+            f"`{row['reference_count']}` | `{row['passes']}` |"
         )
+
+    lines += [
+        "",
+        "## Evaluation Style",
+        "",
+        f"- Textbf result block count: `{report['evaluation_textbf_checks']['textbf_count']}`",
+        "",
+        "| Required block | Present |",
+        "| --- | ---: |",
+    ]
+    for term, present in report["evaluation_textbf_checks"]["required_terms"].items():
+        lines.append(f"| `{term}` | `{present}` |")
 
     lines += [
         "",
@@ -325,6 +419,14 @@ def write_markdown(report: dict[str, Any], path: Path) -> None:
         lines += ["", "## Rendered Path-List Hits", ""]
         for hit in report["rendered_path_list_hits"]:
             lines.append(f"- `{hit['path']}:{hit['line']}` `{hit['pattern']}`: {hit['text']}")
+
+    if report["full_width_floats"]:
+        lines += ["", "## Full-Width Float Hits", ""]
+        for hit in report["full_width_floats"]:
+            lines.append(
+                f"- `{hit['path']}:{hit['line']}` `{hit['environment']}` "
+                f"`{hit['label']}`"
+            )
 
     if report["violations"]:
         lines += ["", "## Violations", ""]

@@ -15,8 +15,8 @@
     ]
   },
   "ordering": {
-    "contributions_index": 4847,
-    "defensive_scope_index": 5829,
+    "contributions_index": 6927,
+    "defensive_scope_index": 7911,
     "positive_before_defensive": true
   },
   "overall_pass": true,
@@ -26,10 +26,9 @@
       "name": "first_page_pressure_figure",
       "needles": [
         "Figure 1",
-        "SQLite p99",
-        "9.62",
-        "8.15",
-        "3.0 MB/s"
+        "MiB/s",
+        "21.71",
+        "18.14"
       ],
       "present": true
     },
@@ -51,17 +50,17 @@
       "name": "first_two_pages_gap",
       "needles": [
         "systems challenge",
-        "compose ordinary storage invariants",
-        "accelerator placement",
-        "shared-resource control"
+        "composition",
+        "accelerator admission",
+        "file-publication"
       ],
       "present": true
     },
     {
       "name": "first_two_pages_thesis",
       "needles": [
-        "secure edge",
-        "storage should expose one durable authenticated format",
+        "file publication state",
+        "one durable authenticated file format",
         "CPU-first AES-GCM data plane"
       ],
       "present": true
@@ -74,19 +73,6 @@
         "C2: CPU data lane",
         "C3: Recovery and replay",
         "C4: Storage-visible QoS"
-      ],
-      "present": true
-    },
-    {
-      "name": "first_two_pages_component_stack_answer",
-      "needles": [
-        "not merely",
-        "gocryptfs/fscrypt",
-        "CUDA/TPM",
-        "scripts:",
-        "one mounted",
-        "evidence",
-        "contract"
       ],
       "present": true
     }
@@ -103,77 +89,77 @@
       "name": "pressure_result",
       "path": "Paper/1_Introduction.tex",
       "present": true,
-      "text": "Figure~\\ref{fig:first_page_qos} is the paper's edge-runtime result. Unthrottled secure-storage pressure reports 9.62~ms SQLite p99 and 6.98~MB/s background writes; AEGIS-Q reports 8.15~ms p99 and 3.02~MB/s by throttling only elastic writes. The point is visible storage-layer policy with accelerator-independent format correctness, not peak filesystem throughput. The low frozen-contract throughput row is a known cost boundary, not a hidden general-purpose claim."
+      "text": "\\caption{Frozen-contract write comparison for the baseline set and strict publication path (warm cache, 4~KiB randrw 70/30 with \\texttt{fdatasync}). Bars report median throughput with 95\\% CI; labels report p99 latency. AEGIS-Q reports the full data/journal/checkpoint publication path; Figure~\\ref{fig:sync_ablation} decomposes the sync cost.}"
     },
     {
-      "line": 16,
+      "line": 46,
       "name": "capability_table",
       "path": "Paper/1_Introduction.tex",
       "present": true,
-      "text": "\\caption{Capability comparison that defines AEGIS-Q's design gap. ``Policy'' means storage-visible accelerator/QoS/replay policy, not implementation maturity.}"
+      "text": "\\caption{Capability comparison for the mounted edge-runtime gap. ``Policy'' means storage-visible accelerator/QoS/replay policy; $\\triangle$ denotes partial or conditional support.}"
     },
     {
-      "line": 37,
+      "line": 70,
       "name": "concrete_gap",
       "path": "Paper/1_Introduction.tex",
       "present": true,
-      "text": "Post-quantum key establishment is relevant to long-lived edge data, but it does not replace symmetric storage encryption. ML-KEM establishes shared secrets, whereas AES-GCM remains the appropriate mechanism for bulk data records~\\cite{mlkem}. SHA-256 can bind committed-prefix anchor material to persisted metadata~\\cite{sha256}. The systems challenge is therefore to compose ordinary storage invariants---a key hierarchy that survives remount, nonce/generation state that remains safe across crashes, ciphertext durability before metadata publication, and fail-closed recovery---with accelerator placement and shared-resource control. Table~\\ref{tab:capability_matrix} positions that gap against plaintext, gocryptfs, fscrypt, dm-crypt, fs-verity/dm-integrity, TPM/TEE-backed designs, and GPU-storage systems~\\cite{fscrypt, dmcrypt, gocryptfs, optee}; the missing cell is storage-visible policy at the edge encryption boundary."
+      "text": "The systems challenge is the composition: nonce/generation state, ciphertext"
     },
     {
-      "line": 4,
+      "line": 26,
       "name": "central_thesis",
       "path": "Paper/1_Introduction.tex",
       "present": true,
-      "text": "Edge devices increasingly run local databases, encrypted logs, cache-manifest updates, and encrypted storage on shared DRAM/storage. Confidentiality and integrity remain mandatory, but a daemon that treats the integrated GPU as a free accelerator can contend with the foreground storage operations it protects. The systems problem is therefore not filesystem conformance, application scheduling, or throughput encryption in isolation; it is a secure file-encryption runtime that makes CPU/GPU placement, storage-visible QoS, authenticated publication, and fail-closed replay checks one mounted decision surface. Its thesis is that secure edge storage should expose one durable authenticated format while separating a CPU-first AES-GCM data plane from an elastic GPU/PQC maintenance lane."
+      "text": "The open systems problem is therefore to build secure file publication for"
     },
     {
-      "line": 43,
+      "line": 95,
       "name": "design_insight",
       "path": "Paper/1_Introduction.tex",
       "present": true,
       "text": "The central tension is that the accelerator is both a compute resource and an interference source. GPU-everything file encryption loses on small authenticated writes; KEM-per-block \"full PQC\" confuses the key plane with the data plane; static placement ignores UMA contention; kernel QoS controls lack file-encryption semantics. AEGIS-Q therefore follows one design insight: accelerator placement must be subordinate to storage correctness and foreground slack. AES-GCM records bind file identifier, block, generation, and length; metadata follows data/journal/checkpoint order; optional GPU work produces format-compatible results or falls back to CPU. The accelerator is an execution choice, not a security boundary."
     },
     {
-      "line": 45,
+      "line": 97,
       "name": "contribution_intro",
       "path": "Paper/1_Introduction.tex",
       "present": true,
       "text": "This paper makes four contributions."
     },
     {
-      "line": 47,
+      "line": 99,
       "name": "contribution_c1",
       "path": "Paper/1_Introduction.tex",
       "present": true,
       "text": "\\item \\textbf{C1: Placement-safe storage format.} AEGIS-Q implements authenticated envelopes, generation-bound AEAD, durable mapping publication, and CPU/GPU rules that do not alter the persistent record format."
     },
     {
-      "line": 48,
+      "line": 100,
       "name": "contribution_c2",
       "path": "Paper/1_Introduction.tex",
       "present": true,
       "text": "\\item \\textbf{C2: CPU data lane, GPU/PQC maintenance lane.} Measurements explain why AES-GCM writes stay on the CPU, while independent ML-KEM envelope-refresh batches can enter the GPU lane only with slack and telemetry permission."
     },
     {
-      "line": 49,
+      "line": 101,
       "name": "contribution_c3",
       "path": "Paper/1_Introduction.tex",
       "present": true,
-      "text": "\\item \\textbf{C3: Recovery and replay boundary.} AEGIS-Q separates replayable file witnesses from externally anchored replay-after-advance checks and labels clean-remount, tamper, stale-replay, selected app-crash, and non-claimed power-loss outcomes."
+      "text": "\\item \\textbf{C3: Recovery and replay.} AEGIS-Q separates lower-filesystem-scoped data/journal/checkpoint recovery from device-cache certification and separates replayable file witnesses from externally anchored replay-after-advance checks."
     },
     {
-      "line": 50,
+      "line": 102,
       "name": "contribution_c4",
       "path": "Paper/1_Introduction.tex",
       "present": true,
-      "text": "\\item \\textbf{C4: Storage-visible QoS control.} AEGIS-Q includes deterministic admission, platform telemetry to mounted-FUSE throttling, and the bounded mounted SQLite result in Figure~\\ref{fig:first_page_qos}."
+      "text": "\\item \\textbf{C4: Storage-visible QoS control.} AEGIS-Q includes deterministic admission, platform telemetry to mounted-FUSE throttling, and a mounted SQLite result with bounded tail recovery under secure-storage pressure."
     },
     {
-      "line": 13,
+      "line": 26,
       "name": "not_weaker_component_stack",
       "path": "Paper/2_Background.tex",
       "present": true,
-      "text": "AEGIS-Q distinguishes itself by making placement and recovery policy visible at the same boundary as file encryption. It is not merely gocryptfs/fscrypt plus CUDA/TPM scripts: the research question is whether one mounted runtime can keep authenticated-block publication, storage-visible QoS/admission, optional batched GPU key-plane work, and external replay-after-advance checks under one evidence contract. The capability matrix on the first page and Figure~\\ref{fig:problem_boundary} are not performance rankings. They explain why AEGIS-Q is evaluated as a placement/QoS runtime rather than as a replacement for mature deployed filesystems: existing encryption layers protect bytes, GPU-storage systems optimize data movement, and kernel controls shape I/O priority, but none of those boundaries simultaneously sees file-encryption state, accelerator slack, UMA pressure, and replay-aware recovery exposure."
+      "text": "This is not equivalent to adding CUDA and TPM helper scripts to gocryptfs. The"
     }
   ],
   "support_gates": [

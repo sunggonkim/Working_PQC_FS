@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "fio",
+    "--name=read_ratio",
+    "--ioengine=psync",
+    "--rw=randrw",
+    "--rwmixread=50",
+    "--bs=4k",
+    "--direct=0",
+    "--fdatasync=1",
+    "--iodepth=1",
+    "--numjobs=1",
+    "--filename=/tmp/aegisq_io_matrix_6ntsz1v6/aegisq/aegisq_mnt/io_matrix/ratio.dat",
+    "--time_based",
+    "--runtime=4",
+    "--ramp_time=1",
+    "--output-format=json"
+  ],
+  "daemon": {
+    "available": true,
+    "cpu_percent_one_core": 12.05756619795625,
+    "cpu_seconds": 1.0,
+    "pid": 502892,
+    "rss_mib": 108.609375,
+    "rss_mib_median": 108.609375,
+    "rss_mib_peak": 108.609375
+  },
+  "returncode": 0,
+  "stderr": "artifacts/validation/io_resource_matrix/modes/aegisq/fio_raw/read_ratio_50_rep_00.stderr.txt",
+  "stdout_json": "artifacts/validation/io_resource_matrix/modes/aegisq/fio_raw/read_ratio_50_rep_00.json",
+  "timed_out": false,
+  "timeout_s": 90.0,
+  "wall_s": 5.307657386176288
+}

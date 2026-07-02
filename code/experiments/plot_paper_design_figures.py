@@ -20,7 +20,7 @@ FROZEN_BASELINES = {
     "Plaintext": ROOT / "artifacts/validation/frozen_plaintext_contract/frozen_plaintext_contract.json",
     "gocryptfs": ROOT / "artifacts/validation/frozen_gocryptfs_contract/frozen_gocryptfs_contract.json",
     "dm-crypt": ROOT / "artifacts/validation/frozen_dmcrypt_contract/frozen_dmcrypt_contract.json",
-    "AEGIS-Q": ROOT / "artifacts/validation/frozen_aegisq_contract/frozen_aegisq_contract.json",
+    "AEGIS-Q\nstrict": ROOT / "artifacts/validation/frozen_aegisq_contract/frozen_aegisq_contract.json",
 }
 
 BLUE = "#3b6fb6"
@@ -78,7 +78,7 @@ def arrow(ax, start, end, *, color=GRAY, dashed=False, lw=1.2, rad=0.0):
 
 
 def first_page_qos() -> None:
-    colors = [GRAY, BLUE, ORANGE, TEAL]
+    colors = [GRAY, BLUE, GREEN, TEAL, RED]
     labels = list(FROZEN_BASELINES.keys())
     throughput = []
     lo = []
@@ -94,23 +94,26 @@ def first_page_qos() -> None:
         hi.append(float(thr["ci95_high"]))
         p99_ms.append(float(p99["median"]) / 1000.0)
 
-    plt.rcParams.update({"font.size": 7.3, "pdf.fonttype": 42, "ps.fonttype": 42})
-    fig, ax = plt.subplots(figsize=(3.15, 1.65))
-    x = range(len(labels))
-    yerr = [[v - l for v, l in zip(throughput, lo)], [h - v for v, h in zip(throughput, hi)]]
-    bars = ax.bar(x, throughput, width=0.66, color=colors, yerr=yerr, capsize=2.2)
-    ax.set_ylabel("Write throughput (MiB/s)")
-    ax.set_xticks(list(x), labels)
-    ax.set_yscale("log")
-    ax.set_ylim(min(throughput) * 0.65, max(throughput) * 1.7)
+    plt.rcParams.update({"font.size": 7.0, "pdf.fonttype": 42, "ps.fonttype": 42})
+    fig, ax = plt.subplots(figsize=(3.25, 1.72))
+    y = range(len(labels))
+    xerr = [[v - l for v, l in zip(throughput, lo)], [h - v for v, h in zip(throughput, hi)]]
+    bars = ax.barh(y, throughput, height=0.62, color=colors, xerr=xerr, capsize=2.0)
+    ax.set_xlabel("Throughput (MiB/s, log)")
+    ax.set_yticks(list(y), labels)
+    ax.set_xscale("log")
+    ax.set_xlim(min(throughput) * 0.78, max(throughput) * 2.35)
+    ax.invert_yaxis()
     style_axes(ax)
-    for bar, value, tail in zip(bars, throughput, p99_ms):
-        ax.text(bar.get_x() + bar.get_width() / 2, value * 1.08, f"{value:.2f}",
-                ha="center", va="bottom", fontsize=6.5)
-        ax.text(bar.get_x() + bar.get_width() / 2, max(min(throughput) * 0.75, value * 0.2),
-                f"p99 {tail:.2f} ms", ha="center", va="bottom", fontsize=5.6, color="white")
-    ax.set_title("Frozen write baseline comparison (warm cache)", fontsize=6.5)
-    fig.tight_layout(pad=0.25)
+    ax.grid(False)
+    ax.grid(axis="x", linestyle=":", linewidth=0.5, alpha=0.45)
+    for bar, value, high, tail in zip(bars, throughput, hi, p99_ms):
+        label_x = max(value, high) * 1.08
+        ax.text(label_x, bar.get_y() + bar.get_height() / 2,
+                f"{value:.1f}; p99 {tail:.3f} ms",
+                ha="left", va="center", fontsize=5.4)
+    ax.set_title("Frozen 4 KiB fdatasync contract", fontsize=6.7)
+    fig.tight_layout(pad=0.2)
     save(fig, "fig_first_page_qos")
 
 
@@ -198,7 +201,7 @@ def architecture() -> None:
     draw_box(ax, 0.82, 0.56, 0.13, 0.115, "GPU lane",
              "ML-KEM batch\nmanaged buffers", fc="#ffffff", ec=ORANGE)
 
-    draw_box(ax, 0.13, 0.32, 0.16, 0.115, "D/J/C publish",
+    draw_box(ax, 0.13, 0.32, 0.16, 0.115, "Publish",
              "ciphertext -> journal\n-> checkpoint", fc="#ffffff", ec=TEAL)
     draw_box(ax, 0.36, 0.32, 0.16, 0.115, "Key envelope",
              "scrypt mount key\nHMAC-wrapped DEK", fc="#ffffff", ec=GREEN)

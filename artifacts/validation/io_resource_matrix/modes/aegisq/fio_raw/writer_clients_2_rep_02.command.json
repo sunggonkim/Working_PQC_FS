@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "fio",
+    "--name=writer_scale",
+    "--ioengine=psync",
+    "--rw=randwrite",
+    "--bs=4k",
+    "--direct=0",
+    "--fdatasync=1",
+    "--iodepth=1",
+    "--numjobs=2",
+    "--filename_format=$jobnum",
+    "--allow_file_create=0",
+    "--overwrite=1",
+    "--directory=/tmp/aegisq_io_matrix_6ntsz1v6/aegisq/aegisq_mnt/io_matrix/writers",
+    "--time_based",
+    "--runtime=4",
+    "--ramp_time=1",
+    "--group_reporting=1",
+    "--output-format=json"
+  ],
+  "daemon": {
+    "available": true,
+    "cpu_percent_one_core": 14.127115037315194,
+    "cpu_seconds": 21.87,
+    "pid": 502892,
+    "rss_mib": 117.859375,
+    "rss_mib_median": 117.859375,
+    "rss_mib_peak": 117.859375
+  },
+  "returncode": 0,
+  "stderr": "artifacts/validation/io_resource_matrix/modes/aegisq/fio_raw/writer_clients_2_rep_02.stderr.txt",
+  "stdout_json": "artifacts/validation/io_resource_matrix/modes/aegisq/fio_raw/writer_clients_2_rep_02.json",
+  "timed_out": false,
+  "timeout_s": 90.0,
+  "wall_s": 5.308714698068798
+}

@@ -7,7 +7,7 @@
 
 ## Takeaway
 
-The evaluated envelope is local: authenticated FUSE storage with CPU AES-GCM publication, slack-gated PQC maintenance, executor-local managed memory, and kernel/FUSE-daemon trust. Figure~\ref{fig:first_page_qos} and Figure~\ref{fig:evaluation_summary}(b) reuse the same SQLite hero artifact; elastic background writes and append-log/cache-manifest remounts are mounted behavior, not a separate deployment anecdote. Jetson/CUDA/TPM dependencies limit portability; TPM is replay-after-advance rather than persistent PCR-bound key release; thermal logs cannot establish energy efficiency. Primitive measurements cannot establish steady-state throughput; mounted rows establish SQLite, rekey, remount, and recovery behavior. Future hardening is separate: TPM NV/PCR rollover and backup policy, wider SQLite/embedded-DB modes, packaged artifact release, GPU maintenance or large-write pipelines beyond ML-KEM, and kernel-path acceleration only if publication and recovery oracles remain intact.
+The evaluated envelope is local: authenticated FUSE storage with CPU AES-GCM publication, slack-gated PQC maintenance, executor-local managed memory, and kernel/FUSE-daemon trust. Figure~\ref{fig:first_page_qos} reports the frozen default baseline and strict D/J/C boundary, Figure~\ref{fig:sync_ablation} attributes the sync cost, and Figure~\ref{fig:evaluation_summary}(b) reports mounted SQLite QoS, not a separate deployment anecdote. Jetson/CUDA/TPM dependencies limit portability; thermal logs are observations, not energy-efficiency claims. Primitive measurements do not establish steady-state throughput; mounted rows establish SQLite, rekey, remount, and recovery behavior. Future hardening is TPM NV/PCR lifecycle policy, wider embedded-DB modes, packaged artifacts, GPU maintenance beyond ML-KEM, and kernel-path acceleration only if publication and recovery oracles remain intact.
 
 ## Required Terms
 
@@ -15,12 +15,11 @@ The evaluated envelope is local: authenticated FUSE storage with CPU AES-GCM pub
 | --- | ---: |
 | `evaluated envelope is local` | `True` |
 | `SQLite` | `True` |
-| `elastic background writes` | `True` |
-| `append-log/cache-manifest remounts` | `True` |
 | `authenticated FUSE` | `True` |
 | `Figure~\ref{fig:first_page_qos}` | `True` |
 | `Figure~\ref{fig:evaluation_summary}(b)` | `True` |
 | `not a separate deployment anecdote` | `True` |
+| `mounted rows establish SQLite, rekey, remount` | `True` |
 
 ## Boundary Terms
 

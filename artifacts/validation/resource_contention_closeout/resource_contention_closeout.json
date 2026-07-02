@@ -1,0 +1,706 @@
+{
+  "generated_at_utc": "2026-07-02T11:09:35.998031+00:00",
+  "generated_by": "code/experiments/run_resource_contention_closeout.py",
+  "mixed_cases": [
+    {
+      "case": "baseline_70_30",
+      "cleanup": {
+        "argv": [
+          "fusermount3",
+          "-u",
+          "/tmp/aegisq_resource_contention_n798dl0o/baseline_70_30/mnt"
+        ],
+        "fuse_returncode": 8,
+        "returncode": 0
+      },
+      "description": "70/30 4 KiB randrw without telemetry",
+      "poll_ms": 20,
+      "preparation": [
+        {
+          "path": "/tmp/aegisq_resource_contention_n798dl0o/baseline_70_30/mnt/resource/mixed.dat",
+          "size_mib": 64,
+          "wall_s": 0.15891262609511614
+        }
+      ],
+      "pressure": 0.1,
+      "rows": [
+        {
+          "case": "baseline_70_30",
+          "daemon": {
+            "available": true,
+            "cpu_percent_one_core": 14.504093792841358,
+            "cpu_seconds": 0.97,
+            "pid": 518285,
+            "rss_mib": 74.98046875,
+            "rss_mib_median": 72.85546875,
+            "rss_mib_peak": 72.98046875
+          },
+          "fio_json": "artifacts/validation/resource_contention_closeout/cases/baseline_70_30/fio_raw/mixed_70_30_rep_00.json",
+          "fio_stderr": "artifacts/validation/resource_contention_closeout/cases/baseline_70_30/fio_raw/mixed_70_30_rep_00.stderr.txt",
+          "fio_sys_cpu_pct": 2.075,
+          "fio_usr_cpu_pct": 0.75,
+          "latency_p99_us": 27.008,
+          "matrix": "mixed_70_30",
+          "read_iops": 3208.197951,
+          "read_mib_s": 12.532023244188952,
+          "read_p99_us": 27.008,
+          "repetition": 0,
+          "returncode": 0,
+          "throughput_mib_s": 17.77680579855036,
+          "timed_out": false,
+          "valid": true,
+          "wall_s": 5.308616153895855,
+          "write_iops": 1342.664334,
+          "write_mib_s": 5.244782554361409,
+          "write_p99_us": 15.296
+        },
+        {
+          "case": "baseline_70_30",
+          "daemon": {
+            "available": true,
+            "cpu_percent_one_core": 14.69170344981899,
+            "cpu_seconds": 1.75,
+            "pid": 518285,
+            "rss_mib": 90.98046875,
+            "rss_mib_median": 88.98046875,
+            "rss_mib_peak": 88.98046875
+          },
+          "fio_json": "artifacts/validation/resource_contention_closeout/cases/baseline_70_30/fio_raw/mixed_70_30_rep_01.json",
+          "fio_stderr": "artifacts/validation/resource_contention_closeout/cases/baseline_70_30/fio_raw/mixed_70_30_rep_01.stderr.txt",
+          "fio_sys_cpu_pct": 2.2,
+          "fio_usr_cpu_pct": 0.55,
+          "latency_p99_us": 27.264,
+          "matrix": "mixed_70_30",
+          "read_iops": 3196.20095,
+          "read_mib_s": 12.485159960009996,
+          "read_p99_us": 27.264,
+          "repetition": 1,
+          "returncode": 0,
+          "throughput_mib_s": 17.713345101224693,
+          "timed_out": false,
+          "valid": true,
+          "wall_s": 5.308891803957522,
+          "write_iops": 1338.415396,
+          "write_mib_s": 5.228185141214696,
+          "write_p99_us": 16.192
+        },
+        {
+          "case": "baseline_70_30",
+          "daemon": {
+            "available": true,
+            "cpu_percent_one_core": 14.69574974782917,
+            "cpu_seconds": 2.53,
+            "pid": 518285,
+            "rss_mib": 106.98046875,
+            "rss_mib_median": 104.98046875,
+            "rss_mib_peak": 104.98046875
+          },
+          "fio_json": "artifacts/validation/resource_contention_closeout/cases/baseline_70_30/fio_raw/mixed_70_30_rep_02.json",
+          "fio_stderr": "artifacts/validation/resource_contention_closeout/cases/baseline_70_30/fio_raw/mixed_70_30_rep_02.stderr.txt",
+          "fio_sys_cpu_pct": 2.2,
+          "fio_usr_cpu_pct": 0.5,
+          "latency_p99_us": 26.752,
+          "matrix": "mixed_70_30",
+          "read_iops": 3224.193952,
+          "read_mib_s": 12.594507623094225,
+          "read_p99_us": 26.752,
+          "repetition": 2,
+          "returncode": 0,
+          "throughput_mib_s": 17.877366595851036,
+          "timed_out": false,
+          "valid": true,
+          "wall_s": 5.307455066591501,
+          "write_iops": 1352.411897,
+          "write_mib_s": 5.28285897275681,
+          "write_p99_us": 15.168
+        }
+      ],
+      "scheduler_stats": {
+        "bytes_cpu": 0,
+        "bytes_gpu": 0,
+        "cpu": 0,
+        "gpu": 0,
+        "migration_ns": 0,
+        "submitted": 0
+      },
+      "storage_footprint": {
+        "bytes_by_class": {
+          "data_sidecar": 148881408,
+          "epoch_log": 0,
+          "journal_sidecar": 5418240,
+          "kdf_metadata": 112,
+          "marker_or_aux": 67108864,
+          "xattr_bytes": 208
+        },
+        "data_journal_sidecar_bytes": 154299648,
+        "file_count": 4,
+        "total_file_bytes": 221408624,
+        "total_with_xattrs_bytes": 221408832
+      },
+      "summary": {
+        "daemon_cpu_pct_one_core_median": 14.69170344981899,
+        "daemon_rss_mib_peak_median": 88.98046875,
+        "latency_p99_us_median": 27.008,
+        "read_mib_s_median": 12.532023244188952,
+        "read_p99_us_median": 27.008,
+        "throughput_mib_s_median": 17.77680579855036,
+        "valid_repetitions": 3,
+        "write_mib_s_median": 5.244782554361409,
+        "write_p99_us_median": 15.296
+      },
+      "telemetry": false,
+      "throttle": false
+    },
+    {
+      "case": "telemetry_poll_20ms",
+      "cleanup": {
+        "argv": [
+          "fusermount3",
+          "-u",
+          "/tmp/aegisq_resource_contention_n798dl0o/telemetry_poll_20ms/mnt"
+        ],
+        "fuse_returncode": -2,
+        "returncode": 0
+      },
+      "description": "70/30 4 KiB randrw with telemetry polling but no write throttle",
+      "poll_ms": 20,
+      "preparation": [
+        {
+          "path": "/tmp/aegisq_resource_contention_n798dl0o/telemetry_poll_20ms/mnt/resource/mixed.dat",
+          "size_mib": 64,
+          "wall_s": 0.17214489448815584
+        }
+      ],
+      "pressure": 0.1,
+      "rows": [
+        {
+          "case": "telemetry_poll_20ms",
+          "daemon": {
+            "available": true,
+            "cpu_percent_one_core": 14.700798809707685,
+            "cpu_seconds": 0.97,
+            "pid": 518348,
+            "rss_mib": 74.98828125,
+            "rss_mib_median": 72.98828125,
+            "rss_mib_peak": 72.98828125
+          },
+          "fio_json": "artifacts/validation/resource_contention_closeout/cases/telemetry_poll_20ms/fio_raw/mixed_70_30_rep_00.json",
+          "fio_stderr": "artifacts/validation/resource_contention_closeout/cases/telemetry_poll_20ms/fio_raw/mixed_70_30_rep_00.stderr.txt",
+          "fio_sys_cpu_pct": 2.45,
+          "fio_usr_cpu_pct": 0.4,
+          "latency_p99_us": 27.264,
+          "matrix": "mixed_70_30",
+          "read_iops": 3245.688578,
+          "read_mib_s": 12.678471007248186,
+          "read_p99_us": 27.264,
+          "repetition": 0,
+          "returncode": 0,
+          "throughput_mib_s": 17.97792739315171,
+          "timed_out": false,
+          "valid": true,
+          "wall_s": 5.305638913065195,
+          "write_iops": 1356.660835,
+          "write_mib_s": 5.2994563859035235,
+          "write_p99_us": 15.424
+        },
+        {
+          "case": "telemetry_poll_20ms",
+          "daemon": {
+            "available": true,
+            "cpu_percent_one_core": 15.078477112713667,
+            "cpu_seconds": 1.77,
+            "pid": 518348,
+            "rss_mib": 90.98828125,
+            "rss_mib_median": 88.98828125,
+            "rss_mib_peak": 88.98828125
+          },
+          "fio_json": "artifacts/validation/resource_contention_closeout/cases/telemetry_poll_20ms/fio_raw/mixed_70_30_rep_01.json",
+          "fio_stderr": "artifacts/validation/resource_contention_closeout/cases/telemetry_poll_20ms/fio_raw/mixed_70_30_rep_01.stderr.txt",
+          "fio_sys_cpu_pct": 2.275,
+          "fio_usr_cpu_pct": 0.55,
+          "latency_p99_us": 27.264,
+          "matrix": "mixed_70_30",
+          "read_iops": 3238.44039,
+          "read_mib_s": 12.650157773056735,
+          "read_p99_us": 27.264,
+          "repetition": 1,
+          "returncode": 0,
+          "throughput_mib_s": 17.95254311422144,
+          "timed_out": false,
+          "valid": true,
+          "wall_s": 5.305382435210049,
+          "write_iops": 1357.410647,
+          "write_mib_s": 5.302385341164708,
+          "write_p99_us": 15.68
+        },
+        {
+          "case": "telemetry_poll_20ms",
+          "daemon": {
+            "available": true,
+            "cpu_percent_one_core": 14.512591956219861,
+            "cpu_seconds": 2.54,
+            "pid": 518348,
+            "rss_mib": 90.98828125,
+            "rss_mib_median": 90.98828125,
+            "rss_mib_peak": 90.98828125
+          },
+          "fio_json": "artifacts/validation/resource_contention_closeout/cases/telemetry_poll_20ms/fio_raw/mixed_70_30_rep_02.json",
+          "fio_stderr": "artifacts/validation/resource_contention_closeout/cases/telemetry_poll_20ms/fio_raw/mixed_70_30_rep_02.stderr.txt",
+          "fio_sys_cpu_pct": 2.2,
+          "fio_usr_cpu_pct": 0.725,
+          "latency_p99_us": 27.264,
+          "matrix": "mixed_70_30",
+          "read_iops": 3288.927768,
+          "read_mib_s": 12.847374093976505,
+          "read_p99_us": 27.264,
+          "repetition": 2,
+          "returncode": 0,
+          "throughput_mib_s": 18.23274650087478,
+          "timed_out": false,
+          "valid": true,
+          "wall_s": 5.305532546713948,
+          "write_iops": 1378.655336,
+          "write_mib_s": 5.385372406898275,
+          "write_p99_us": 15.04
+        }
+      ],
+      "scheduler_stats": null,
+      "storage_footprint": {
+        "bytes_by_class": {
+          "data_sidecar": 150315008,
+          "epoch_log": 0,
+          "journal_sidecar": 5485440,
+          "kdf_metadata": 112,
+          "marker_or_aux": 67108864,
+          "xattr_bytes": 208
+        },
+        "data_journal_sidecar_bytes": 155800448,
+        "file_count": 4,
+        "total_file_bytes": 222909424,
+        "total_with_xattrs_bytes": 222909632
+      },
+      "summary": {
+        "daemon_cpu_pct_one_core_median": 14.700798809707685,
+        "daemon_rss_mib_peak_median": 88.98828125,
+        "latency_p99_us_median": 27.264,
+        "read_mib_s_median": 12.678471007248186,
+        "read_p99_us_median": 27.264,
+        "throughput_mib_s_median": 17.97792739315171,
+        "valid_repetitions": 3,
+        "write_mib_s_median": 5.302385341164708,
+        "write_p99_us_median": 15.424
+      },
+      "telemetry": true,
+      "throttle": false
+    },
+    {
+      "case": "throttle_low_pressure",
+      "cleanup": {
+        "argv": [
+          "fusermount3",
+          "-u",
+          "/tmp/aegisq_resource_contention_n798dl0o/throttle_low_pressure/mnt"
+        ],
+        "fuse_returncode": -2,
+        "returncode": 0
+      },
+      "description": "70/30 4 KiB randrw with throttle path enabled below enter threshold",
+      "poll_ms": 20,
+      "preparation": [
+        {
+          "path": "/tmp/aegisq_resource_contention_n798dl0o/throttle_low_pressure/mnt/resource/mixed.dat",
+          "size_mib": 64,
+          "wall_s": 0.15091848000884056
+        }
+      ],
+      "pressure": 0.1,
+      "rows": [
+        {
+          "case": "throttle_low_pressure",
+          "daemon": {
+            "available": true,
+            "cpu_percent_one_core": 14.507003044611375,
+            "cpu_seconds": 0.96,
+            "pid": 518413,
+            "rss_mib": 75.0546875,
+            "rss_mib_median": 72.9296875,
+            "rss_mib_peak": 72.9296875
+          },
+          "fio_json": "artifacts/validation/resource_contention_closeout/cases/throttle_low_pressure/fio_raw/mixed_70_30_rep_00.json",
+          "fio_stderr": "artifacts/validation/resource_contention_closeout/cases/throttle_low_pressure/fio_raw/mixed_70_30_rep_00.stderr.txt",
+          "fio_sys_cpu_pct": 2.375,
+          "fio_usr_cpu_pct": 0.45,
+          "latency_p99_us": 27.776,
+          "matrix": "mixed_70_30",
+          "read_iops": 3231.692077,
+          "read_mib_s": 12.623797175706072,
+          "read_p99_us": 27.776,
+          "repetition": 0,
+          "returncode": 0,
+          "throughput_mib_s": 17.90177455636091,
+          "timed_out": false,
+          "valid": true,
+          "wall_s": 5.307571150362492,
+          "write_iops": 1351.162209,
+          "write_mib_s": 5.277977380654836,
+          "write_p99_us": 15.68
+        },
+        {
+          "case": "throttle_low_pressure",
+          "daemon": {
+            "available": true,
+            "cpu_percent_one_core": 14.888436087854839,
+            "cpu_seconds": 1.75,
+            "pid": 518413,
+            "rss_mib": 75.0546875,
+            "rss_mib_median": 75.0546875,
+            "rss_mib_peak": 75.0546875
+          },
+          "fio_json": "artifacts/validation/resource_contention_closeout/cases/throttle_low_pressure/fio_raw/mixed_70_30_rep_01.json",
+          "fio_stderr": "artifacts/validation/resource_contention_closeout/cases/throttle_low_pressure/fio_raw/mixed_70_30_rep_01.stderr.txt",
+          "fio_sys_cpu_pct": 2.3,
+          "fio_usr_cpu_pct": 0.55,
+          "latency_p99_us": 27.008,
+          "matrix": "mixed_70_30",
+          "read_iops": 3229.442639,
+          "read_mib_s": 12.615010309922518,
+          "read_p99_us": 27.008,
+          "repetition": 1,
+          "returncode": 0,
+          "throughput_mib_s": 17.88810609847538,
+          "timed_out": false,
+          "valid": true,
+          "wall_s": 5.305886520072818,
+          "write_iops": 1349.912522,
+          "write_mib_s": 5.273095788552862,
+          "write_p99_us": 15.296
+        },
+        {
+          "case": "throttle_low_pressure",
+          "daemon": {
+            "available": true,
+            "cpu_percent_one_core": 14.889018891521461,
+            "cpu_seconds": 2.54,
+            "pid": 518413,
+            "rss_mib": 91.0546875,
+            "rss_mib_median": 89.0546875,
+            "rss_mib_peak": 89.0546875
+          },
+          "fio_json": "artifacts/validation/resource_contention_closeout/cases/throttle_low_pressure/fio_raw/mixed_70_30_rep_02.json",
+          "fio_stderr": "artifacts/validation/resource_contention_closeout/cases/throttle_low_pressure/fio_raw/mixed_70_30_rep_02.stderr.txt",
+          "fio_sys_cpu_pct": 2.175,
+          "fio_usr_cpu_pct": 0.7,
+          "latency_p99_us": 27.52,
+          "matrix": "mixed_70_30",
+          "read_iops": 3252.686828,
+          "read_mib_s": 12.705807923019243,
+          "read_p99_us": 27.52,
+          "repetition": 2,
+          "returncode": 0,
+          "throughput_mib_s": 18.016980129967507,
+          "timed_out": false,
+          "valid": true,
+          "wall_s": 5.305718486197293,
+          "write_iops": 1359.660085,
+          "write_mib_s": 5.311172206948262,
+          "write_p99_us": 14.912
+        }
+      ],
+      "scheduler_stats": null,
+      "storage_footprint": {
+        "bytes_by_class": {
+          "data_sidecar": 150003712,
+          "epoch_log": 0,
+          "journal_sidecar": 5470848,
+          "kdf_metadata": 112,
+          "marker_or_aux": 67108864,
+          "xattr_bytes": 208
+        },
+        "data_journal_sidecar_bytes": 155474560,
+        "file_count": 4,
+        "total_file_bytes": 222583536,
+        "total_with_xattrs_bytes": 222583744
+      },
+      "summary": {
+        "daemon_cpu_pct_one_core_median": 14.888436087854839,
+        "daemon_rss_mib_peak_median": 75.0546875,
+        "latency_p99_us_median": 27.52,
+        "read_mib_s_median": 12.623797175706072,
+        "read_p99_us_median": 27.52,
+        "throughput_mib_s_median": 17.90177455636091,
+        "valid_repetitions": 3,
+        "write_mib_s_median": 5.277977380654836,
+        "write_p99_us_median": 15.296
+      },
+      "telemetry": true,
+      "throttle": true
+    }
+  ],
+  "overall_pass": true,
+  "overheads_vs_baseline": {
+    "telemetry_poll_20ms": {
+      "p99_delta_pct": 0.9478672985782,
+      "p99_delta_us": 0.2560000000000002,
+      "throughput_delta_mib_s": 0.20112159460135004,
+      "throughput_delta_pct": 1.131370826010547
+    },
+    "throttle_low_pressure": {
+      "p99_delta_pct": 1.8957345971564,
+      "p99_delta_us": 0.5120000000000005,
+      "throughput_delta_mib_s": 0.12496875781054939,
+      "throughput_delta_pct": 0.7029876977153015
+    }
+  },
+  "ramp_s": 1.0,
+  "read_recovery_contention": {
+    "case": "read_recovery_contention",
+    "description": "4 KiB random reads after remount validation, with and without a concurrent fdatasync writer",
+    "measure_cleanup": {
+      "argv": [
+        "fusermount3",
+        "-u",
+        "/tmp/aegisq_resource_contention_n798dl0o/read_recovery_contention/mnt"
+      ],
+      "fuse_returncode": 0,
+      "returncode": 0
+    },
+    "preparation": [
+      {
+        "path": "/tmp/aegisq_resource_contention_n798dl0o/read_recovery_contention/mnt/resource/read.dat",
+        "size_mib": 64,
+        "wall_s": 0.14965470600873232
+      },
+      {
+        "path": "/tmp/aegisq_resource_contention_n798dl0o/read_recovery_contention/mnt/resource/writers/writer.dat",
+        "size_mib": 16,
+        "wall_s": 0.044417000375688076
+      }
+    ],
+    "read_only_rows": [
+      {
+        "case": "read_recovery_contention",
+        "daemon": {
+          "available": true,
+          "cpu_percent_one_core": 62.94972072907052,
+          "cpu_seconds": 3.39,
+          "pid": 518484,
+          "rss_mib": 57.921875,
+          "rss_mib_median": 71.6796875,
+          "rss_mib_peak": 71.6796875
+        },
+        "fio_json": "artifacts/validation/resource_contention_closeout/cases/read_recovery_contention/fio_raw/read_only_after_remount_rep_00.json",
+        "fio_stderr": "artifacts/validation/resource_contention_closeout/cases/read_recovery_contention/fio_raw/read_only_after_remount_rep_00.stderr.txt",
+        "fio_sys_cpu_pct": 13.025,
+        "fio_usr_cpu_pct": 3.45,
+        "latency_p99_us": 24.192,
+        "matrix": "read_only_after_remount",
+        "read_iops": 47318.420395,
+        "read_mib_s": 184.8375796675831,
+        "read_p99_us": 24.192,
+        "repetition": 0,
+        "returncode": 0,
+        "throughput_mib_s": 184.8375796675831,
+        "timed_out": false,
+        "valid": true,
+        "wall_s": 5.305614893324673,
+        "write_iops": 0.0,
+        "write_mib_s": 0.0,
+        "write_p99_us": null
+      },
+      {
+        "case": "read_recovery_contention",
+        "daemon": {
+          "available": true,
+          "cpu_percent_one_core": 61.614703251136675,
+          "cpu_seconds": 6.66,
+          "pid": 518484,
+          "rss_mib": 71.796875,
+          "rss_mib_median": 71.796875,
+          "rss_mib_peak": 71.796875
+        },
+        "fio_json": "artifacts/validation/resource_contention_closeout/cases/read_recovery_contention/fio_raw/read_only_after_remount_rep_01.json",
+        "fio_stderr": "artifacts/validation/resource_contention_closeout/cases/read_recovery_contention/fio_raw/read_only_after_remount_rep_01.stderr.txt",
+        "fio_sys_cpu_pct": 13.95,
+        "fio_usr_cpu_pct": 3.2,
+        "latency_p99_us": 24.192,
+        "matrix": "read_only_after_remount",
+        "read_iops": 46149.712572,
+        "read_mib_s": 180.27231473381653,
+        "read_p99_us": 24.192,
+        "repetition": 1,
+        "returncode": 0,
+        "throughput_mib_s": 180.27231473381653,
+        "timed_out": false,
+        "valid": true,
+        "wall_s": 5.3069176729768515,
+        "write_iops": 0.0,
+        "write_mib_s": 0.0,
+        "write_p99_us": null
+      },
+      {
+        "case": "read_recovery_contention",
+        "daemon": {
+          "available": true,
+          "cpu_percent_one_core": 61.9846102805826,
+          "cpu_seconds": 9.95,
+          "pid": 518484,
+          "rss_mib": 71.921875,
+          "rss_mib_median": 71.921875,
+          "rss_mib_peak": 71.921875
+        },
+        "fio_json": "artifacts/validation/resource_contention_closeout/cases/read_recovery_contention/fio_raw/read_only_after_remount_rep_02.json",
+        "fio_stderr": "artifacts/validation/resource_contention_closeout/cases/read_recovery_contention/fio_raw/read_only_after_remount_rep_02.stderr.txt",
+        "fio_sys_cpu_pct": 12.975,
+        "fio_usr_cpu_pct": 3.1,
+        "latency_p99_us": 23.424,
+        "matrix": "read_only_after_remount",
+        "read_iops": 48596.100975,
+        "read_mib_s": 189.82851943264183,
+        "read_p99_us": 23.424,
+        "repetition": 2,
+        "returncode": 0,
+        "throughput_mib_s": 189.82851943264183,
+        "timed_out": false,
+        "valid": true,
+        "wall_s": 5.3075192254036665,
+        "write_iops": 0.0,
+        "write_mib_s": 0.0,
+        "write_p99_us": null
+      }
+    ],
+    "read_only_summary": {
+      "daemon_cpu_pct_one_core_median": 61.9846102805826,
+      "daemon_rss_mib_peak_median": 71.796875,
+      "latency_p99_us_median": 24.192,
+      "read_mib_s_median": 184.8375796675831,
+      "read_p99_us_median": 24.192,
+      "throughput_mib_s_median": 184.8375796675831,
+      "valid_repetitions": 3,
+      "write_mib_s_median": 0.0,
+      "write_p99_us_median": null
+    },
+    "read_with_writer_rows": [
+      {
+        "daemon": {
+          "available": true,
+          "cpu_percent_one_core": 71.39464615644377,
+          "cpu_seconds": 13.74,
+          "pid": 518484,
+          "rss_mib": 97.546875,
+          "rss_mib_median": 95.421875,
+          "rss_mib_peak": 95.421875
+        },
+        "fio_json": "artifacts/validation/resource_contention_closeout/cases/read_recovery_contention/fio_raw/read_with_writer_after_remount_rep_00.json",
+        "fio_stderr": "artifacts/validation/resource_contention_closeout/cases/read_recovery_contention/fio_raw/read_with_writer_after_remount_rep_00.stderr.txt",
+        "latency_p99_us": 31.104,
+        "matrix": "read_contention",
+        "read_iops": 47640.339915,
+        "read_mib_s": 186.09507779305173,
+        "read_p99_us": 31.104,
+        "returncode": 0,
+        "timed_out": false,
+        "valid": true,
+        "wall_s": 5.308246052823961,
+        "write_iops": 1508.872782,
+        "write_mib_s": 5.894034303924019,
+        "write_p99_us": 25.984
+      },
+      {
+        "daemon": {
+          "available": true,
+          "cpu_percent_one_core": 73.1341506853903,
+          "cpu_seconds": 17.62,
+          "pid": 518484,
+          "rss_mib": 98.921875,
+          "rss_mib_median": 98.921875,
+          "rss_mib_peak": 98.921875
+        },
+        "fio_json": "artifacts/validation/resource_contention_closeout/cases/read_recovery_contention/fio_raw/read_with_writer_after_remount_rep_01.json",
+        "fio_stderr": "artifacts/validation/resource_contention_closeout/cases/read_recovery_contention/fio_raw/read_with_writer_after_remount_rep_01.stderr.txt",
+        "latency_p99_us": 29.056,
+        "matrix": "read_contention",
+        "read_iops": 47544.863784,
+        "read_mib_s": 185.72212415646086,
+        "read_p99_us": 29.056,
+        "returncode": 0,
+        "timed_out": false,
+        "valid": true,
+        "wall_s": 5.3051132606342435,
+        "write_iops": 1510.622344,
+        "write_mib_s": 5.900868532866783,
+        "write_p99_us": 27.52
+      },
+      {
+        "daemon": {
+          "available": true,
+          "cpu_percent_one_core": 73.13534994716701,
+          "cpu_seconds": 21.5,
+          "pid": 518484,
+          "rss_mib": 110.546875,
+          "rss_mib_median": 108.546875,
+          "rss_mib_peak": 108.546875
+        },
+        "fio_json": "artifacts/validation/resource_contention_closeout/cases/read_recovery_contention/fio_raw/read_with_writer_after_remount_rep_02.json",
+        "fio_stderr": "artifacts/validation/resource_contention_closeout/cases/read_recovery_contention/fio_raw/read_with_writer_after_remount_rep_02.stderr.txt",
+        "latency_p99_us": 29.312,
+        "matrix": "read_contention",
+        "read_iops": 46556.610847,
+        "read_mib_s": 181.86176112221943,
+        "read_p99_us": 29.312,
+        "returncode": 0,
+        "timed_out": false,
+        "valid": true,
+        "wall_s": 5.304997617378831,
+        "write_iops": 1505.873532,
+        "write_mib_s": 5.882318482879279,
+        "write_p99_us": 27.264
+      }
+    ],
+    "read_with_writer_summary": {
+      "daemon_cpu_pct_one_core_median": 73.1341506853903,
+      "daemon_rss_mib_peak_median": 98.921875,
+      "latency_p99_us_median": 29.312,
+      "read_mib_s_median": 185.72212415646086,
+      "read_p99_us_median": 29.312,
+      "throughput_mib_s_median": null,
+      "valid_repetitions": 3,
+      "write_mib_s_median": 5.894034303924019,
+      "write_p99_us_median": 27.264
+    },
+    "recovery_checks_enabled": "unmount/remount before measurement; reads authenticate committed records",
+    "scheduler_stats": {
+      "bytes_cpu": 0,
+      "bytes_gpu": 0,
+      "cpu": 0,
+      "gpu": 0,
+      "migration_ns": 0,
+      "submitted": 0
+    },
+    "seed_cleanup": {
+      "argv": [
+        "fusermount3",
+        "-u",
+        "/tmp/aegisq_resource_contention_n798dl0o/read_recovery_contention/mnt"
+      ],
+      "fuse_returncode": -2,
+      "returncode": 0
+    },
+    "storage_footprint": {
+      "bytes_by_class": {
+        "data_sidecar": 175636480,
+        "epoch_log": 0,
+        "journal_sidecar": 6282240,
+        "kdf_metadata": 112,
+        "marker_or_aux": 83886080,
+        "xattr_bytes": 416
+      },
+      "data_journal_sidecar_bytes": 181918720,
+      "file_count": 7,
+      "total_file_bytes": 265804912,
+      "total_with_xattrs_bytes": 265805328
+    }
+  },
+  "repetitions": 3,
+  "runtime_s": 4.0,
+  "scope": "Targeted resource, telemetry-overhead, and post-remount read contention rows for the mounted AEGIS-Q path."
+}

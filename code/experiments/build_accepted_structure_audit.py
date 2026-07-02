@@ -51,14 +51,14 @@ MECHANISM_MAP = [
         "evaluation_needles": ["sec:evaluation"],
     },
     {
-        "mechanism": "authenticated format and D/J/C publication",
-        "design_needles": ["tab:component_contracts", "fig:djc_state_machine"],
+        "mechanism": "authenticated format and data/journal/checkpoint publication",
+        "design_needles": ["architecture-indexed contracts", "fig:djc_state_machine"],
         "evaluation_needles": ["sec:eval_workloads", "generation fault matrix"],
     },
     {
         "mechanism": "CPU-first data lane and elastic key lane",
         "design_needles": ["sec:design_uma", "elastic lane"],
-        "evaluation_needles": ["sec:eval_performance", "CPU for bulk data"],
+        "evaluation_needles": ["sec:eval_performance", "data plane is CPU-first"],
     },
     {
         "mechanism": "external replay boundary",
@@ -68,7 +68,7 @@ MECHANISM_MAP = [
     {
         "mechanism": "telemetry-to-storage QoS",
         "design_needles": ["user.pqc\\_qos\\_class", "mounted-FUSE throttling"],
-        "evaluation_needles": ["sec:eval_qos", "SQLite recovery"],
+        "evaluation_needles": ["sec:eval_qos", "SQLite transaction latency", "bounded storage-visible control"],
     },
 ]
 
@@ -208,7 +208,7 @@ def build_aegis_outline() -> dict[str, Any]:
     design_tex = read_text(PAPER / "3_Design.tex")
     evaluation_tex = read_text(PAPER / "4_Evaluation.tex")
     discussion_tex = read_text(PAPER / "10_Discussion_and_Limitations.tex")
-    first_page = run_pdftotext(PAPER / "main.pdf", 1, 1)
+    first_page = run_pdftotext(PAPER / "main.pdf", 1, 2)
     full_pdf = run_pdftotext(PAPER / "main.pdf")
 
     order = input_order(main_tex)
@@ -238,13 +238,13 @@ def build_aegis_outline() -> dict[str, Any]:
         "pdf": relpath(PAPER / "main.pdf"),
         "pages": run_pdfinfo_pages(PAPER / "main.pdf"),
         "first_page_pressure_result": {
-            "present": ("Figure 1:" in first_page and "SQLite p99" in first_page)
+            "present": ("Figure 1:" in first_page and "MiB/s" in first_page)
             or "Table 1: The edge-storage design pressure" in first_page,
             "evidence": first_matching_line(
                 first_page,
                 [
                     r"Figure\s*1: First-page pressure result",
-                    r"SQLite p99",
+                    r"MiB/s",
                     r"Table\s*1: The edge-storage design pressure",
                 ],
             ),
@@ -261,7 +261,11 @@ def build_aegis_outline() -> dict[str, Any]:
         "top_level_order": top_level,
         "mechanism_map": mechanism_rows,
         "deployment_takeaway": {
-            "present": "\\subsection{Deployment takeaway}" in discussion_tex
+            "present": (
+                "\\subsection{Deployment takeaway}" in discussion_tex
+                or "\\noindent\\textbf{Deployment takeaway.}" in discussion_tex
+                or "Deployment takeaway:" in discussion_tex
+            )
             and "SQLite" in discussion_tex
             and "append-log/cache-manifest remounts" in discussion_tex
             and "CPU AES-GCM publication" in discussion_tex

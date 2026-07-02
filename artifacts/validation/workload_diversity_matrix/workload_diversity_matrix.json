@@ -2,6 +2,7 @@
   "checks": {
     "all_rows_have_filesystem_modes": true,
     "dbm_dumb_tpm_stale_snapshot_pass": true,
+    "jetson_data_intensive_edge_suite_pass": true,
     "paper_scope_gate_pass": true,
     "required_workloads_present": true,
     "sqlite_delete_full_qos_recovery_pass": true,
@@ -11,28 +12,33 @@
     "tensorrt_yolo_secure_io_corun_pass": true
   },
   "non_claims": [
-    "no fscrypt/dm-crypt frozen-contract execution",
+    "no fscrypt frozen-contract execution",
     "no cold-cache filesystem result outside the invalid recorded row",
-    "no broad application-workload generalization beyond SQLite/dbm.dumb and TensorRT trace scope",
+    "no broad application-workload generalization beyond the measured Jetson data-intensive suite, SQLite/dbm.dumb, and TensorRT co-run scope",
     "no foreground TensorRT/AI p99 recovery claim",
     "no full crash or power-loss certification"
   ],
   "overall_pass": true,
   "paper_scope_gate": {
     "keeps_no_ai_recovery_claim": true,
-    "keeps_tensorrt_trace_only": true,
+    "keeps_tensorrt_physical_corun_boundary": true,
+    "mentions_data_intensive_edge_suite": true,
+    "mentions_jetson_edge_workload_suite": true,
+    "mentions_mode_aligned_edge_matrix": true,
+    "mentions_opencv_480_latency": true,
     "mentions_sqlite_dbm_application_scope": true,
-    "mentions_workload_diversity_manifest": true,
     "separates_fio_and_application_evidence": true
   },
   "passed_required_categories": [
     "foreground_inference_co_run_workload",
+    "jetson_data_intensive_edge_workloads",
     "key_value_or_append_log_workload",
     "sqlite_wal_full",
     "synthetic_fio_style_filesystem_workload"
   ],
   "required_categories": [
     "foreground_inference_co_run_workload",
+    "jetson_data_intensive_edge_workloads",
     "key_value_or_append_log_workload",
     "sqlite_wal_full",
     "synthetic_fio_style_filesystem_workload"
@@ -89,7 +95,7 @@
       "required_category": "synthetic_fio_style_filesystem_workload",
       "row_id": "synthetic_fio_frozen_aegisq",
       "script_paths": [
-        "experiments/run_frozen_aegisq_contract.py"
+        "code/experiments/run_frozen_aegisq_contract.py"
       ],
       "workload": "fio 4 KiB 70/30 random read/write, psync, per-write fdatasync"
     },
@@ -103,7 +109,7 @@
         "integrity_ok": true,
         "oracle_exists": true,
         "raw_sources_exist": true,
-        "script_records_sqlite_mmap_env": true,
+        "script_avoids_sqlite_mmap_redirect_env": true,
         "script_records_writeback_cache_mode": true,
         "script_requests_wal_full": true,
         "wal_full_rows_present": true
@@ -111,7 +117,7 @@
       "evidence_type": "application-level WAL/FULL samples and recovery-oracle definition",
       "filesystem_modes": {
         "cache_state": "no cold/warm filesystem claim; retained samples are application workload observations",
-        "fuse_cache_setting": "historical motivation runner mounts pqc_fuse with -o writeback_cache and PQC_ALLOW_SQLITE_MMAP=1",
+        "fuse_cache_setting": "motivation runner does not rely on a SQLite mmap redirect; WAL may fall back to DELETE when the mounted stack rejects it",
         "journal_or_wal_mode": "PRAGMA journal_mode=WAL, actual_mode=WAL, PRAGMA integrity_check=ok",
         "sync_fsync_behavior": "SQLite commit path uses PRAGMA synchronous=FULL and retained strace observes fsync/fdatasync boundaries"
       },
@@ -155,8 +161,8 @@
       "required_category": "sqlite_wal_full",
       "row_id": "sqlite_wal_full_retained_samples",
       "script_paths": [
-        "experiments/run_motivation_bench.py",
-        "experiments/build_sqlite_recovery_oracle.py"
+        "code/experiments/run_motivation_bench.py",
+        "code/experiments/build_sqlite_recovery_oracle.py"
       ],
       "workload": "SQLite transactions and contention samples using WAL/FULL"
     },
@@ -199,9 +205,191 @@
       "required_category": "additional_sqlite_application_qos_row",
       "row_id": "sqlite_delete_full_qos_recovery",
       "script_paths": [
-        "experiments/run_qos_sqlite_hero_bundle.py"
+        "code/experiments/run_qos_sqlite_hero_bundle.py"
       ],
       "workload": "SQLite foreground transactions under mounted secure-storage pressure"
+    },
+    {
+      "artifact_paths": [
+        "artifacts/validation/edge_data_intensive_suite/edge_data_intensive_suite.json",
+        "artifacts/validation/edge_baseline_matrix/edge_baseline_matrix.json",
+        "artifacts/validation/edge_opencv_latency_480/edge_baseline_matrix.json"
+      ],
+      "checks": {
+        "all_workloads_pass": true,
+        "artifact_exists": true,
+        "artifact_pass": true,
+        "baseline_artifact_exists": true,
+        "baseline_artifact_pass": true,
+        "baseline_modes_present": true,
+        "baseline_required_workloads_present": true,
+        "baseline_script_uses_dmcrypt": true,
+        "baseline_script_uses_gocryptfs": true,
+        "opencv_480_artifact_exists": true,
+        "opencv_480_artifact_pass": true,
+        "opencv_480_modes_present": true,
+        "remount_verify_pass": true,
+        "required_workloads_present": true,
+        "script_mounts_final_fuse": true,
+        "script_uses_gstreamer": true,
+        "script_uses_mcap": true,
+        "script_uses_opencv": true,
+        "script_uses_svt_av1": true
+      },
+      "evidence_type": "physical mounted edge data-pipeline measurement and mode-aligned filesystem baseline matrix",
+      "filesystem_modes": {
+        "cache_state": "temporary mount with remount hash verification; no cold/warm filesystem-comparison claim",
+        "fuse_cache_setting": "run_edge_data_intensive_suite.py mounts final pqc_fuse without writeback_cache option",
+        "journal_or_wal_mode": "multimedia files, encoded video, MCAP bag, and vector spill files; no application WAL",
+        "sync_fsync_behavior": "workloads fsync files or directories before remount verification"
+      },
+      "metrics": {
+        "baseline_latency_ms": {
+          "feature_vector_spill": {
+            "aegisq": 5.78238,
+            "dmcrypt": 543.106543,
+            "gocryptfs": 3.619954,
+            "plaintext": 1.616657
+          },
+          "ffmpeg_svt_av1_video_encode": {
+            "aegisq": 906.290432,
+            "dmcrypt": 903.496722,
+            "gocryptfs": 923.704939,
+            "plaintext": 899.745898
+          },
+          "gstreamer_multimedia_frame_ingest": {
+            "aegisq": 165.123875,
+            "dmcrypt": 80.039402,
+            "gocryptfs": 91.869609,
+            "plaintext": 78.755117
+          },
+          "mcap_sensor_bag": {
+            "aegisq": 54.700593,
+            "dmcrypt": 316.785153,
+            "gocryptfs": 51.652966,
+            "plaintext": 45.13261
+          },
+          "opencv_frame_archive": {
+            "aegisq": 112.553778,
+            "dmcrypt": 12.928925,
+            "gocryptfs": 2.074982,
+            "plaintext": 0.913546
+          }
+        },
+        "baseline_modes": [
+          "aegisq",
+          "dmcrypt",
+          "gocryptfs",
+          "plaintext"
+        ],
+        "baseline_throughput_mib_s": {
+          "feature_vector_spill": {
+            "aegisq": 160.06005026259052,
+            "dmcrypt": 11.506395736101014,
+            "gocryptfs": 235.76217259007174,
+            "plaintext": 356.1154798814118
+          },
+          "ffmpeg_svt_av1_video_encode": {
+            "aegisq": 0.2739282926670489,
+            "dmcrypt": 0.27477530870138805,
+            "gocryptfs": 0.2687639528776431,
+            "plaintext": 0.27592078080053906
+          },
+          "gstreamer_multimedia_frame_ingest": {
+            "aegisq": 7.430237677326624,
+            "dmcrypt": 15.328820640753563,
+            "gocryptfs": 13.354902135821346,
+            "plaintext": 15.578792644688368
+          },
+          "mcap_sensor_bag": {
+            "aegisq": 80.3614626993434,
+            "dmcrypt": 13.876337685096095,
+            "gocryptfs": 85.10292923599292,
+            "plaintext": 97.39790300959989
+          },
+          "opencv_frame_archive": {
+            "aegisq": 17.693509842862653,
+            "dmcrypt": 9.660309554972134,
+            "gocryptfs": 38.40886189986114,
+            "plaintext": 42.91354067297156
+          }
+        },
+        "opencv_480_latency_ms": {
+          "aegisq": 3.588843,
+          "dmcrypt": 12.133982,
+          "gocryptfs": 1.23601,
+          "plaintext": 0.723
+        },
+        "remount_verify": {
+          "checks": {
+            "encoded_video": {
+              "files": 1,
+              "sha256_first": "d0819966d42896f1c42c6d0892474b41902f02bacf080aca8cc15dc67bc25fd8",
+              "sha256_last": "d0819966d42896f1c42c6d0892474b41902f02bacf080aca8cc15dc67bc25fd8",
+              "total_bytes": 260318,
+              "total_mib": 0.2482585906982422
+            },
+            "gstreamer_frames": {
+              "files": 48,
+              "sha256_first": "b9dc028104155ff4b270db998a157cfda4d7f950e637d077d450d490484e7587",
+              "sha256_last": "9ba33fa5e7725b517487b41faab5d92ad341778ff9a1226b98213d1fb1d4ad3d",
+              "total_bytes": 1286508,
+              "total_mib": 1.2269096374511719
+            },
+            "mcap_sensor_bag": {
+              "files": 1,
+              "sha256_first": "581c50ab2f76aa540782a4d9cceadba666931e743b8cdfb5a1db01a3f60b6477",
+              "sha256_last": "581c50ab2f76aa540782a4d9cceadba666931e743b8cdfb5a1db01a3f60b6477",
+              "total_bytes": 4609322,
+              "total_mib": 4.395792007446289
+            },
+            "opencv_frames": {
+              "files": 48,
+              "sha256_first": "b6885aae82aa57e6b58f6c65f136400b06f0f32b945d02109e8cf9ee701878e7",
+              "sha256_last": "6f1e27b0653d6eabc7771a6f3ed79b98ef0ad5695c060a0471df1db5b6aced8f",
+              "total_bytes": 6573374,
+              "total_mib": 6.268857955932617
+            },
+            "vector_spill": {
+              "files": 24,
+              "sha256_first": "09bb228a1cb0c9c1e1a1f98259b39977e98991f3ee32333d4f7397c0f970275a",
+              "sha256_last": "28d5e9131f30e29c749cfed1ad4380497a39c3f90ad1a8bccd887ac4f2d89703",
+              "total_bytes": 25165824,
+              "total_mib": 24.0
+            }
+          },
+          "pass": true
+        },
+        "throughput_mib_s": {
+          "feature_vector_spill": 139.23449905077752,
+          "ffmpeg_svt_av1_video_encode": 0.27945612829993305,
+          "gstreamer_multimedia_frame_ingest": 7.515372856201737,
+          "mcap_sensor_bag": 81.2637985137429,
+          "opencv_frame_archive": 17.027062212679787
+        },
+        "total_mib": {
+          "feature_vector_spill": 24.0,
+          "ffmpeg_svt_av1_video_encode": 0.2482585906982422,
+          "gstreamer_multimedia_frame_ingest": 1.2269096374511719,
+          "mcap_sensor_bag": 4.395792007446289,
+          "opencv_frame_archive": 6.268857955932617
+        },
+        "workloads": [
+          "feature_vector_spill",
+          "ffmpeg_svt_av1_video_encode",
+          "gstreamer_multimedia_frame_ingest",
+          "mcap_sensor_bag",
+          "opencv_frame_archive"
+        ]
+      },
+      "paper_claim_scope": "Jetson-style data-intensive storage workload breadth and plaintext/gocryptfs/dm-crypt/AEGIS-Q comparison; not DeepStream, Autoware, OpenALPR, ROS2, or MLPerf compliance",
+      "required_category": "jetson_data_intensive_edge_workloads",
+      "row_id": "jetson_data_intensive_edge_suite",
+      "script_paths": [
+        "code/experiments/run_edge_data_intensive_suite.py",
+        "code/experiments/run_edge_baseline_matrix.py"
+      ],
+      "workload": "Jetson data-intensive suite: GStreamer, FFmpeg/SVT-AV1, OpenCV, MCAP sensor bag, and vector spill"
     },
     {
       "artifact_paths": [
@@ -233,14 +421,14 @@
       "required_category": "key_value_or_append_log_workload",
       "row_id": "dbm_dumb_tpm_stale_snapshot",
       "script_paths": [
-        "experiments/run_combined_durability_bundle.py"
+        "code/experiments/run_combined_durability_bundle.py"
       ],
       "workload": "Python dbm.dumb key-value store on TPM-backed AEGIS-Q FUSE backing store"
     },
     {
       "artifact_paths": [
         "artifacts/reports/tensorrt_ci_report/tensorrt_ci_report.json",
-        "artifacts/results/motivation/tensorrt_interference.json"
+        "artifacts/validation/tensorrt_yolo_physical/tensorrt_interference.json"
       ],
       "checks": {
         "raw_source_exists": true,
@@ -251,7 +439,7 @@
         "script_refuses_cpu_fallback": true,
         "three_trials_each_mode": true
       },
-      "evidence_type": "foreground-inference interference trace",
+      "evidence_type": "physical foreground-inference co-run measurement",
       "filesystem_modes": {
         "cache_state": "temporary mount per trial; no cold/warm cache distinction or filesystem-comparison claim",
         "fuse_cache_setting": "benchmark_tensorrt_interference.py mounts final pqc_fuse without writeback_cache option",
@@ -267,37 +455,37 @@
         ],
         "p99_trial_values_ms": {
           "adaptive": [
-            2.804909572005272,
-            2.853055540472269,
-            2.8414591774344444
+            2.851836308836937,
+            2.835582811385393,
+            2.8449462726712227
           ],
           "cpu_only": [
-            0.9102912992238998,
-            0.9206379484385252,
-            0.9114225022494793
+            0.9153256006538868,
+            0.9123077802360058,
+            0.9223669022321701
           ],
           "gpu_only": [
-            5.458448547869921,
-            4.9503616988658905,
-            3.959701070562005
+            5.404367558658123,
+            5.431832624599338,
+            5.420399457216263
           ],
           "inference_only": [
-            1.0814527329057455,
-            0.9160312823951244,
-            0.9111105278134346
+            0.9091273415833712,
+            0.9154891595244408,
+            0.9125188365578651
           ]
         },
         "sample_count_total_by_mode": {
-          "adaptive": 9361,
-          "cpu_only": 11914,
-          "gpu_only": 6402,
-          "inference_only": 11866
+          "adaptive": 8885,
+          "cpu_only": 11683,
+          "gpu_only": 5633,
+          "inference_only": 11919
         },
         "source_path": {
-          "declared": "artifacts/motivation/tensorrt_interference.json",
+          "declared": "artifacts/validation/tensorrt_yolo_physical/tensorrt_interference.json",
           "exists": true,
-          "resolved": "artifacts/results/motivation/tensorrt_interference.json",
-          "taxonomy_remap": true
+          "resolved": "artifacts/validation/tensorrt_yolo_physical/tensorrt_interference.json",
+          "taxonomy_remap": false
         },
         "trials_by_mode": {
           "adaptive": 3,
@@ -306,16 +494,16 @@
           "inference_only": 3
         }
       },
-      "paper_claim_scope": "co-run interference evidence only; not a validated closed-loop foreground AI p99 recovery claim",
+      "paper_claim_scope": "physical YOLO co-run evidence only; not a validated closed-loop foreground AI p99 recovery claim",
       "required_category": "foreground_inference_co_run_workload",
       "row_id": "tensorrt_yolo_secure_io_corun",
       "script_paths": [
-        "experiments/benchmark_tensorrt_interference.py"
+        "code/experiments/benchmark_tensorrt_interference.py"
       ],
       "workload": "TensorRT YOLOv8 foreground inference co-run with mounted AEGIS-Q secure writer"
     }
   ],
   "schema_version": 1,
-  "scope": "Scoped workload-diversity matrix over retained artifacts.  It separates synthetic fio evidence, SQLite WAL/FULL samples, SQLite DELETE/FULL QoS recovery, dbm.dumb stale-snapshot recovery, and TensorRT/YOLO co-run traces.  It does not create a broad filesystem baseline matrix or a foreground-AI recovery claim.",
-  "timestamp_utc": "2026-06-27T08:10:46.533859+00:00"
+  "scope": "Scoped workload-diversity matrix over retained artifacts.  It separates synthetic fio evidence, SQLite WAL/FULL samples, SQLite DELETE/FULL QoS recovery, dbm.dumb stale-snapshot recovery, Jetson data-intensive GStreamer/SVT-AV1/OpenCV/MCAP/vector rows with plaintext/gocryptfs/dm-crypt/AEGIS-Q baseline comparison, and physical TensorRT/YOLO co-run measurements.  It does not create a broad POSIX certification matrix or a foreground-AI recovery claim.",
+  "timestamp_utc": "2026-07-02T07:55:49.342214+00:00"
 }

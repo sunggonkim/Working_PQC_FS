@@ -21,6 +21,7 @@
 #include "cuda_pqc.h"
 #include <cuda_runtime.h>
 #include <cupqc/pk.hpp>
+#include <cstdio>
 #include <cstring>
 #include <cstdlib>
 #include <ctime>
@@ -55,6 +56,19 @@ static cudaError_t copy_entropy_to_device(uint8_t *device_entropy,
     const size_t total = OperatorT::entropy_size * count;
     return cudaMemcpy(device_entropy, host_seeds, total,
                       cudaMemcpyHostToDevice);
+}
+
+static bool cuda_pqc_failure_requires_reset(cudaError_t rc)
+{
+    return rc == cudaErrorIllegalAddress ||
+           rc == cudaErrorLaunchFailure ||
+           rc == cudaErrorAssert;
+}
+
+static void cuda_pqc_log_failure(const char *op, cudaError_t rc)
+{
+    fprintf(stderr, "cuda_pqc %s failed: %s (%d)\n",
+            op, cudaGetErrorString(rc), (int)rc);
 }
 
 /* -------------------------------------------------------------------------
@@ -152,10 +166,16 @@ extern "C" int skim_cuda_mlkem768_keygen_batch(const uint8_t *seeds,
     return 0;
 
 fail:
-    if (d_pk) cudaFree(d_pk);
-    if (d_sk) cudaFree(d_sk);
-    if (workspace)   destroy_workspace(workspace);
-    if (randombytes) release_entropy(randombytes);
+    cuda_pqc_log_failure("keygen", rc);
+    if (cuda_pqc_failure_requires_reset(rc)) {
+        cudaDeviceReset();
+    } else {
+        if (d_pk) cudaFree(d_pk);
+        if (d_sk) cudaFree(d_sk);
+        if (workspace)   destroy_workspace(workspace);
+        if (randombytes) release_entropy(randombytes);
+    }
+    cudaGetLastError();
     return -1;
 }
 
@@ -200,12 +220,28 @@ extern "C" int skim_cuda_mlkem768_encaps_batch(const uint8_t *pk,
     return 0;
 
 fail:
-    if (d_pk) cudaFree(d_pk);
-    if (d_ct) cudaFree(d_ct);
-    if (d_ss) cudaFree(d_ss);
-    if (workspace)   destroy_workspace(workspace);
-    if (randombytes) release_entropy(randombytes);
+    cuda_pqc_log_failure("encaps", rc);
+    if (cuda_pqc_failure_requires_reset(rc)) {
+        cudaDeviceReset();
+    } else {
+        if (d_pk) cudaFree(d_pk);
+        if (d_ct) cudaFree(d_ct);
+        if (d_ss) cudaFree(d_ss);
+        if (workspace)   destroy_workspace(workspace);
+        if (randombytes) release_entropy(randombytes);
+    }
+    cudaGetLastError();
     return -1;
+}
+
+extern "C" int skim_cuda_mlkem768_encaps_warmup(const uint8_t *pk)
+{
+    if (!pk)
+        return -1;
+    uint8_t seeds[MLKEM768_ENCAPS_SEED_BYTES] = {0};
+    uint8_t ct[MLKEM768_CT_BYTES] = {0};
+    uint8_t ss[MLKEM768_SS_BYTES] = {0};
+    return skim_cuda_mlkem768_encaps_batch(pk, seeds, ct, ss, 1);
 }
 
 extern "C" int skim_cuda_mlkem768_decaps_batch(const uint8_t *sk,
@@ -242,10 +278,16 @@ extern "C" int skim_cuda_mlkem768_decaps_batch(const uint8_t *sk,
     return 0;
 
 fail:
-    if (d_sk) cudaFree(d_sk);
-    if (d_ct) cudaFree(d_ct);
-    if (d_ss) cudaFree(d_ss);
-    if (workspace) destroy_workspace(workspace);
+    cuda_pqc_log_failure("decaps", rc);
+    if (cuda_pqc_failure_requires_reset(rc)) {
+        cudaDeviceReset();
+    } else {
+        if (d_sk) cudaFree(d_sk);
+        if (d_ct) cudaFree(d_ct);
+        if (d_ss) cudaFree(d_ss);
+        if (workspace) destroy_workspace(workspace);
+    }
+    cudaGetLastError();
     return -1;
 }
 

@@ -4,47 +4,43 @@
     "json": "artifacts/results/paper_spine_gate/first_page_qos_figure_data.json",
     "rows": [
       {
-        "acceptable": true,
-        "background_mb_s": 0.0,
-        "deadline_misses": 0,
-        "deadline_ms": 10.0,
-        "label": "App",
-        "mode": "app_only",
-        "p99_ms": 7.253253040000001,
-        "telemetry_samples": 0
+        "ci95_high_mib_s": 36.631224632263184,
+        "ci95_low_mib_s": 22.660754203796387,
+        "color": "#5f6b7a",
+        "label": "Plaintext",
+        "overall_pass": true,
+        "p99_ms": 0.07936,
+        "throughput_mib_s": 30.23771095275879
       },
       {
-        "acceptable": true,
-        "background_mb_s": 6.984360530500289,
-        "deadline_misses": 0,
-        "deadline_ms": 10.0,
-        "label": "Pressure",
-        "mode": "unthrottled_storage",
-        "p99_ms": 9.62087615,
-        "telemetry_samples": 0
+        "ci95_high_mib_s": 21.922094345092773,
+        "ci95_low_mib_s": 20.922892570495605,
+        "color": "#3b6fb6",
+        "label": "gocryptfs",
+        "overall_pass": true,
+        "p99_ms": 0.060672,
+        "throughput_mib_s": 21.71246337890625
       },
       {
-        "acceptable": true,
-        "background_mb_s": 1.4970013728032954,
-        "deadline_misses": 0,
-        "deadline_ms": 10.0,
-        "label": "Simple",
-        "mode": "simple_controller",
-        "p99_ms": 7.544277000000001,
-        "telemetry_samples": 0
+        "ci95_high_mib_s": 14.436738014221191,
+        "ci95_low_mib_s": 6.965587615966797,
+        "color": "#3b8b6d",
+        "label": "dm-crypt",
+        "overall_pass": true,
+        "p99_ms": 0.264192,
+        "throughput_mib_s": 9.947620391845703
       },
       {
-        "acceptable": true,
-        "background_mb_s": 3.0160640171203785,
-        "deadline_misses": 0,
-        "deadline_ms": 10.0,
-        "label": "AEGIS-Q",
-        "mode": "aegis_policy",
-        "p99_ms": 8.15053043,
-        "telemetry_samples": 0
+        "ci95_high_mib_s": 18.28302764892578,
+        "ci95_low_mib_s": 18.074047088623047,
+        "color": "#197278",
+        "label": "AEGIS-Q strict",
+        "overall_pass": true,
+        "p99_ms": 0.027008,
+        "throughput_mib_s": 18.143837928771973
       }
     ],
-    "source": "artifacts/validation/sqlite_hero_validity_closeout/sqlite_hero_validity_closeout.json"
+    "source": "artifacts/results/paper_spine_gate/first_page_frozen_baseline_data.json"
   },
   "overall_pass": true,
   "paper_audit": {
@@ -85,7 +81,7 @@
     "first_page_figure": {
       "figure": "Paper/Figures/fig_first_page_qos.pdf",
       "present": true,
-      "source": "artifacts/validation/sqlite_hero_validity_closeout/sqlite_hero_validity_closeout.json",
+      "source": "artifacts/results/paper_spine_gate/first_page_frozen_baseline_data.json",
       "values_present": true
     },
     "first_page_table": {
@@ -103,7 +99,7 @@
         "gocryptfs": true
       }
     },
-    "pages": 13,
+    "pages": 14,
     "positive_before_defensive": {
       "defensive_hits_before_contributions": [],
       "pass": true
@@ -111,7 +107,7 @@
   },
   "schema_version": 1,
   "scope": [
-    "first-page quantitative figure generated from retained SQLite QoS data",
+    "first-page quantitative figure generated from retained frozen filesystem contract rows",
     "first-page capability table source/PDF check",
     "positive-before-defensive ordering and contribution mapping"
   ],

@@ -1,23 +1,23 @@
 # Novelty-isolation audit
 
 - Overall pass: `True`
-- Paper pages: `12`
+- Paper pages: `14`
 - Direct answer present: `True`
 
 ## Direct Answer
 
-- Source: `Paper/2_Background.tex:13`
-- Text: AEGIS-Q distinguishes itself by making placement and recovery policy visible at the same boundary as file encryption. It is not merely gocryptfs/fscrypt plus CUDA/TPM scripts: the research question is whether one mounted runtime can keep authenticated-block publication, storage-visible QoS/admission, optional batched GPU key-plane work, and external replay-after-advance checks under one evidence contract. In that setting, the storage layer exposes policy decisions that conventional encryption layers usually hide. A FUSE daemon can decide whether a maintenance job is latency-sensitive, batch-shaped, or replay-critical; it can also fail closed before exposing a file whose envelope, checkpoint, or external anchor is inconsistent.
+- Source: `Paper/2_Background.tex:26`
+- Text: This is not equivalent to adding CUDA and TPM helper scripts to gocryptfs. The
 
 ## Combined Capability
 
 | Term | Present |
 | --- | ---: |
-| `authenticated-block publication` | `True` |
+| `publication, accelerator placement, QoS` | `True` |
 | `storage-visible QoS/admission` | `True` |
 | `optional batched GPU key-plane work` | `True` |
 | `external replay-after-advance checks` | `True` |
-| `one evidence contract` | `True` |
+| `coordinated` | `True` |
 
 ## Deployed-Baseline Classes
 
@@ -55,6 +55,6 @@
 | `baseline_classes_present` | `True` |
 | `evidence_gates_pass` | `True` |
 | `no_broad_deployed_superiority_claim` | `True` |
-| `paper_pages_12` | `True` |
+| `paper_pages_le_14` | `True` |
 | `maturity_boundary_present` | `True` |
 | `full_kernel_matrix_boundary_present` | `True` |

@@ -17,6 +17,7 @@ import json
 import os
 import platform
 import random
+import re
 import shutil
 import signal
 import statistics
@@ -260,10 +261,10 @@ def start_fuse(storage_dir: Path, mount_dir: Path, out_dir: Path,
     env.update(
         {
             "PQC_MASTER_PASSWORD": password,
-            "PQC_FRESHNESS_ANCHOR_BACKEND": "file",
-            "PQC_FRESHNESS_ANCHOR_PATH": str(storage_dir / ".anchor"),
+            "PQC_FRESHNESS_ANCHOR_BACKEND": "disabled",
             "PQC_ENABLE_QOS_THROTTLE_ON_WRITE": "0",
             "PQC_KEY_ROTATION_INTERVAL_S": "0",
+            "PQC_DURABILITY_TIMING": "1",
         }
     )
     if extra_env:
@@ -287,6 +288,42 @@ def start_fuse(storage_dir: Path, mount_dir: Path, out_dir: Path,
     stdout.close()
     stderr.close()
     raise TimeoutError("timed out waiting for AEGIS-Q FUSE mount")
+
+
+def parse_durability_stats(out_dir: Path) -> dict[str, Any]:
+    stderr_path = out_dir / "mount_logs" / "pqc_fuse.stderr.txt"
+    try:
+        lines = stderr_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return {"available": False, "path": relpath(stderr_path)}
+
+    pattern = re.compile(
+        r"Durability (?P<scope>mounted-operation sync stats|sync stats): "
+        r"fdatasync=(?P<fdatasync>\d+) failures=(?P<fdatasync_failures>\d+) "
+        r"total_ns=(?P<fdatasync_total_ns>\d+) "
+        r"fsync=(?P<fsync>\d+) failures=(?P<fsync_failures>\d+) "
+        r"total_ns=(?P<fsync_total_ns>\d+) "
+        r"syncfs=(?P<syncfs>\d+) failures=(?P<syncfs_failures>\d+) "
+        r"total_ns=(?P<syncfs_total_ns>\d+) "
+        r"user_file=(?P<user_file>\d+) data_sidecar=(?P<data_sidecar>\d+) "
+        r"journal_sidecar=(?P<journal_sidecar>\d+) epoch_log=(?P<epoch_log>\d+) "
+        r"anchor_file=(?P<anchor_file>\d+) marker_metadata=(?P<marker_metadata>\d+) "
+        r"keyring_metadata=(?P<keyring_metadata>\d+) parent_dir=(?P<parent_dir>\d+) "
+        r"other=(?P<other>\d+)"
+    )
+    parsed: dict[str, Any] = {"available": True, "path": relpath(stderr_path)}
+    for line in lines:
+        match = pattern.search(line)
+        if not match:
+            continue
+        scope = match.group("scope")
+        key = "mounted_operations" if scope.startswith("mounted-operation") else "lifetime"
+        parsed[key] = {
+            name: int(value)
+            for name, value in match.groupdict().items()
+            if name != "scope"
+        }
+    return parsed
 
 
 def stop_fuse(handle: FuseHandle | None, mount_dir: Path, out_dir: Path) -> dict[str, Any]:
@@ -333,6 +370,16 @@ def workload_profile(contract_payload: dict[str, Any]) -> dict[str, Any]:
     if not profiles:
         raise ValueError("contract has no workload_profiles")
     return profiles[0]
+
+
+def apply_smoke_overrides(profile: dict[str, Any],
+                          runtime_s: float | None,
+                          ramp_time_s: float | None) -> None:
+    fio_common = profile["mount_options"]["fio_common"]
+    if runtime_s is not None:
+        fio_common["runtime"] = f"{runtime_s:g}s"
+    if ramp_time_s is not None:
+        fio_common["ramp_time"] = f"{ramp_time_s:g}s"
 
 
 def fio_command(profile: dict[str, Any], bench_dir: Path) -> list[str]:
@@ -747,6 +794,13 @@ def main() -> int:
     parser.add_argument("--repetitions", type=int, default=None)
     parser.add_argument("--thermal-interval-ms", type=int, default=500)
     parser.add_argument("--fio-timeout-s", type=float, default=None)
+    parser.add_argument("--smoke-runtime-s", type=float, default=None)
+    parser.add_argument("--smoke-ramp-time-s", type=float, default=None)
+    parser.add_argument("--publication-mode", default=None)
+    parser.add_argument("--freshness-anchor-backend", default=None,
+                        choices=("disabled", "file", "hardware"))
+    parser.add_argument("--sync-ablation-mode", default=None,
+                        choices=("none", "data", "data-journal", "full"))
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--keep-temp", action="store_true")
     args = parser.parse_args()
@@ -764,6 +818,8 @@ def main() -> int:
 
     contract_payload = load_contract(args.contract)
     profile = workload_profile(contract_payload)
+    apply_smoke_overrides(profile, args.smoke_runtime_s,
+                          args.smoke_ramp_time_s)
     contract_reps = int(profile["repetition_count"])
     repetitions = contract_reps if args.repetitions is None else args.repetitions
     if repetitions < 1:
@@ -801,7 +857,21 @@ def main() -> int:
     backing_snapshot: dict[str, Any] | None = None
     file_preparation: dict[str, Any] | None = None
     try:
-        fuse = start_fuse(storage_dir, mount_dir, args.out, args.password)
+        extra_env: dict[str, str] = {}
+        if args.publication_mode:
+            extra_env["PQC_PUBLICATION_MODE"] = args.publication_mode
+        if args.freshness_anchor_backend:
+            extra_env["PQC_FRESHNESS_ANCHOR_BACKEND"] = (
+                args.freshness_anchor_backend
+            )
+            if args.freshness_anchor_backend != "disabled":
+                extra_env["PQC_FRESHNESS_ANCHOR_PATH"] = (
+                    str(storage_dir / ".anchor")
+                )
+        if args.sync_ablation_mode:
+            extra_env["PQC_SYNC_ABLATION_MODE"] = args.sync_ablation_mode
+        fuse = start_fuse(storage_dir, mount_dir, args.out, args.password,
+                          extra_env)
         bench_dir = mount_dir / "contract"
         bench_dir.mkdir(parents=True, exist_ok=True)
         file_preparation = precreate_fio_file(profile, bench_dir, args.out)
@@ -899,6 +969,10 @@ def main() -> int:
         "contract_sha256_recorded": contract_payload.get("contract_sha256"),
         "contract_path_sha256": platform_data["contract"]["sha256"],
         "filesystem_mode": "aegis_q",
+        "publication_mode": args.publication_mode or "strict",
+        "sync_ablation_mode": args.sync_ablation_mode or "full",
+        "durability_timing_enabled": True,
+        "durability_sync_stats": parse_durability_stats(args.out),
         "workload_profile": profile["profile_id"],
         "fio_command": fio_command(profile, Path("${AEGIS_MOUNT}") / "contract"),
         "methodology": manifest,

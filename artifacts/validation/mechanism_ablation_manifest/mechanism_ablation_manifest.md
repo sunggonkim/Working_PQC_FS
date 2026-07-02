@@ -22,8 +22,8 @@
 - Interpretation: The warm-cache frozen-contract gap attributes the fio overhead to the mounted encrypted format as a whole, including FUSE, AEAD, journal, checkpoint, and file-anchor work.  It does not isolate a plaintext-FUSE row or kernel encryption baselines.
 - Scope boundary: No fscrypt/dm-crypt, cold-cache, or component-only filesystem decomposition.
 
-- Throughput medians: plaintext `32.8798` MiB/s, AEGIS-Q `0.358321` MiB/s
-- Conservative p99 medians: plaintext `0.164864` ms, AEGIS-Q `11.2067` ms
+- Throughput medians: plaintext `30.2377` MiB/s, AEGIS-Q `18.1438` MiB/s
+- Conservative p99 medians: plaintext `0.07936` ms, AEGIS-Q `0.027008` ms
 
 ### qos_controller_variants
 

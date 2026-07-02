@@ -1,6 +1,7 @@
 #include "pqc_writeback.h"
 
 #include "pqc_checkpoint.h"
+#include "pqc_config.h"
 #include "pqc_flush_batch.h"
 #include "pqc_flush_crypto.h"
 #include "pqc_format.h"
@@ -19,6 +20,26 @@
 #include <stdint.h>
 #include <string.h>
 #include <unistd.h>
+
+typedef enum {
+    PQC_SYNC_ABLATION_FULL = 0,
+    PQC_SYNC_ABLATION_NONE,
+    PQC_SYNC_ABLATION_DATA_ONLY,
+    PQC_SYNC_ABLATION_DATA_JOURNAL,
+} pqc_sync_ablation_mode_t;
+
+static pqc_sync_ablation_mode_t sync_ablation_mode(void)
+{
+    const char *raw =
+        pqc_config_nonempty_or_default("PQC_SYNC_ABLATION_MODE", "full");
+    if (strcmp(raw, "none") == 0)
+        return PQC_SYNC_ABLATION_NONE;
+    if (strcmp(raw, "data") == 0)
+        return PQC_SYNC_ABLATION_DATA_ONLY;
+    if (strcmp(raw, "data-journal") == 0)
+        return PQC_SYNC_ABLATION_DATA_JOURNAL;
+    return PQC_SYNC_ABLATION_FULL;
+}
 
 typedef struct {
     int storage_fd;
@@ -426,6 +447,12 @@ static int writeback_flush_authenticated_snapshot(
     }
     (void)pqc_profiled_mutex_unlock(&snapshot->state->commit_lock,
                                     "commit_lock", __func__, &commit_scope);
+    pqc_sync_ablation_mode_t sync_mode = sync_ablation_mode();
+    int sync_data = require_durable &&
+        sync_mode != PQC_SYNC_ABLATION_NONE;
+    int sync_journal = require_durable &&
+        (sync_mode == PQC_SYNC_ABLATION_FULL ||
+         sync_mode == PQC_SYNC_ABLATION_DATA_JOURNAL);
     pqc_strict_publish_request_t publish_req = {
         .data_fd = snapshot->data_fd,
         .journal_fd = snapshot->journal_fd,
@@ -472,10 +499,10 @@ static int writeback_flush_authenticated_snapshot(
         .journal_sidecar_epoch_repairable_epoch =
             &ctx->journal_sidecar_epoch_repairable_epoch,
         .logical_size = &published_logical_size,
-        .skip_data_fsync = !require_durable,
-        .skip_journal_fsync = !require_durable,
-        .defer_data_fsync = !require_durable,
-        .defer_journal_fsync = !require_durable,
+        .skip_data_fsync = !sync_data,
+        .skip_journal_fsync = !sync_journal,
+        .defer_data_fsync = !sync_data,
+        .defer_journal_fsync = !sync_journal,
     };
 
     if (pqc_parallel_commit_runtime_enabled() &&

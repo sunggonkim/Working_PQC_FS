@@ -1,0 +1,132 @@
+{
+  "contract": {
+    "path": "artifacts/validation/frozen_workload_contract/frozen_workload_contract.json",
+    "sha256": "8e720b11ef1625cf6727e297a22d433f6eeed34384a9ed1d26241546254ac170"
+  },
+  "cpu_count": 14,
+  "cpu_governors": {
+    "governor_counts": {
+      "schedutil": 14
+    },
+    "paths_observed": 14
+  },
+  "device_model": "NVIDIA Jetson AGX Thor Developer Kit",
+  "df_root": {
+    "argv": [
+      "df",
+      "-PT",
+      "/home/thor/skim/pqc_encrpyted_fs"
+    ],
+    "available": true,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "Filesystem     Type 1024-blocks      Used Available Capacity Mounted on\n/dev/nvme0n1p1 ext4   981422704 352521624 579014364      38% /"
+  },
+  "findmnt_root": {
+    "argv": [
+      "findmnt",
+      "-T",
+      "/home/thor/skim/pqc_encrpyted_fs",
+      "-no",
+      "SOURCE,FSTYPE,TARGET,OPTIONS"
+    ],
+    "available": true,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "/dev/nvme0n1p1 ext4   /      rw,relatime"
+  },
+  "fio_version": {
+    "argv": [
+      "fio",
+      "--version"
+    ],
+    "available": true,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "fio-3.36"
+  },
+  "fuse_binary": {
+    "exists": true,
+    "path": "build/pqc_fuse",
+    "sha256": "9a39e8b1717fbb23e1758291bc8b7530f516b035a4920c6468e220ed61a4385c"
+  },
+  "fusermount": {
+    "argv": [
+      "fusermount3",
+      "--version"
+    ],
+    "available": true,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "fusermount3 version: 3.14.0"
+  },
+  "git_dirty_short": {
+    "argv": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "available": true,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "M Paper/10_Discussion_and_Limitations.tex\n M Paper/1_Introduction.tex\n M Paper/2_Background.tex\n M Paper/3_Design.tex\n M Paper/4_Evaluation.tex\n M Paper/5_Related_Works.tex\n M Paper/6_Conclusion.tex\n M Paper/8_Security_Analysis.tex\n M Paper/Figures/fig_architecture.pdf\n M Paper/Figures/fig_evaluation_summary.pdf\n M Paper/Figures/fig_evaluation_summary.png\n M Paper/Figures/fig_first_page_qos.pdf\n M Paper/Figures/fig_first_page_qos.png\n M Paper/Figures/fig_gap_closeout.pdf\n M Paper/Figures/fig_gap_closeout.png\n M Paper/Figures/fig_problem_boundary.pdf\n M Paper/Figures/fig_publication_protocol.pdf\n M Paper/Figures/fig_recovery_qos_detail.pdf\n M Paper/Figures/fig_recovery_qos_detail.png\n M Paper/main.pdf\n M Paper/main.tex\n M SUBMISSION_CHECKLIST.md\n M artifacts/reports/accepted_paper_structure_audit/accepted_paper_structure_audit.json\n M artifacts/reports/accepted_paper_structure_audit/accepted_paper_structure_audit.md\n M artifacts/reports/architecture_claim_firewall/architecture_claim_firewall.json\n M artifacts/reports/architecture_claim_firewall/architecture_claim_firewall.md\n M artifacts/reports/case_study_takeaway/case_study_takeaway.json\n M artifacts/reports/case_study_takeaway/case_study_takeaway.md\n M artifacts/reports/cross_section_alignment/cross_section_alignment.json\n M artifacts/reports/cross_section_alignment/cross_section_alignment.md\n M artifacts/reports/dangerous_claim_lint/dangerous_claim_lint.json\n M artifacts/reports/dangerous_claim_lint/dangerous_claim_lint.md\n M artifacts/reports/design_eval_isomorphism/design_eval_isomorphism.json\n M artifacts/reports/design_eval_isomorphism/design_eval_isomorphism.md\n M artifacts/reports/evaluation_completeness_matrix/evaluation_completeness_matrix.json\n M artifacts/reports/evaluation_completeness_matrix/evaluation_completeness_matrix.md\n M artifacts/reports/figure_table_obligations/figure_table_obligations.json\n M artifacts/reports/figure_table_obligations/figure_table_obligations.md\n M artifacts/reports/final_claim_evidence_manifest/final_claim_evidence_manifest.json\n M artifacts/reports/final_claim_evidence_manifest/final_claim_evidence_manifest.md\n M artifacts/reports/first_two_pages_thesis/first_two_pages_thesis.json\n M artifacts/reports/first_two_pages_thesis/first_two_pages_thesis.md\n M artifacts/reports/hero_result_contract/hero_result_contract.json\n M artifacts/reports/hero_result_contract/hero_result_contract.md\n M artifacts/reports/paper_spine_gate/paper_spine_gate.json\n M artifacts/reports/paper_spine_gate/paper_spine_gate.md\n M artifacts/reports/recurring_review_elimination/recurring_review_elimination.json\n M artifacts/reports/recurring_review_elimination/recurring_review_elimination.md\n M artifacts/reports/related_work_applicability/related_work_applicability.json\n M artifacts/reports/related_work_applicability/related_work_applicability.md\n M artifacts/reports/review_acceptance_structure_audit/review_acceptance_structure_audit.json\n M artifacts/reports/review_acceptance_structure_audit/review_acceptance_structure_audit.md\n M artifacts/reports/review_response_strategy/review_response_strategy.json\n M artifacts/reports/x11_mlkem_break_even_model/x11_mlkem_break_even_model.json\n M artifacts/reports/x11_mlkem_break_even_model/x11_mlkem_break_even_model.md\n M artifacts/validation/a4_hidden_overhead_accounting/a4_overhead_trace_smoke.json\n M artifacts/validation/a4_hidden_overhead_accounting/a4_overhead_trace_smoke.md\n M artifacts/validation/a4_hidden_overhead_accounting/fuse_trace.json\n M artifacts/validation/a4_hidden_overhead_accounting/lock_profile.jsonl\n M artifacts/validation/a4_hidden_overhead_accounting/pqc_fuse.stderr.txt\n M artifacts/validation/a4_hidden_overhead_accounting/publication_trace.jsonl\n M artifacts/validation/crypto_plane_separation/crypto_plane_claim_guard.json\n M artifacts/validation/crypto_plane_separation/crypto_plane_claim_guard.md\n M artifacts/validation/crypto_plane_separation/crypto_plane_trace_smoke.json\n M artifacts/validation/crypto_plane_separation/crypto_plane_trace_smoke.md\n M artifacts/validation/crypto_plane_separation/forced_keyplane.admission.jsonl\n M artifacts/validation/crypto_plane_separation/forced_keyplane.stderr.txt\n M artifacts/validation/crypto_plane_separation/ordinary.stderr.txt\n M artifacts/validation/frozen_aegisq_contract/file_preparation.json\n M artifacts/validation/frozen_aegisq_contract/fio_raw/warm_rep_00.command.json\n M artifacts/validation/frozen_aegisq_contract/fio_raw/warm_rep_00.json\n M artifacts/validation/frozen_aegisq_contract/fio_raw/warm_rep_01.command.json\n M artifacts/validation/frozen_aegisq_contract/fio_raw/warm_rep_01.json\n M artifacts/validation/frozen_aegisq_contract/fio_raw/warm_rep_02.command.json\n M artifacts/validation/frozen_aegisq_contract/fio_raw/warm_rep_02.json\n M artifacts/validation/frozen_aegisq_contract/fio_raw/warm_rep_03.command.json\n M artifacts/validation/frozen_aegisq_contract/fio_raw/warm_rep_03.json\n M artifacts/validation/frozen_aegisq_contract/fio_raw/warm_rep_04.command.json\n M artifacts/validation/frozen_aegisq_contract/fio_raw/warm_rep_04.json\n M artifacts/validation/frozen_aegisq_contract/fio_raw/warmup_00.command.json\n M artifacts/validation/frozen_aegisq_contract/fio_raw/warmup_00.json\n M artifacts/validation/frozen_aegisq_contract/frozen_aegisq_contract.json\n M artifacts/validation/frozen_aegisq_contract/frozen_aegisq_contract.md\n M artifacts/validation/frozen_aegisq_contract/frozen_aegisq_repetitions.csv\n M artifacts/validation/frozen_aegisq_contract/mount_logs/pqc_fuse.stderr.txt\n M artifacts/validation/frozen_aegisq_contract/platform_manifest.json\n M artifacts/validation/frozen_aegisq_contract/pqc_fuse_self_test.json\n M artifacts/validation/frozen_aegisq_contract/storage_snapshot.json\n M artifacts/validation/kernel_baseline_feasibility/paper_fscrypt_verdict.json\n M artifacts/validation/kernel_baseline_feasibility/paper_fscrypt_verdict.md\n M artifacts/validation/mechanism_ablation_manifest/mechanism_ablation_manifest.csv\n M artifacts/validation/mechanism_ablation_manifest/mechanism_ablation_manifest.json\n M artifacts/validation/mechanism_ablation_manifest/mechanism_ablation_manifest.md\n M artifacts/validation/publication_protocol_fault_matrix/comparison_epoch_redo_log/admission_trace.jsonl\n M artifacts/validation/publication_protocol_fault_matrix/comparison_epoch_redo_log/mount_logs/pqc_fuse.stderr.txt\n M artifacts/validation/publication_protocol_fault_matrix/comparison_epoch_redo_log/publication_trace.jsonl\n M artifacts/validation/publication_protocol_fault_matrix/comparison_epoch_redo_log_grouped/admission_trace.jsonl\n M artifacts/validation/publication_protocol_fault_matrix/comparison_epoch_redo_log_grouped/mount_logs/pqc_fuse.stderr.txt\n M artifacts/validation/publication_protocol_fault_matrix/comparison_epoch_redo_log_grouped/publication_trace.jsonl\n M artifacts/validation/publication_protocol_fault_matrix/comparison_strict/admission_trace.jsonl\n M artifacts/validation/publication_protocol_fault_matrix/comparison_strict/mount_logs/pqc_fuse.stderr.txt\n M artifacts/validation/publication_protocol_fault_matrix/comparison_strict/publication_trace.jsonl\n M artifacts/validation/publication_protocol_fault_matrix/comparison_strict_grouped/admission_trace.jsonl\n M artifacts/validation/publication_protocol_fault_matrix/comparison_strict_grouped/mount_logs/pqc_fuse.stderr.txt\n M artifacts/validation/publication_protocol_fault_matrix/comparison_strict_grouped/publication_trace.jsonl\n M artifacts/validation/publication_protocol_fault_matrix/epoch_publication_comparison.json\n M artifacts/validation/publication_protocol_fault_matrix/epoch_publication_comparison.md\n M code/cuda_backends.cmake\n M code/experiments/build_accepted_structure_audit.py\n M code/experiments/build_case_study_takeaway_audit.py\n M code/experiments/build_cross_section_alignment_audit.py\n M code/experiments/build_design_eval_isomorphism_audit.py\n M code/experiments/build_evaluation_completeness_matrix.py\n M code/experiments/build_figure_table_obligation_audit.py\n M code/experiments/build_final_claim_evidence_manifest.py\n M code/experiments/build_first_two_pages_thesis_audit.py\n M code/experiments/build_hero_result_contract.py\n M code/experiments/build_mechanism_ablation_manifest.py\n M code/experiments/build_paper_spine_gate.py\n M code/experiments/build_recurring_review_elimination_audit.py\n M code/experiments/build_related_work_applicability_audit.py\n M code/experiments/build_review_acceptance_structure_audit.py\n M code/experiments/build_x11_mlkem_break_even_model.py\n M code/experiments/plot_gap_closeout_figure.py\n M code/experiments/plot_paper_design_figures.py\n M code/experiments/plot_paper_evaluation_detail.py\n M code/experiments/plot_paper_evaluation_summary.py\n M code/experiments/run_frozen_aegisq_contract.py\n M code/fs/pqc_fd_context.c\n M code/fs/pqc_file_io.c\n M code/gpu/cuda_pqc.cu\n M code/gpu/cuda_pqc.h\n M code/runtime/pqc_rekey.c\n M code/storage/pqc_journal.c\n M code/storage/pqc_journal.h\n M code/storage/pqc_state.h\n M code/storage/pqc_writeback.c\n M code/toolchain.cmake\n?? Paper/Figures/fig_detail_elastic_admission.pdf\n?? Paper/Figures/fig_detail_qos_sensitivity.pdf\n?? Paper/Figures/fig_detail_recovery_oracle.pdf\n?? Paper/Figures/fig_eval_summary_frozen.pdf\n?? Paper/Figures/fig_eval_summary_keyplane.pdf\n?? Paper/Figures/fig_eval_summary_qos.pdf\n?? Paper/Figures/fig_gap_kernel_qos.pdf\n?? Paper/Figures/fig_gap_pqc_lane.pdf\n?? Paper/Figures/fig_gap_workload_breadth.pdf\n?? Paper/Figures/fig_sync_ablation.pdf\n?? artifacts/validation/frozen_aegisq_ablation_data-journal/\n?? artifacts/validation/frozen_aegisq_ablation_none/\n?? artifacts/validation/frozen_aegisq_o3_probe_none/\n?? artifacts/validation/frozen_aegisq_o3_probe_strict/\n?? artifacts/validation/frozen_aegisq_strict_contract/\n?? artifacts/validation/keyplane_rekey_gpu_fix_probe/\n?? artifacts/validation/keyplane_rekey_gpu_fix_probe2/\n?? artifacts/validation/keyplane_rekey_gpu_fix_probe3/\n?? artifacts/validation/keyplane_rekey_gpu_fix_probe4/\n?? artifacts/validation/keyplane_rekey_phase_map/\n?? artifacts/validation/keyplane_rekey_phase_map_fixed/\n?? code/experiments/plot_frozen_sync_ablation.py"
+  },
+  "git_head": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "available": true,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "ec85b654a923230a825a867dd173eb04312ca861"
+  },
+  "jetson_clocks_show": {
+    "argv": [
+      "jetson_clocks",
+      "--show"
+    ],
+    "available": true,
+    "returncode": 1,
+    "stderr": "",
+    "stdout": "SOC family:tegra264  Machine:NVIDIA Jetson AGX Thor Developer Kit\nError: Run this script(/usr/bin/jetson_clocks) as a root user"
+  },
+  "machine": "aarch64",
+  "nvpmodel_q": {
+    "argv": [
+      "nvpmodel",
+      "-q"
+    ],
+    "available": true,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "NV Power Mode: MAXN\n0"
+  },
+  "process_snapshot": {
+    "argv": [
+      "ps",
+      "-eo",
+      "pid,ppid,comm,pcpu,pmem,args",
+      "--sort=-pcpu"
+    ],
+    "available": true,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "PID    PPID COMMAND         %CPU %MEM COMMAND\n 455382  367731 python3         53.8  0.0 python3 code/experiments/run_frozen_aegisq_contract.py --out artifacts/validation/frozen_aegisq_ablation_data --publication-mode strict --sync-ablation-mode data --overwrite\n 438694       2 kworker/u28:0+d 15.1  0.0 [kworker/u28:0+devfreq_wq]\n 440269       2 kworker/u28:2-e 11.5  0.0 [kworker/u28:2-ext4-rsv-conversion]\n   1580       2 disp_eng_share_  1.7  0.0 [disp_eng_share_thread]\n 367696  367605 MainThread       1.1  1.1 /home/thor/.vscode-server/bin/4fe60c8b1cdac1c4c174f2fb180d0d758272d713/node --dns-result-order=ipv4first /home/thor/.vscode-server/bin/4fe60c8b1cdac1c4c174f2fb180d0d758272d713/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false\n 367731  367696 codex            0.8  0.2 /home/thor/.vscode-server/extensions/openai.chatgpt-26.623.81905-linux-arm64/bin/linux-aarch64/codex app-server --analytics-default-enabled\n3238564       1 containerd-shim  0.2  0.0 /usr/bin/containerd-shim-runc-v2 -namespace moby -id b4f4ca7ddc3365086090c62db774251850d40b38ef0c1dac617db428258d8a11 -address /run/containerd/containerd.sock\n   3675       1 dockerd          0.1  0.0 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock\n3743004     343 (udev-worker)    0.0  0.0 (udev-worker)\n   1043       1 NetworkManager   0.0  0.0 /usr/sbin/NetworkManager --no-daemon\n    343       1 systemd-udevd    0.0  0.0 /usr/lib/systemd/systemd-udevd\n 372643  367696 MainThread       0.0  0.4 /home/thor/.vscode-server/bin/4fe60c8b1cdac1c4c174f2fb180d0d758272d713/node /home/thor/.vscode-server/extensions/ms-python.vscode-pylance-2026.2.1/dist/server.bundle.js --cancellationReceive=file:af06adfc209268a8e8b9cc592b97a868609481475b --node-ipc --clientProcessId=367696\n 454941       2 kworker/u38:0-f  0.0  0.0 [kworker/u38:0-flush-259:0]\n 367605  367595 MainThread       0.0  0.1 /home/thor/.vscode-server/bin/4fe60c8b1cdac1c4c174f2fb180d0d758272d713/node /home/thor/.vscode-server/bin/4fe60c8b1cdac1c4c174f2fb180d0d758272d713/out/server-main.js --start-server --server-data-dir /home/thor/.vscode-server --host=127.0.0.1 --accept-server-license-terms --enable-remote-auto-shutdown --port=0 --telemetry-level all --connection-token-file /home/thor/.vscode-server/.4fe60c8b1cdac1c4c174f2fb180d0d758272d713.token\n 451176       2 kworker/u34:1-e  0.0  0.0 [kworker/u34:1-events_freezable_power_]\n 417435       2 kworker/0:0-eve  0.0  0.0 [kworker/0:0-events]\n    954       1 snapd            0.0  0.0 /usr/lib/snapd/snapd\n   1774       1 containerd       0.0  0.0 /usr/bin/containerd\n 417420       2 kworker/2:2-eve  0.0  0.0 [kworker/2:2-events]\n 367674  367605 MainThread       0.0  0.0 /home/thor/.vscode-server/bin/4fe60c8b1cdac1c4c174f2fb180d0d758272d713/node /home/thor/.vscode-server/bin/4fe60c8b1cdac1c4c174f2fb180d0d758272d713/out/bootstrap-fork --type=fileWatcher\n 443999       2 kworker/6:0-mm_  0.0  0.0 [kworker/6:0-mm_percpu_wq]\n 367663  367605 MainThread       0.0  0.0 /home/thor/.vscode-server/bin/4fe60c8b1cdac1c4c174f2fb180d0d758272d713/node /home/thor/.vscode-server/bin/4fe60c8b1cdac1c4c174f2fb180d0d758272d713/out/bootstrap-fork --type=ptyHost --logsPath /home/thor/.vscode-server/data/logs/20260701T222119\n 367480  367429 sshd             0.0  0.0 sshd: thor@notty\n3314143       2 kworker/13:2-ev  0.0  0.0 [kworker/13:2-events]\n 453325       2 kworker/u32:0-w  0.0  0.0 [kworker/u32:0-writeback]\n4063034       2 kworker/5:1-eve  0.0  0.0 [kworker/5:1-events]\n 391792       2 kworker/7:1-rcu  0.0  0.0 [kworker/7:1-rcu_gp]\n 268078       2 kworker/3:3-eve  0.0  0.0 [kworker/3:3-events]\n3911721       2 kworker/4:0-eve  0.0  0.0 [kworker/4:0-events]\n 406282       2 kworker/9:5-eve  0.0  0.0 [kworker/9:5-events]\n1626275       2 kworker/11:1-mm  0.0  0.0 [kworker/11:1-mm_percpu_wq]\n4036638       2 kworker/8:1-mm_  0.0  0.0 [kworker/8:1-mm_percpu_wq]\n4035173       2 kworker/10:1-ev  0.0  0.0 [kworker/10:1-events]\n 205439       2 kworker/12:2-mm  0.0  0.0 [kworker/12:2-mm_percpu_wq]\n 440022       2 kworker/u34:3-e  0.0  0.0 [kworker/u34:3-events_power_efficient]\n 439663       2 kworker/9:2-eve  0.0  0.0 [kworker/9:2-events]\n3717218       2 kworker/1:1-eve  0.0  0.0 [kworker/1:1-events]\n2920203       1 pqc_fuse         0.0  0.0 /home/thor/skim/pqc_encrpyted_fs/build/pqc_fuse /tmp/tpm_mono_store__1ia61zc /tmp/tpm_mono_mnt_pxadplip -f\n2918150       1 pqc_fuse         0.0  0.0 /home/thor/skim/pqc_encrpyted_fs/build/pqc_fuse /tmp/tpm_mono_store_jqoielod /tmp/tpm_mono_mnt_mi0_nxc4 -f\n2916522       1 pqc_fuse         0.0  0.0 /home/thor/skim/pqc_encrpyted_fs/build/pqc_fuse /tmp/tpm_mono_store_btn9m5co /tmp/tpm_mono_mnt__k5urivg -f\n    282       1 systemd-journal  0.0  0.0 /usr/lib/systemd/systemd-journald\n 455142       2 kworker/u44:0-T  0.0  0.0 [kworker/u44:0-TX_HDL]\n 322002       2 kworker/9:0-mm_  0.0  0.0 [kworker/9:0-mm_percpu_wq]\n 449467       2 kworker/u39:2-e  0.0  0.0 [kworker/u39:2-events_freezable_power_]\n    556       2 8188120000.cryp  0.0  0.0 [8188120000.crypto-engine]\n 448009       2 kworker/9:3-eve  0.0  0.0 [kworker/9:3-events]\n  25459       1 containerd-shim  0.0  0.0 /usr/bin/containerd-shim-runc-v2 -namespace moby -id a9b42d18d403da7f88b904559b0fb2f15d4ffae367acd89be92c923cf07d1379 -address /run/containerd/containerd.sock\n 454644       2 kworker/u44:3-R  0.0  0.0 [kworker/u44:3-RX_HDL]\n    884       1 avahi-daemon     0.0  0.0 avahi-daemon: running [thor.local]\n 454336       2 kworker/u44:2-T  0.0  0.0 [kworker/u44:2-TX_HDL]\n 440621       2 kworker/u38:1-e  0.0  0.0 [kworker/u38:1-events_power_efficient]\n3241703       1 nvfancontrol     0.0  0.0 /usr/sbin/nvfancontrol &\n2191858 2191835 node             0.0  0.1 /root/.vscode-server/bin/10c8e557c8b9f9ed0a87f61f1c9a44bde731c409/node /root/.vscode-server/bin/10c8e557c8b9f9ed0a87f61f1c9a44bde731c409/out/server-main.js --log debug --force-disable-user-env --server-data-dir /root/.vscode-server --telemetry-level all --accept-server-license-terms --host 127.0.0.1 --port 0 --connection-token-file /root/.vscode-server/data/Machine/.connection-token-10c8e557c8b9f9ed0a87f61f1c9a44bde731c409 --extensions-download-dir /root/.vscode-server/extensionsCache --start-server  --skip-requirements-check\n 372093  367696 pet              0.0  0.0 /home/thor/.vscode-server/extensions/ms-python.vscode-python-envs-1.36.0-linux-arm64/python-env-tools/bin/pet server\n      1       0 systemd          0.0  0.0 /sbin/init 2\n3617879 3617855 node             0.0  0.1 /root/.vscode-server/bin/8b640eef5a6c6089c029249d48efa5c99adf7d51/node /root/.vscode-server/bin/8b640eef5a6c6089c029249d48efa5c99adf7d51/out/server-main.js --log debug --force-disable-user-env --server-data-dir /root/.vscode-server --telemetry-level all --accept-server-license-terms --host 127.0.0.1 --port 0 --connection-token-file /root/.vscode-server/data/Machine/.connection-token-8b640eef5a6c6089c029249d48efa5c99adf7d51 --extensions-download-dir /root/.vscode-server/extensionsCache --start-server  --skip-requirements-check\n   1780       1 sshd             0.0  0.0 sshd: /usr/sbin/sshd -D [listener] 2 of 10-100 startups\n3595577     343 (udev-worker)    0.0  0.0 (udev-worker)\n 410543       2 kworker/u35:13-  0.0  0.0 [kworker/u35:13-events_freezable_power_]\n   1064       2 nv_mem_pool_scr  0.0  0.0 [nv_mem_pool_scrubber_queue]\n     16       2 rcu_preempt      0.0  0.0 [rcu_preempt]\n   1767       2 nv_queue         0.0  0.0 [nv_queue]\n 451249       2 kworker/u44:1-T  0.0  0.0 [kworker/u44:1-TX_HDL]\n    232       2 jbd2/nvme0n1p1-  0.0  0.0 [jbd2/nvme0n1p1-8]\n   1094       1 rsyslogd         0.0  0.0 /usr/sbin/rsyslogd -n -iNONE\n    127       2 kswapd0          0.0  0.0 [kswapd0]\n 382079  367696 MainThread       0.0  0.0 /home/thor/.vscode-server/bin/4fe60c8b1cdac1c4c174f2fb180d0d758272d713/node /home/thor/.vscode-server/bin/4fe60c8b1cdac1c4c174f2fb180d0d758272d713/extensions/markdown-language-features/dist/serverWorkerMain --node-ipc --clientProcessId=367696\n 415989       2 kworker/u38:2-e  0.0  0.0 [kworker/u38:2-events_freezable_power_]\n    108       2 khugepaged       0.0  0.0 [khugepaged]\n    725       1 systemd-resolve  0.0  0.0 /usr/lib/systemd/systemd-resolved\n 368001  367696 MainThread       0.0  0.0 /home/thor/.vscode-server/bin/4fe60c8b1cdac1c4c174f2fb180d0d758272d713/node /home/thor/.vscode-server/bin/4fe60c8b1cdac1c4c174f2fb180d0d758272d713/extensions/json-language-features/server/dist/node/jsonServerMain --node-ipc --clientProcessId=367696\n2465606 2191858 node             0.0  0.0 /root/.vscode-server/bin/10c8e557c8b9f9ed0a87f61f1c9a44bde731c409/node /root/.vscode-server/bin/10c8e557c8b9f9ed0a87f61f1c9a44bde731c409/out/bootstrap-fork --type=ptyHost --logsPath /root/.vscode-server/data/logs/20260428T003739\n3425014       1 fwupd            0.0  0.0 /usr/libexec/fwupd/fwupd\n 440395       2 kworker/u33:2-e  0.0  0.0 [kworker/u33:2-events_power_efficient]\n3985302       1 code-f6cfa2ea24  0.0  0.0 /home/thor/.vscode-server/code-f6cfa2ea2403534de03f069bdf160d06451ed282 --cli-data-dir /home/thor/.vscode-server/cli agent host\n3618330 3617879 node             0.0  0.0 /root/.vscode-server/bin/8b640eef5a6c6089c029249d48efa5c99adf7d51/node /root/.vscode-server/bin/8b640eef5a6c6089c029249d48efa5c99adf7d51/out/bootstrap-fork --type=ptyHost --logsPath /root/.vscode-server/data/logs/20260507T082352\n    106       2 kcompactd0       0.0  0.0 [kcompactd0]\n 439664       2 kworker/u33:3-e  0.0  0.0 [kworker/u33:3-events_freezable_power_]\n    886       1 dbus-daemon      0.0  0.0 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only\n    930       1 polkitd          0.0  0.0 /usr/lib/polkit-1/polkitd --no-debug\n 451886       2 kworker/u29:3-e  0.0  0.0 [kworker/u29:3-events_freezable_power_]\n 781845       1 gocryptfs        0.0  0.0 /usr/bin/gocryptfs -fg -notifypid=781838 -passfile /tmp/gc_pass.txt /tmp/gc_enc /tmp/gc_mnt\n 451644       2 kworker/u33:0-e  0.0  0.0 [kworker/u33:0-events_power_efficient]\n 440238       2 kworker/u40:1-e  0.0  0.0 [kworker/u40:1-events_unbound]\n 448842       2 kworker/u29:2-e  0.0  0.0 [kworker/u29:2-events_freezable_power_]\n    875       2 hwrng            0.0  0.0 [hwrng]\n 451222       2 kworker/u31:1-e  0.0  0.0 [kworker/u31:1-events_power_efficient]\n 451181       2 kworker/u42:2-e  0.0  0.0 [kworker/u42:2-events_freezable_power_]\n    857       1 haveged          0.0  0.0 /usr/sbin/haveged --Foreground --verbose=1\n 440787       2 kworker/u34:0-e  0.0  0.0 [kworker/u34:0-events_freezable_power_]\n 438720       2 kworker/u40:0-e  0.0  0.0 [kworker/u40:0-events_freezable_power_]\n 426032       2 kworker/u39:1-e  0.0  0.0 [kworker/u39:1-events_freezable_power_]\n  52771    2709 gpg-agent        0.0  0.0 /usr/bin/gpg-agent --supervised\n 449175       2 kworker/u41:2-e  0.0  0.0 [kworker/u41:2-events_power_efficient]\n 448805       2 kworker/u35:0-e  0.0  0.0 [kworker/u35:0-events_power_efficient]\n   1059       1 wpa_supplicant   0.0  0.0 /usr/sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev\n 440075       2 kworker/u30:4-e  0.0  0.0 [kworker/u30:4-events_freezable_power_]\n 447528       2 kworker/u31:3-e  0.0  0.0 [kworker/u31:3-events_power_efficient]\n 439910       2 kworker/u37:1-e  0.0  0.0 [kworker/u37:1-events_unbound]",
+    "truncated_to_lines": 100
+  },
+  "python": "3.12.3",
+  "system": "Linux-6.8.12-tegra-aarch64-with-glibc2.39",
+  "timestamp_utc": "2026-07-02T04:59:49.590181+00:00",
+  "uname": {
+    "argv": [
+      "uname",
+      "-a"
+    ],
+    "available": true,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "Linux thor 6.8.12-tegra #1 SMP PREEMPT Tue Dec 30 15:40:41 PST 2025 aarch64 aarch64 aarch64 GNU/Linux"
+  }
+}

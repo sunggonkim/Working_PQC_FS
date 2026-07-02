@@ -1,8 +1,8 @@
 # Dangerous Claim Lint
 
 - Overall pass: `True`
-- Scanned files: `337`
-- Candidate hits: `291`
+- Scanned files: `358`
+- Candidate hits: `284`
 - Violations: `0`
 
 ## Checks
@@ -19,15 +19,15 @@
 | Term | Candidates | Guarded | Violations |
 | --- | ---: | ---: | ---: |
 | `direct_nvme_to_uvm` | `50` | `50` | `0` |
-| `gpudirect` | `60` | `60` | `0` |
+| `gpudirect` | `55` | `55` | `0` |
 | `dma_buf` | `23` | `23` | `0` |
 | `ebpf_iouring_completion_bypass` | `18` | `18` | `0` |
-| `persistent_pcr_bound` | `40` | `40` | `0` |
+| `persistent_pcr_bound` | `41` | `41` | `0` |
 | `foreground_nonstorage_qos_recovery` | `19` | `19` | `0` |
 | `full_crash_certification` | `25` | `25` | `0` |
-| `side_channel_protection` | `12` | `12` | `0` |
-| `general_purpose_posix` | `15` | `15` | `0` |
-| `general_purpose_filesystem` | `17` | `17` | `0` |
+| `side_channel_protection` | `11` | `11` | `0` |
+| `general_purpose_posix` | `14` | `14` | `0` |
+| `general_purpose_filesystem` | `16` | `16` | `0` |
 | `ready_for_deployment` | `12` | `12` | `0` |
 
 ## Negative Claim Guard

@@ -4,29 +4,22 @@
   │  CPU data plane; optional batch GPU helpers         │
   └─────────────────────────────────────────────────────┘
 
-[PQC-FUSE 2026-06-28 15:59:20.642] ════════════════════════════════════════════════════════════
-[PQC-FUSE 2026-06-28 15:59:20.642]   PQC-FUSE Session Started
-[PQC-FUSE 2026-06-28 15:59:20.642]   Storage dir : /tmp/aegisq_epoch_redo_log_storage_m4hyk3dd
-[PQC-FUSE 2026-06-28 15:59:20.642]   Mount point : /tmp/aegisq_epoch_redo_log_mnt_bv2ewv96
-[PQC-FUSE 2026-06-28 15:59:20.642] ════════════════════════════════════════════════════════════
+[PQC-FUSE 2026-07-02 09:24:27.626] ════════════════════════════════════════════════════════════
+[PQC-FUSE 2026-07-02 09:24:27.626]   PQC-FUSE Session Started
+[PQC-FUSE 2026-07-02 09:24:27.626]   Storage dir : /tmp/aegisq_epoch_redo_log_storage_1hm4j7rb
+[PQC-FUSE 2026-07-02 09:24:27.626]   Mount point : /tmp/aegisq_epoch_redo_log_mnt_y7h1bl6k
+[PQC-FUSE 2026-07-02 09:24:27.626] ════════════════════════════════════════════════════════════
 [PQC] Admission controller initialized: trace=/home/thor/skim/pqc_encrpyted_fs/artifacts/validation/publication_protocol_fault_matrix/comparison_epoch_redo_log/admission_trace.jsonl
-[PQC-FUSE 2026-06-28 15:59:20.642] KEM algorithm : ML-KEM-768
-[PQC-FUSE 2026-06-28 15:59:20.642]   public key  : 1184 bytes
-[PQC-FUSE 2026-06-28 15:59:20.642]   secret key  : 2400 bytes
-[PQC-FUSE 2026-06-28 15:59:20.642]   ciphertext  : 1088 bytes
-[PQC-FUSE 2026-06-28 15:59:20.642]   shared secret: 32 bytes
-[PQC-FUSE 2026-06-28 15:59:20.644] Keypair generated in 1421.69 µs
-[PQC-FUSE 2026-06-28 15:59:20.814] Master Key derived successfully (PBKDF2-SHA256)
-[PQC-FUSE 2026-06-28 15:59:20.814] Scheduler policy: gpu_min_bytes=131072 coherence_penalty_ns=25000
-[PQC-FUSE 2026-06-28 15:59:20.814] GPU load monitor started: /sys/devices/gpu.0/load
-[PQC-FUSE 2026-06-28 15:59:20.814] Freshness anchor worker started
-[PQC-FUSE 2026-06-28 15:59:20.923] PQC background rekey worker started
-[PQC-FUSE 2026-06-28 15:59:20.923] Starting FUSE main loop...
+[PQC-FUSE 2026-07-02 09:24:27.628] PQC key-plane rekey disabled for this mount
+[PQC-FUSE 2026-07-02 09:24:27.688] Master Key derived successfully (scrypt)
+[PQC-FUSE 2026-07-02 09:24:27.688] Scheduler policy: gpu_min_bytes=131072 coherence_penalty_ns=25000
+[PQC-FUSE 2026-07-02 09:24:27.688] QoS monitor startup skipped for this mount
+[PQC-FUSE 2026-07-02 09:24:27.688] Freshness anchor worker started
+[PQC-FUSE 2026-07-02 09:24:27.688] Starting FUSE main loop...
 Ignoring invalid max threads value 4294967295 > max (100000).
-[PQC-FUSE 2026-06-28 15:59:20.953] CREATE /op_000.dat: authenticated file-key envelope initialized (fid=11123671116403706704)
-[PQC-FUSE 2026-06-28 15:59:20.956] CREATE /op_001.dat: authenticated file-key envelope initialized (fid=7158398900157180112)
-[PQC-FUSE 2026-06-28 15:59:20.959] CREATE /op_002.dat: authenticated file-key envelope initialized (fid=10459758435685157781)
-[PQC-FUSE 2026-06-28 15:59:20.961] CREATE /op_003.dat: authenticated file-key envelope initialized (fid=3728467701985637544)
-[PQC-FUSE 2026-06-28 15:59:20.964] CREATE /op_004.dat: authenticated file-key envelope initialized (fid=11230171486704160765)
-[PQC-FUSE 2026-06-28 15:59:20.966] CREATE /op_005.dat: authenticated file-key envelope initialized (fid=3196824523759886088)
-[PQC-FUSE 2026-06-28 15:59:20.969] Shutting down PQC-FUSE filesystem...
+[PQC-FUSE 2026-07-02 09:24:27.865] Shutting down PQC-FUSE filesystem...
+[PQC-FUSE 2026-07-02 09:24:27.866] Rekey queue stats: accepted=0 duplicate=0 invalid_fd=0 queue_full=0
+[PQC-FUSE 2026-07-02 09:24:27.866] Scheduler stats: submitted=6 cpu=6 gpu=0 bytes_cpu=98304 bytes_gpu=0 migration_ns=0
+[PQC-FUSE 2026-07-02 09:24:27.866] Durability sync stats: fdatasync=0 failures=0 total_ns=0 fsync=0 failures=0 total_ns=0 syncfs=0 failures=0 total_ns=0 user_file=0 data_sidecar=0 journal_sidecar=0 epoch_log=0 anchor_file=0 marker_metadata=0 keyring_metadata=0 parent_dir=0 other=0
+[PQC-FUSE 2026-07-02 09:24:27.866] Durability mounted-operation sync stats: fdatasync=0 failures=0 total_ns=0 fsync=0 failures=0 total_ns=0 syncfs=0 failures=0 total_ns=0 user_file=0 data_sidecar=0 journal_sidecar=0 epoch_log=0 anchor_file=0 marker_metadata=0 keyring_metadata=0 parent_dir=0 other=0
+[PQC] Admission stats: total=0, gpu=0, cpu=0, ai_exhausted=0, deadline=0, size_small=0, stale=0

@@ -12,8 +12,10 @@ if(CMAKE_CUDA_COMPILER)
         add_library(skim_cuda_pqc SHARED ${CODE_DIR}/gpu/cuda_pqc.cu)
         set_target_properties(skim_cuda_pqc PROPERTIES
             CUDA_SEPARABLE_COMPILATION ON
+            CUDA_RESOLVE_DEVICE_SYMBOLS ON
             CUDA_ARCHITECTURES "${CMAKE_CUDA_ARCHITECTURES}"
             INTERPROCEDURAL_OPTIMIZATION ON
+            POSITION_INDEPENDENT_CODE ON
         )
         target_include_directories(skim_cuda_pqc PRIVATE ${PQC_GPU_PUBLIC_INCLUDE_DIRS} ${CUPQC_INCLUDE_DIR} ${CUPQC_INCLUDE_DIR}/cupqc)
         target_link_libraries(skim_cuda_pqc PRIVATE ${CUPQC_PK_LIB})

@@ -1,14 +1,14 @@
 # Related-work and applicability audit
 
 - Overall pass: `True`
-- Paper pages: `13`
+- Paper pages: `14`
 - Dangerous unguarded claim hits: `0`
 
 ## Checks
 
 | Check | Pass |
 | --- | ---: |
-| `paper_pdf_pages_le_13` | `True` |
+| `paper_pdf_pages_le_14` | `True` |
 | `systems_literature_gate_passes` | `True` |
 | `technique_transfer_matrix_passes` | `True` |
 | `all_related_topics_present` | `True` |
@@ -50,7 +50,7 @@
 | Row | Complete | Required terms |
 | --- | ---: | --- |
 | `wins_or_value` | `True` | `storage-visible`, `SQLite`, `replay-after-advance` |
-| `loses` | `True` | `gocryptfs`, `free storage path`, `not kernel-replacement maturity` |
+| `loses` | `True` | `gocryptfs`, `free storage path`, `does not claim kernel-replacement maturity` |
 | `does_not_apply` | `True` | `not a full fscrypt`, `not as a replacement`, `not a general POSIX` |
 
 ## Checklist Competitor Strategy

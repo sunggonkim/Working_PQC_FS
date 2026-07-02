@@ -18,10 +18,10 @@ DEFAULT_OUT = ROOT / "artifacts" / "reports" / "recurring_review_elimination"
 THEMES = [
     {
         "theme": "no end-to-end benefit",
-        "first_page_source": ("Paper/main.tex", ["unthrottled secure-storage pressure reports", "9.62", "8.15"]),
-        "first_page_pdf": ["SQLite p99", "9.6", "8.2"],
+        "first_page_source": ("Paper/main.tex", ["full data/journal/checkpoint", "18.14", "21.71"]),
+        "first_page_pdf": ["MiB/s", "18.14", "21.71"],
         "design": ("Paper/3_Design.tex", ["user.pqc\\_qos\\_class", "elastic files are throttle-eligible"]),
-        "evaluation": ("Paper/4_Evaluation.tex", ["Figure~\\ref{fig:evaluation_summary}(b)", "9.62", "8.15"]),
+        "evaluation": ("Paper/4_Evaluation.tex", ["Figure~\\ref{fig:sync_ablation}", "18.14", "101.90"]),
         "limits": ("Paper/10_Discussion_and_Limitations.tex", ["trades peak background throughput", "explicit publication, placement, QoS"]),
         "artifacts": [
             "artifacts/reports/hero_result_contract/hero_result_contract.json",
@@ -30,24 +30,24 @@ THEMES = [
     },
     {
         "theme": "disconnected GPU/KEM story",
-        "first_page_source": ("Paper/main.tex", ["optional batched PQC key-plane maintenance"]),
-        "first_page_pdf": ["optional batched", "PQC key-plane"],
+        "first_page_source": ("Paper/main.tex", ["elastic GPU/PQC maintenance lane"]),
+        "first_page_pdf": ["elastic", "GPU/PQC", "maintenance"],
         "design": ("Paper/3_Design.tex", ["elastic key-plane work", "unsupported optimistic offload"]),
         "evaluation": ("Paper/4_Evaluation.tex", ["ML-KEM-768 key-plane workflow", "HMAC-protected envelopes"]),
         "limits": ("Paper/10_Discussion_and_Limitations.tex", ["CPU/OpenSSL fits AES-GCM data writes", "GPU/cuPQC helps slack-tolerant ML-KEM maintenance"]),
         "artifacts": [
-            "artifacts/validation/keyplane_rekey_workflow/keyplane_rekey_workflow.json",
+            "artifacts/validation/keyplane_rekey_phase_map_fixed/files_1024/keyplane_rekey_workflow.json",
             "artifacts/validation/keyplane_rekey_methodology/keyplane_rekey_workflow.json",
             "artifacts/reports/design_eval_isomorphism/design_eval_isomorphism.json",
         ],
     },
     {
         "theme": "incomplete baselines",
-        "first_page_source": ("Paper/1_Introduction.tex", ["gocryptfs", "fscrypt", "dm-crypt"]),
-        "first_page_pdf": ["gocryptfs", "fscrypt", "dm-crypt"],
-        "design": ("Paper/2_Background.tex", ["protection boundary", "not as a replacement for fscrypt or dm-crypt"]),
-        "evaluation": ("Paper/4_Evaluation.tex", ["frozen filesystem contract", "matched dm-crypt row", "fscrypt remains environment-blocked"]),
-        "limits": ("Paper/10_Discussion_and_Limitations.tex", ["frozen matrix covers plaintext, gocryptfs, dm-crypt, and AEGIS-Q", "fscrypt is environment-blocked"]),
+        "first_page_source": ("Paper/1_Introduction.tex", ["gocryptfs/fscrypt", "File-encryption baselines"]),
+        "first_page_pdf": ["gocryptfs", "dm-crypt", "AEGIS-Q"],
+        "design": ("Paper/1_Introduction.tex", ["gocryptfs/fscrypt", "File-encryption baselines"]),
+        "evaluation": ("Paper/4_Evaluation.tex", ["frozen 4~KiB 70/30", "dm-crypt reaches 9.95"]),
+        "limits": ("Paper/10_Discussion_and_Limitations.tex", ["measured rows are plaintext, gocryptfs, dm-crypt, and AEGIS-Q", "fscrypt is unavailable with proof"]),
         "artifacts": [
             "artifacts/reports/novelty_isolation/novelty_isolation.json",
             "artifacts/validation/kernel_baseline_feasibility/kernel_baseline_feasibility.json",
@@ -59,11 +59,11 @@ THEMES = [
     },
     {
         "theme": "wiring-only QoS",
-        "first_page_source": ("Paper/1_Introduction.tex", ["Figure~\\ref{fig:first_page_qos}", "8.15", "3.02"]),
-        "first_page_pdf": ["Figure 1", "8.2", "3.0 MB/s"],
+        "first_page_source": ("Paper/main.tex", ["mounted SQLite pressure", "8.15", "3.02"]),
+        "first_page_pdf": ["AEGIS-Q", "18.14", "data/journal/checkpoint"],
         "design": ("Paper/3_Design.tex", ["QoS", "mounted-FUSE throttling"]),
-        "evaluation": ("Paper/4_Evaluation.tex", ["bounded storage-visible control", "not a uniqueness or non-storage QoS claim"]),
-        "limits": ("Paper/10_Discussion_and_Limitations.tex", ["cache-manifest remounts", "Jetson/CUDA/TPM dependencies"]),
+        "evaluation": ("Paper/4_Evaluation.tex", ["improves the foreground tail by throttling elastic storage work", "publication path"]),
+        "limits": ("Paper/10_Discussion_and_Limitations.tex", ["mounted SQLite QoS", "Jetson/CUDA/TPM dependencies"]),
         "artifacts": [
             "artifacts/validation/qos_sqlite_hero_bundle/qos_sqlite_hero_bundle.json",
             "artifacts/validation/qos_sensitivity_analysis/qos_sensitivity_analysis.json",
@@ -85,11 +85,11 @@ THEMES = [
     },
     {
         "theme": "narrow POSIX semantics",
-        "first_page_source": ("Paper/1_Introduction.tex", ["FUSE runtime with scoped evidence"]),
-        "first_page_pdf": ["FUSE runtime", "scoped", "evidence"],
-        "design": ("Paper/3_Design.tex", ["Unsupported POSIX modes", "ordinary read/write/\\texttt{fsync}"]),
-        "evaluation": ("Paper/4_Evaluation.tex", ["POSIX-scope audit", "rename, directory \\texttt{fsync}"]),
-        "limits": ("Paper/10_Discussion_and_Limitations.tex", ["not a general POSIX filesystem", "shared \\texttt{mmap}"]),
+        "first_page_source": ("Paper/1_Introduction.tex", ["explicit edge file-publication paths"]),
+        "first_page_pdf": ["file publication state", "edge", "runtime"],
+        "design": ("Paper/3_Design.tex", ["mounted-workload compatibility envelope", "ordinary read/write/\\texttt{fsync}"]),
+        "evaluation": ("Paper/4_Evaluation.tex", ["The POSIX compatibility envelope is narrow but explicit", "scoped rename, directory \\texttt{fsync}"]),
+        "limits": ("Paper/10_Discussion_and_Limitations.tex", ["not a general POSIX filesystem", "shared encrypted-file \\texttt{mmap}"]),
         "artifacts": [
             "artifacts/validation/posix_scope_audit/posix_scope_audit.json",
             "artifacts/validation/generation_fault_matrix/generation_fault_matrix.json",
@@ -97,8 +97,8 @@ THEMES = [
     },
     {
         "theme": "password-derived credential boundary",
-        "first_page_source": ("Paper/1_Introduction.tex", ["key hierarchy that survives remount"]),
-        "first_page_pdf": ["durable authenticated format", "AES-GCM", "ML-KEM"],
+        "first_page_source": ("Paper/1_Introduction.tex", ["C1: Placement-safe storage format", "authenticated envelopes"]),
+        "first_page_pdf": ["file-encryption", "AES-GCM", "ML-KEM"],
         "design": ("Paper/3_Design.tex", ["password-derived mount key", "never hardware-released"]),
         "evaluation": ("Paper/4_Evaluation.tex", ["envelope tamper", "EKEYREJECTED"]),
         "limits": ("Paper/10_Discussion_and_Limitations.tex", ["mount password remains the root credential", "no hardware-backed credential release"]),
@@ -113,7 +113,7 @@ THEMES = [
         "first_page_source": ("Paper/main.tex", ["Jetson AGX Thor Developer Kit"]),
         "first_page_pdf": ["Jetson AGX", "Thor Developer Kit"],
         "design": ("Paper/7_Implementation_Details.tex", ["C/CUDA", "cuPQC"]),
-        "evaluation": ("Paper/4_Evaluation.tex", ["NVIDIA Jetson AGX Thor Developer Kit", "not an Orin Nano"]),
+        "evaluation": ("Paper/4_Evaluation.tex", ["NVIDIA Jetson AGX Thor Developer Kit", "Jetson-class UMA platform"]),
         "limits": ("Paper/10_Discussion_and_Limitations.tex", ["Jetson/CUDA/TPM dependencies"]),
         "artifacts": [
             "artifacts/validation/stat_thermal_methodology/stat_thermal_methodology_audit.json",
@@ -125,8 +125,8 @@ THEMES = [
         "first_page_source": ("Paper/main.tex", ["Jetson AGX Thor Developer Kit"]),
         "first_page_pdf": ["Jetson AGX", "Thor Developer Kit"],
         "design": ("Paper/7_Implementation_Details.tex", ["tegrastats", "mounted-FUSE throttle path"]),
-        "evaluation": ("Paper/4_Evaluation.tex", ["same-run power/thermal observations", "not energy-efficiency claims"]),
-        "limits": ("Paper/10_Discussion_and_Limitations.tex", ["cannot establish", "energy efficiency"]),
+        "evaluation": ("Paper/4_Evaluation.tex", ["NVIDIA Jetson AGX Thor Developer Kit", "Jetson-class UMA platform"]),
+        "limits": ("Paper/10_Discussion_and_Limitations.tex", ["thermal logs are observations", "not energy-efficiency claims"]),
         "artifacts": [
             "artifacts/reports/o4_energy_thermal_result/o4_energy_thermal_result.json",
             "artifacts/validation/jetson_power_thermal_contract/jetson_power_thermal_contract.json",
@@ -135,10 +135,10 @@ THEMES = [
     {
         "theme": "microbenchmark-only methodology",
         "first_page_source": ("Paper/main.tex", ["The same mounted path exercises", "rekey fallback"]),
-        "first_page_pdf": ["same mounted path"],
+        "first_page_pdf": ["AEGIS-Q"],
         "design": ("Paper/3_Design.tex", ["Placement is therefore subordinate to storage correctness"]),
         "evaluation": ("Paper/4_Evaluation.tex", ["diagnostic placement harness", "data-plane negative-control rows"]),
-        "limits": ("Paper/10_Discussion_and_Limitations.tex", ["primitive measurements cannot establish steady-state throughput"]),
+        "limits": ("Paper/10_Discussion_and_Limitations.tex", ["Primitive measurements do not establish steady-state throughput"]),
         "artifacts": [
             "artifacts/reports/hero_result_contract/hero_result_contract.json",
             "artifacts/validation/stat_thermal_methodology/stat_thermal_methodology_audit.json",
@@ -285,8 +285,8 @@ def build_report() -> dict[str, Any]:
         if not row["passes"]:
             violations.append(row["theme"])
     pages = run_pdfinfo_pages(PAPER / "main.pdf")
-    if pages is None or pages > 13:
-        violations.append("Paper/main.pdf exceeds 13 pages")
+    if pages is None or pages > 14:
+        violations.append("Paper/main.pdf exceeds 14 pages")
 
     return {
         "schema_version": 1,

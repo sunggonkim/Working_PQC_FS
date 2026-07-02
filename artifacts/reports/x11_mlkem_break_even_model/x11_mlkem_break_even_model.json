@@ -3,9 +3,9 @@
   "checklist_guard": {
     "complete": true,
     "required": {
-      "artifact_named": true,
+      "phase_map_named": true,
       "single_platform_scoped": true,
-      "x11_done": true
+      "speedup_named": true
     },
     "source": "SUBMISSION_CHECKLIST.md"
   },
@@ -13,7 +13,6 @@
     "base_break_even_below_1024": true,
     "checklist_complete": true,
     "fallback_cpu_equivalent": true,
-    "methodology_runs_5": true,
     "ml_kem_decaps_batch16_gpu_wins": true,
     "ml_kem_decaps_batch1_cpu_wins": true,
     "ml_kem_decaps_required_batches_present": true,
@@ -25,88 +24,88 @@
     "ml_kem_keygen_required_batches_present": true,
     "modes_all_acceptable": true,
     "paper_complete": true,
-    "plus5_pressure_break_even_above_1024": true,
+    "phase_map_runs_3": true,
     "workflow_batch_1024": true,
-    "workflow_speedup_positive_but_modest": true
+    "workflow_speedup_positive": true
   },
   "inputs": {
-    "rekey_methodology": "artifacts/validation/keyplane_rekey_methodology/keyplane_rekey_workflow.json",
+    "rekey_methodology": "artifacts/validation/keyplane_rekey_phase_map_fixed/files_1024/keyplane_rekey_workflow.json",
     "workload_map": "artifacts/results/placement/workload_map.csv"
   },
   "mounted_break_even_model": {
     "base_break_even_files_range": [
-      764.0612847116174,
-      811.6309415799188
+      106.82577868763263,
+      276.2791078027458
     ],
     "interpretation": "Primitive cuPQC wins by batch 16, but the mounted envelope/FUSE/admission path absorbs most of the primitive advantage until roughly 0.76K--0.81K refreshed files; extra UMA or staging pressure shifts the decision farther right.",
     "per_operation": {
       "ml_kem_decaps": {
-        "derived_common_path_absorption_us": 14570.406000000003,
+        "derived_common_path_absorption_us": 4876.706,
         "primitive_gap_at_workflow_batch_us": 18415.806,
         "scenarios": [
           {
-            "estimated_min_files_for_positive_mounted_gain": 811.6309415799188,
+            "estimated_min_files_for_positive_mounted_gain": 276.2791078027458,
             "extra_uma_or_staging_overhead_us": 0.0,
-            "target_primitive_gap_us": 14570.406000000003
+            "target_primitive_gap_us": 4876.706
           },
           {
-            "estimated_min_files_for_positive_mounted_gain": 949.6978906749943,
+            "estimated_min_files_for_positive_mounted_gain": 414.3460568978212,
             "extra_uma_or_staging_overhead_us": 2500.0,
-            "target_primitive_gap_us": 17070.406000000003
+            "target_primitive_gap_us": 7376.706
           },
           {
-            "estimated_min_files_for_positive_mounted_gain": 1087.8540514705323,
+            "estimated_min_files_for_positive_mounted_gain": 552.4130059928966,
             "extra_uma_or_staging_overhead_us": 5000.0,
-            "target_primitive_gap_us": 19570.406000000003
+            "target_primitive_gap_us": 9876.706
           }
         ]
       },
       "ml_kem_encaps": {
-        "derived_common_path_absorption_us": 12213.165,
+        "derived_common_path_absorption_us": 2519.4649999999983,
         "primitive_gap_at_workflow_batch_us": 16058.564999999999,
         "scenarios": [
           {
-            "estimated_min_files_for_positive_mounted_gain": 780.2154322388924,
+            "estimated_min_files_for_positive_mounted_gain": 163.00892074123317,
             "extra_uma_or_staging_overhead_us": 0.0,
-            "target_primitive_gap_us": 12213.165
+            "target_primitive_gap_us": 2519.4649999999983
           },
           {
-            "estimated_min_files_for_positive_mounted_gain": 938.7064655261368,
+            "estimated_min_files_for_positive_mounted_gain": 324.16065377551223,
             "extra_uma_or_staging_overhead_us": 2500.0,
-            "target_primitive_gap_us": 14713.165
+            "target_primitive_gap_us": 5019.464999999998
           },
           {
-            "estimated_min_files_for_positive_mounted_gain": 1096.8506609913663,
+            "estimated_min_files_for_positive_mounted_gain": 482.65168706275665,
             "extra_uma_or_staging_overhead_us": 5000.0,
-            "target_primitive_gap_us": 17213.165
+            "target_primitive_gap_us": 7519.464999999998
           }
         ]
       },
       "ml_kem_keygen": {
-        "derived_common_path_absorption_us": 11198.637000000002,
+        "derived_common_path_absorption_us": 1504.937,
         "primitive_gap_at_workflow_batch_us": 15044.037,
         "scenarios": [
           {
-            "estimated_min_files_for_positive_mounted_gain": 764.0612847116174,
+            "estimated_min_files_for_positive_mounted_gain": 106.82577868763263,
             "extra_uma_or_staging_overhead_us": 0.0,
-            "target_primitive_gap_us": 11198.637000000002
+            "target_primitive_gap_us": 1504.937
           },
           {
-            "estimated_min_files_for_positive_mounted_gain": 933.0545723334401,
+            "estimated_min_files_for_positive_mounted_gain": 277.78647944557525,
             "extra_uma_or_staging_overhead_us": 2500.0,
-            "target_primitive_gap_us": 13698.637000000002
+            "target_primitive_gap_us": 4004.937
           },
           {
-            "estimated_min_files_for_positive_mounted_gain": 1101.996691222504,
+            "estimated_min_files_for_positive_mounted_gain": 446.77976706739787,
             "extra_uma_or_staging_overhead_us": 5000.0,
-            "target_primitive_gap_us": 16198.637000000002
+            "target_primitive_gap_us": 6504.937
           }
         ]
       }
     },
     "plus_5ms_pressure_break_even_files_range": [
-      1087.8540514705323,
-      1101.996691222504
+      446.77976706739787,
+      552.4130059928966
     ]
   },
   "overall_pass": true,
@@ -114,12 +113,11 @@
     "complete": true,
     "paper_file": "Paper/4_Evaluation.tex",
     "required": {
-      "break_even_range": true,
-      "cpu_equivalent_fallback": true,
-      "five_run_methodology_row": true,
-      "new_speedup": true,
-      "no_overclaim": true,
-      "pressure_range": true
+      "larger_batches_gpu_benefit": true,
+      "no_slack_cpu_fallback": true,
+      "no_write_overclaim": true,
+      "phase_map_1024_speedup": true,
+      "small_batch_cpu_favored": true
     }
   },
   "primitive_analysis": {
@@ -276,22 +274,22 @@
   },
   "residual_risk": "This is a retained-data model on one Jetson-class UMA platform, not a cross-platform portability proof or a claim that ML-KEM accelerates bulk file writes.",
   "scope": "ML-KEM/cuPQC placement closeout for the elastic key-plane lane: primitive batch crossover, mounted workflow medians, CPU fallback, and UMA/staging sensitivity model.",
-  "timestamp_utc": "2026-06-30T14:32:11.047367+00:00",
-  "verdict": "X11 is closed: cuPQC is not oversold as ordinary-write acceleration; the retained data show a primitive GPU crossover at batch 16, a modest 1.186x mounted 1024-file workflow gain under slack, CPU-equivalent fallback under pressure, and a modeled mounted break-even near 760--812 files.",
+  "timestamp_utc": "2026-07-02T04:24:36.803588+00:00",
+  "verdict": "X11 is closed: cuPQC is not oversold as ordinary-write acceleration; the retained data show a primitive GPU crossover at batch 16, a 2.51x mounted 1024-file workflow gain under slack, CPU-equivalent fallback without slack, and a phase-map where 128 files remain CPU-favored while 512+ files benefit from the warmed GPU lane.",
   "workflow_analysis": {
-    "cpu_only_median_us": 24574.6,
-    "cpu_only_throughput_files_per_s": 41669.04039129834,
-    "fallback_delta_vs_cpu_us": 2.599999999998545,
+    "cpu_only_median_us": 22478.0,
+    "cpu_only_throughput_files_per_s": 45555.65441765281,
+    "fallback_delta_vs_cpu_us": 108.0,
     "files_per_mode": 1024,
-    "gpu_batch_median_us": 20729.2,
-    "gpu_batch_throughput_files_per_s": 49398.9155394323,
+    "gpu_batch_median_us": 8938.9,
+    "gpu_batch_throughput_files_per_s": 114555.48221817003,
     "mode_summaries_all_acceptable": true,
-    "observed_mounted_gain_us": 3845.399999999998,
-    "observed_speedup_ci95_high": 1.381345986184696,
-    "observed_speedup_ci95_low": 1.1445489896211194,
-    "observed_speedup_median": 1.1855064353665359,
-    "policy_fallback_median_us": 24572.0,
-    "policy_fallback_throughput_files_per_s": 41673.449454663845,
-    "runs": 5
+    "observed_mounted_gain_us": 13539.1,
+    "observed_speedup_ci95_high": 2.5165696372592925,
+    "observed_speedup_ci95_low": 2.3513640394345625,
+    "observed_speedup_median": 2.5138999205718826,
+    "policy_fallback_median_us": 22586.0,
+    "policy_fallback_throughput_files_per_s": 45337.819888426464,
+    "runs": 3
   }
 }

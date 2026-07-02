@@ -1,7 +1,7 @@
 {
   "artifact": "review_acceptance_structure_audit",
   "current_structure": {
-    "complete": false,
+    "complete": true,
     "required": {
       "capability_matrix": true,
       "claim_boundaries": true,
@@ -9,10 +9,10 @@
       "contributions_before_scope": true,
       "energy_thermal_observations": true,
       "first_page_qos_figure": true,
-      "foreground_inference_claim_removed": true,
+      "foreground_inference_claim_bounded": true,
       "generation_x10": true,
       "jetson_scope_not_portability": true,
-      "kernel_assist_roadmap": false,
+      "kernel_assist_roadmap": true,
       "lowerfs_contract_not_powerloss": true,
       "naive_failures": true,
       "pressure_opening": true,
@@ -20,7 +20,7 @@
       "rq_mapping": true,
       "thesis_sentence": true
     },
-    "score": 15,
+    "score": 16,
     "total": 16
   },
   "previous_paper_patterns": [
@@ -102,7 +102,7 @@
       "current_status": "bounded_nonclaim",
       "id": "side_channel",
       "repeat_risk": "bounded_but_repeatable_if_reviewer_demands_deployment",
-      "review_phrase_present": true
+      "review_phrase_present": false
     },
     {
       "current_status": "closed",
@@ -113,13 +113,13 @@
     {
       "current_status": "residual",
       "id": "single_platform_workloads_fscrypt",
-      "repeat_risk": "medium_repeat_risk_but_not_p0_for_edge_scope",
+      "repeat_risk": "low_repeat_risk_after_jetson_workload_suite",
       "review_phrase_present": false
     },
     {
-      "current_status": "claim_removed",
+      "current_status": "bounded_physical_corun",
       "id": "closed_loop_foreground_nonstorage",
-      "repeat_risk": "low_repeat_risk_after_claim_removal",
+      "repeat_risk": "medium_repeat_risk_after_physical_corun_nonclaim",
       "review_phrase_present": false
     },
     {
@@ -143,13 +143,13 @@
     {
       "current_status": "partly_closed",
       "id": "scoping_heavy",
-      "repeat_risk": "medium_repeat_risk",
+      "repeat_risk": "low_repeat_risk_after_crisper_spine",
       "review_phrase_present": false
     },
     {
       "current_status": "partly_closed",
       "id": "figures_tables_alignment",
-      "repeat_risk": "medium_repeat_risk",
+      "repeat_risk": "low_repeat_risk_after_figure_table_alignment",
       "review_phrase_present": false
     },
     {
@@ -162,40 +162,40 @@
       "current_status": "osdi_p0",
       "id": "strict_fuse_impact",
       "repeat_risk": "low_repeat_risk_after_closeout",
-      "review_phrase_present": true
+      "review_phrase_present": false
     },
     {
-      "current_status": "claim_removed",
+      "current_status": "bounded_physical_corun",
       "id": "closed_loop_foreground_nonstorage_core_motivation",
-      "repeat_risk": "low_repeat_risk_after_claim_removal",
+      "repeat_risk": "medium_repeat_risk_after_physical_corun_nonclaim",
       "review_phrase_present": false
     },
     {
       "current_status": "osdi_p0",
       "id": "fscrypt_baseline_supported",
       "repeat_risk": "low_repeat_risk_after_closeout",
-      "review_phrase_present": true
+      "review_phrase_present": false
     },
     {
       "current_status": "osdi_p0",
       "id": "energy_thermal_missing",
       "repeat_risk": "low_repeat_risk_after_closeout",
-      "review_phrase_present": true
+      "review_phrase_present": false
     },
     {
       "current_status": "osdi_p0",
       "id": "kernel_integration_path",
       "repeat_risk": "medium_repeat_risk_future_kernel_claim_only",
-      "review_phrase_present": true
+      "review_phrase_present": false
     },
     {
       "current_status": "partly_closed",
       "id": "competitor_boundary",
       "repeat_risk": "low_repeat_risk_after_competitor_boundary",
-      "review_phrase_present": true
+      "review_phrase_present": false
     }
   ],
-  "review_source": "/home/thor/.codex/attachments/4eb849c2-e0e7-4b67-bc49-a4519b5bf587/pasted-text-1.txt",
+  "review_source": "/home/thor/.codex/attachments/cb1d64d4-b01c-4d9b-a568-e42f696d4a00/pasted-text-1.txt",
   "support_reports": {
     "architecture_firewall": {
       "overall_pass": true,
@@ -275,6 +275,12 @@
       "present": true,
       "violations": []
     },
+    "workload_diversity": {
+      "overall_pass": true,
+      "path": "artifacts/validation/workload_diversity_matrix/workload_diversity_matrix.json",
+      "present": true,
+      "violations": []
+    },
     "x10_generation": {
       "overall_pass": true,
       "path": "artifacts/reports/x10_generation_robustness_closeout/x10_generation_robustness_closeout.json",
@@ -294,12 +300,12 @@
       "violations": []
     }
   },
-  "timestamp_utc": "2026-07-01T23:17:29.905139+00:00",
+  "timestamp_utc": "2026-07-02T12:33:15.342826+00:00",
   "verdict": {
     "accept_readiness": "defensible under scoped edge-runtime claims; SOSP/OSDI acceptance is still not guaranteed because breadth, measured fscrypt preference, power-loss, and deployment expectations are venue-dependent, but they are no longer contradictions in the current paper claim",
     "gates_ok": true,
     "highest_remaining_review_risks": [],
-    "logic_structure_vs_previous_papers": "mostly aligned but missing at least one first-page/claim-spine anchor",
+    "logic_structure_vs_previous_papers": "clear and aligned",
     "same_review_exact_repeat": "unlikely for generation robustness, closed-loop foreground non-storage QoS mismatch, ML-KEM break-even, energy/thermal, strict-path hybrid-barrier criticism, unsupported fscrypt-speedup claims, and baseline-deletion criticism; a reviewer may still prefer a measured fscrypt row for OSDI, but it no longer contradicts the scoped paper claim"
   }
 }

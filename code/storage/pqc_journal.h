@@ -35,6 +35,12 @@ int pqc_journal_lookup_mapping_committed(int journal_fd,
                                          uint64_t logical_block,
                                          uint64_t max_generation,
                                          block_mapping_t *out);
+typedef int (*pqc_journal_mapping_iter_fn)(const block_mapping_t *mapping,
+                                           void *opaque);
+int pqc_journal_for_each_committed_mapping(int journal_fd,
+                                           uint64_t max_generation,
+                                           pqc_journal_mapping_iter_fn fn,
+                                           void *opaque);
 
 #define PQC_JOURNAL_LOOKUP_VIEW_MAX_BLOCKS PQC_WRITEBACK_MAX_BLOCKS
 

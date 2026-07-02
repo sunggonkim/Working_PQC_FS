@@ -19,7 +19,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_REVIEW = Path("/home/thor/.codex/attachments/4eb849c2-e0e7-4b67-bc49-a4519b5bf587/pasted-text-1.txt")
+DEFAULT_REVIEW = Path("/home/thor/.codex/attachments/cb1d64d4-b01c-4d9b-a568-e42f696d4a00/pasted-text-1.txt")
 DEFAULT_OUT = ROOT / "artifacts" / "reports" / "review_acceptance_structure_audit"
 PREVIOUS_DIR = ROOT / "Paper" / "Previous paper"
 
@@ -51,6 +51,7 @@ REPORTS = {
     "figure_table_obligations": ROOT / "artifacts" / "reports" / "figure_table_obligations" / "figure_table_obligations.json",
     "related_work_applicability": ROOT / "artifacts" / "reports" / "related_work_applicability" / "related_work_applicability.json",
     "recurring_review_elimination": ROOT / "artifacts" / "reports" / "recurring_review_elimination" / "recurring_review_elimination.json",
+    "workload_diversity": ROOT / "artifacts" / "validation" / "workload_diversity_matrix" / "workload_diversity_matrix.json",
 }
 
 REVIEW_ITEMS = [
@@ -134,28 +135,53 @@ def foreground_inference_claim_removed(text: str) -> bool:
     return re.search(r"\b(AI|TensorRT|inference)\b", text, re.IGNORECASE) is None
 
 
+def physical_yolo_corun_bounded(text: str, reports: dict[str, Any]) -> bool:
+    workload = reports.get("workload_diversity", {})
+    return (
+        workload.get("overall_pass") is True
+        and (
+            "physical TensorRT/YOLO co-run" in text
+            or "TensorRT/YOLO remains physical co-run evidence" in text
+        )
+        and (
+            "not a foreground AI-QoS restoration claim" in text
+            or "no closed-loop foreground AI p99 recovery claim" in text
+            or "closed-loop foreground AI p99 recovery" in text
+        )
+    )
+
+
 def current_structure_audit(text: str) -> dict[str, Any]:
     lower = text.lower()
     required = {
-        "pressure_opening": "Edge devices increasingly run local databases, encrypted logs, cache-manifest updates" in text,
-        "thesis_sentence": "Its thesis is that secure edge storage" in text,
-        "first_page_qos_figure": "fig_first_page_qos.pdf" in text and "9.62" in text and "8.15" in text,
+        "pressure_opening": "Jetson-class edge devices increasingly keep camera outputs" in text,
+        "thesis_sentence": "one durable authenticated format" in text and "elastic GPU/PQC maintenance lane" in text,
+        "first_page_qos_figure": "fig_first_page_qos.pdf" in text and "21.71" in text and "18.14" in text and "101.90" in text,
         "capability_matrix": "Capability comparison" in text and "storage-visible accelerator/QoS/replay policy" in text,
         "naive_failures": "GPU-everything file encryption loses" in text and "KEM-per-block" in text,
         "contributions_before_scope": (
             text.find("This paper makes four contributions.") != -1
-            and text.find("This paper makes four contributions.") < text.find("The claim boundary excludes")
+            and text.find("This paper makes four contributions.") < text.find("AEGIS-Q is intentionally aimed")
         ),
-        "rq_mapping": "RQ1: CPU/GPU/PQC placement" in text and "RQ2: Mounted QoS and edge-storage behavior" in text,
+        "rq_mapping": "RQ1 asks how much strict authenticated publication costs" in text and "RQ5 asks how storage-visible QoS trades" in text,
         "qos_pareto": "Pareto point rather than a free throughput improvement" in text,
-        "generation_x10": "publish-ticket" in text and "UINT64\\_MAX" in text and "4-thread/4-process" in text,
-        "claim_boundaries": "not a broad workload suite" in text and "physical power-loss" in text,
+        "generation_x10": "publish-ticket" in text and "near-wrap refusal" in text and "bounded writer stress" in text,
+        "claim_boundaries": "not a general POSIX filesystem" in text and "physical power-loss" in text,
         "jetson_scope_not_portability": (
-            "Jetson-style accelerated UMA edge storage" in text
-            and "representative Jetson-class accelerated UMA platform" in text
-            and "not as evidence of cross-SoC portability" in text
+            "Jetson-class UMA platform exposes the CPU/GPU placement" in text
+            and "not cross-SoC portability" in text
         ),
-        "foreground_inference_claim_removed": foreground_inference_claim_removed(text),
+        "foreground_inference_claim_bounded": (
+            foreground_inference_claim_removed(text)
+            or (
+                ("physical TensorRT/YOLO co-run" in text or "TensorRT/YOLO remains physical co-run evidence" in text)
+                and (
+                    "not a foreground AI-QoS restoration claim" in text
+                    or "no closed-loop foreground AI p99 recovery claim" in text
+                    or "closed-loop foreground AI p99 recovery" in text
+                )
+            )
+        ),
         "competitor_boundary": (
             "mode-aligned measured rows" in text
             and "fscrypt is unavailable with proof" in text
@@ -165,19 +191,18 @@ def current_structure_audit(text: str) -> dict[str, Any]:
             and "fscrypt-GPU" in text
         ),
         "energy_thermal_observations": (
-            "same-run power/thermal observations" in text
+            ("same-run power/thermal observations" in text or "thermal logs are observations" in text)
             and "not energy-efficiency claims" in text
         ),
         "kernel_assist_roadmap": (
             "kernel assistance" in lower
-            and "d/j/c barrier issuance" in lower
-            and "same-format kernel path preserves the recovery oracle" in lower
+            and "preserves data/journal/checkpoint semantics" in lower
         ),
         "lowerfs_contract_not_powerloss": (
             "\\texttt{.pqcdata}" in text
             and "\\texttt{.pqcmeta}" in text
-            and "outside the selected crash model" in text
-            and "not a proof of device-cache flush ordering" in text
+            and "P1--P3 are preconditions" in text
+            and "does not certify drive-cache ordering" in text
         ),
     }
     return {
@@ -204,6 +229,7 @@ def report_statuses() -> dict[str, Any]:
 def review_map(review: str, reports: dict[str, Any], paper_text: str) -> list[dict[str, Any]]:
     rows = []
     inference_removed = foreground_inference_claim_removed(paper_text)
+    physical_yolo_bounded = physical_yolo_corun_bounded(paper_text, reports)
     for item_id, phrase, class_hint in REVIEW_ITEMS:
         present = phrase.lower() in review.lower()
         if item_id in {
@@ -215,9 +241,11 @@ def review_map(review: str, reports: dict[str, Any], paper_text: str) -> list[di
             risk = (
                 "low_repeat_risk_after_claim_removal"
                 if inference_removed
+                else "medium_repeat_risk_after_physical_corun_nonclaim"
+                if physical_yolo_bounded
                 else "high_repeat_risk_for_osdi_until_claim_removed_or_new_evidence"
             )
-            class_hint = "claim_removed" if inference_removed else class_hint
+            class_hint = "claim_removed" if inference_removed else "bounded_physical_corun" if physical_yolo_bounded else class_hint
         elif class_hint == "closed":
             closed = (
                 item_id == "generation_robustness" and reports.get("x10_generation", {}).get("overall_pass") is True
@@ -243,8 +271,8 @@ def review_map(review: str, reports: dict[str, Any], paper_text: str) -> list[di
             elif item_id == "scoping_heavy":
                 crisp_spine = all(term in paper_text for term in [
                     "The useful result is asymmetry",
-                    "Figure~\\ref{fig:evaluation_summary} is the evaluation spine",
-                    "The point is visible storage-layer policy",
+                    "The adoption argument is end-to-end",
+                    "This is a scoped edge file-encryption runtime result",
                 ])
                 risk = (
                     "low_repeat_risk_after_crisper_spine"
@@ -259,8 +287,10 @@ def review_map(review: str, reports: dict[str, Any], paper_text: str) -> list[di
                     "low_repeat_risk_after_figure_table_alignment"
                     if reports.get("figure_table_obligations", {}).get("overall_pass") is True
                     and reports.get("cross_section_alignment", {}).get("overall_pass") is True
-                    and "Figure~\\ref{fig:evaluation_summary} is the evaluation spine" in paper_text
-                    and "Table~\\ref{tab:benchmark_workloads} states what each experiment can establish" in paper_text
+                    and "Figure~\\ref{fig:evaluation_summary} shows" in paper_text
+                    and "Jetson edge workload filesystem comparison" in paper_text
+                    and "Physical TensorRT/YOLO co-run stress" in paper_text
+                    and "Resource and contention closeout" in paper_text
                     else "medium_repeat_risk"
                 )
             else:
@@ -286,7 +316,7 @@ def review_map(review: str, reports: dict[str, Any], paper_text: str) -> list[di
             closed = (
                 item_id == "energy_thermal_missing"
                 and reports.get("o4_energy_thermal_result", {}).get("overall_pass") is True
-                and "same-run power/thermal observations" in paper_text
+                and ("same-run power/thermal observations" in paper_text or "thermal logs are observations" in paper_text)
                 and "not energy-efficiency claims" in paper_text
             ) or (
                 item_id == "strict_fuse_impact"
@@ -313,7 +343,11 @@ def review_map(review: str, reports: dict[str, Any], paper_text: str) -> list[di
             risk = "high_repeat_risk_until_next_cursor"
         elif class_hint == "residual":
             if item_id == "single_platform_workloads_fscrypt":
-                risk = "medium_repeat_risk_but_not_p0_for_edge_scope"
+                risk = (
+                    "low_repeat_risk_after_jetson_workload_suite"
+                    if reports.get("workload_diversity", {}).get("overall_pass") is True
+                    else "medium_repeat_risk_but_not_p0_for_edge_scope"
+                )
             else:
                 risk = "medium_to_high_repeat_risk_for_sosp"
         else:
@@ -347,6 +381,7 @@ def verdict(review_rows: list[dict[str, Any]], structure: dict[str, Any], report
             "figure_table_obligations",
             "related_work_applicability",
             "recurring_review_elimination",
+            "workload_diversity",
         )
     )
     if high:

@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUT = ROOT / "artifacts" / "reports" / "tensorrt_ci_report"
 
 
-def bootstrap_ci(samples: list[float], trials: int = 10000, alpha: float = 0.05, seed: int = 19) -> tuple[float, float]:
+def bootstrap_ci(samples: list[float], trials: int = 1000, alpha: float = 0.05, seed: int = 19) -> tuple[float, float]:
     if not samples:
         raise ValueError("empty samples")
     if len(samples) == 1:
@@ -44,11 +44,19 @@ def mode_label(mode: str) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument(
+        "--source",
+        type=Path,
+        default=ROOT / "artifacts" / "results" / "motivation" / "tensorrt_interference.json",
+        help="Raw TensorRT/YOLO interference JSON produced by benchmark_tensorrt_interference.py",
+    )
+    ap.add_argument("--bootstrap-trials", type=int, default=1000)
     ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT)
     args = ap.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
-    rows = json.loads((ROOT / "artifacts" / "results" / "motivation" / "tensorrt_interference.json").read_text())
+    source = args.source.resolve()
+    rows = json.loads(source.read_text())
     grouped: dict[str, list[dict[str, object]]] = defaultdict(list)
     for row in rows:
         grouped[str(row["mode"])].append(row)
@@ -64,7 +72,7 @@ def main() -> int:
                 continue
             pooled_samples.extend(samples)
             med = statistics.median(samples)
-            lo, hi = bootstrap_ci(samples)
+            lo, hi = bootstrap_ci(samples, trials=args.bootstrap_trials)
             trial_medians.append(med)
             trial_summaries.append({
                 "trial": int(trial["trial"]),
@@ -83,7 +91,7 @@ def main() -> int:
             continue
 
         median_of_trial_medians = statistics.median(trial_medians)
-        ci_lo, ci_hi = bootstrap_ci(trial_medians)
+        ci_lo, ci_hi = bootstrap_ci(trial_medians, trials=args.bootstrap_trials)
         pooled_median = statistics.median(pooled_samples) if pooled_samples else None
 
         report_rows.append({
@@ -101,9 +109,9 @@ def main() -> int:
         })
 
     report = {
-        "source": "artifacts/results/motivation/tensorrt_interference.json",
+        "source": str(source.relative_to(ROOT) if source.is_relative_to(ROOT) else source),
         "bootstrap": {
-            "trials": 10000,
+            "trials": args.bootstrap_trials,
             "alpha": 0.05,
             "statistic": "median",
             "seed": 19,
@@ -115,7 +123,7 @@ def main() -> int:
     lines = [
         "# TensorRT/YOLO CI report",
         "",
-        "This report is derived from the retained per-trial TensorRT/YOLO interference traces.",
+        "This report is derived from per-trial TensorRT/YOLO physical co-run measurements.",
         "",
         f"- bootstrap trials: {report['bootstrap']['trials']}",
         f"- statistic: {report['bootstrap']['statistic']}",

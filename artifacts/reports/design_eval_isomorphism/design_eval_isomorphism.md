@@ -1,7 +1,7 @@
 # Design-evaluation isomorphism audit
 
 - Overall pass: `True`
-- Paper pages: `13`
+- Paper pages: `14`
 - Mapping text present: `True`
 - Architecture component map present: `True`
 - Previous-paper source style present: `True`
@@ -11,7 +11,7 @@
 | Mechanism | Closure id | RQ | Design present | Evaluation present | Artifacts present |
 | --- | --- | --- | ---: | ---: | ---: |
 | authenticated block format | `E1-generation-and-envelope-authentication` | RQ1 | `True` | `True` | `True` |
-| D/J/C publication | `E2-oracle-labeled-publication-cutpoints` | RQ4 | `True` | `True` | `True` |
+| data/journal/checkpoint publication | `E2-oracle-labeled-publication-cutpoints` | RQ4 | `True` | `True` | `True` |
 | TPM replay check | `E3-hardware-freshness-verdict-matrix` | RQ4 | `True` | `True` | `True` |
 | QoS controller | `E4-sqlite-recovery-and-controller-sensitivity` | RQ3/RQ5 | `True` | `True` | `True` |
 | CPU/GPU placement | `E5-data-plane-placement-asymmetry` | RQ2/RQ5 | `True` | `True` | `True` |
@@ -23,10 +23,9 @@
 | --- | --- | ---: | ---: |
 | `fig:first_page_qos` | first-page QoS pressure/hero result | `True` | `True` |
 | `tab:capability_matrix` | design-gap capability comparison | `True` | `True` |
-| `tab:component_contracts` | architecture-indexed contract and invariant boundary | `True` | `True` |
 | `fig:dataplane_negative_control` | data-plane placement motivation | `True` | `True` |
 | `fig:overall_procedure` | architecture and plane separation | `True` | `True` |
 | `fig:djc_state_machine` | publication protocol state machine | `True` | `True` |
-| `tab:threat_boundary` | security threat boundary | `True` | `True` |
+| `tab:controller_parameters` | admission/QoS parameter reproducibility | `True` | `True` |
 | `fig:evaluation_summary` | evaluation spine | `True` | `True` |
 | `fig:recovery_qos_detail` | recovery/QoS detail result | `True` | `True` |

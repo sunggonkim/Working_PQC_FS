@@ -2,62 +2,90 @@
   "checks": {
     "all_expected_labels_present": true,
     "all_figure_tables_have_obligations": true,
+    "evaluation_has_textbf_result_blocks": true,
     "no_duplicate_labels": true,
+    "no_full_width_star_floats": true,
     "no_rendered_artifact_path_lists": true,
-    "paper_pages_le_13": true
+    "paper_pages_le_14": true
   },
   "duplicate_labels": [],
+  "evaluation_textbf_checks": {
+    "enough_textbf_blocks": true,
+    "required_terms": {
+      "Headline result": true,
+      "Jetson workload breadth": true,
+      "Placement rule": true,
+      "Publication-barrier attribution": true,
+      "Read-heavy behavior": true,
+      "Recovery oracle": true,
+      "Resource and read-contention closeout": true,
+      "Writer scaling and footprint": true
+    },
+    "required_terms_present": true,
+    "textbf_count": 18
+  },
   "expected_labels": [
     "fig:dataplane_negative_control",
     "fig:djc_state_machine",
     "fig:evaluation_summary",
     "fig:first_page_qos",
+    "fig:io_resource_matrix",
     "fig:overall_procedure",
     "fig:problem_boundary",
     "fig:publication_cost_detail",
     "fig:recovery_qos_detail",
+    "fig:resource_contention_closeout",
+    "fig:sync_ablation",
+    "fig:tensorrt_corun_stress",
     "fig:verified_microbench",
     "tab:capability_matrix",
-    "tab:component_contracts",
-    "tab:threat_boundary"
+    "tab:controller_parameters"
   ],
   "figure_tables": [
     {
-      "caption": "SQLite pressure result for RQ2; labels show deadline misses and background throughput.",
+      "caption": "Frozen-contract write comparison for the baseline set and strict publication path (warm cache, 4~KiB randrw 70/30 with \\texttt{fdatasync}). Bars report median throughput with 95\\% CI; labels report p99 latency. AEGIS-Q reports the full data/journal/checkpoint publication path; Figure~\\ref{fig:sync_ablation} decomposes the sync cost.",
       "caption_terms": [
-        "SQLite",
-        "RQ2",
-        "deadline"
+        "Frozen-contract",
+        "baseline",
+        "strict"
       ],
       "caption_terms_present": true,
       "environment": "figure",
       "extra_labels": [],
-      "kind": "RQ2",
+      "includegraphics_count": 1,
+      "kind": "RQ5",
       "label": "fig:first_page_qos",
-      "line": 6,
-      "obligation": "first-page SQLite pressure/hero result",
+      "line": 36,
+      "min_subfigures": null,
+      "obligation": "first-page frozen baseline and strict-publication boundary",
       "passes": true,
       "path": "Paper/1_Introduction.tex",
-      "reference_count": 4
+      "reference_count": 3,
+      "subfigure_count": 0,
+      "subfigure_requirement_present": true
     },
     {
-      "caption": "Capability comparison that defines AEGIS-Q's design gap. ``Policy'' means storage-visible accelerator/QoS/replay policy, not implementation maturity; $\\triangle$ denotes partial or conditional evidence at that boundary.",
+      "caption": "Capability comparison for the mounted edge-runtime gap. ``Policy'' means storage-visible accelerator/QoS/replay policy; $\\triangle$ denotes partial or conditional support.",
       "caption_terms": [
         "Capability",
-        "design gap"
+        "mounted edge-runtime gap"
       ],
       "caption_terms_present": true,
       "environment": "table",
       "extra_labels": [
         "tab:applicability_boundary"
       ],
+      "includegraphics_count": 0,
       "kind": "design",
       "label": "tab:capability_matrix",
-      "line": 14,
-      "obligation": "capability table defining the design gap",
+      "line": 44,
+      "min_subfigures": null,
+      "obligation": "capability table defining the mounted edge-runtime gap",
       "passes": true,
       "path": "Paper/1_Introduction.tex",
-      "reference_count": 1
+      "reference_count": 1,
+      "subfigure_count": 0,
+      "subfigure_requirement_present": true
     },
     {
       "caption": "Motivating boundary for AEGIS-Q. The open systems problem is not encryption alone; it is the combination of authenticated publication, accelerator placement, foreground QoS, and replay-aware recovery in one mounted path.",
@@ -68,13 +96,17 @@
       "caption_terms_present": true,
       "environment": "figure",
       "extra_labels": [],
+      "includegraphics_count": 1,
       "kind": "motivation",
       "label": "fig:problem_boundary",
-      "line": 15,
+      "line": 39,
+      "min_subfigures": null,
       "obligation": "problem boundary for the edge-runtime thesis",
       "passes": true,
       "path": "Paper/2_Background.tex",
-      "reference_count": 1
+      "reference_count": 1,
+      "subfigure_count": 0,
+      "subfigure_requirement_present": true
     },
     {
       "caption": "AES-GCM data-plane negative control from one 4~KiB authenticated block to 1~MiB. The 4~KiB tick matches AEGIS-Q's logical block and the common OS page granularity; GPU managed-buffer offload remains slower across this mounted-write range.",
@@ -86,13 +118,17 @@
       "caption_terms_present": true,
       "environment": "figure",
       "extra_labels": [],
+      "includegraphics_count": 1,
       "kind": "motivation/RQ2",
       "label": "fig:dataplane_negative_control",
-      "line": 34,
+      "line": 87,
+      "min_subfigures": null,
       "obligation": "AES-GCM data-plane size sweep motivating CPU-first placement",
       "passes": true,
       "path": "Paper/2_Background.tex",
-      "reference_count": 3
+      "reference_count": 3,
+      "subfigure_count": 0,
+      "subfigure_requirement_present": true
     },
     {
       "caption": "AEGIS-Q runtime architecture after separating the paper's three planes. Solid arrows are implemented mounted paths for foreground reads/writes, publication, recovery, and remount validation; dashed orange arrows are elastic maintenance paths that must pass admission and can fall back to CPU execution.",
@@ -103,124 +139,198 @@
       "caption_terms_present": true,
       "environment": "figure",
       "extra_labels": [],
+      "includegraphics_count": 1,
       "kind": "design",
       "label": "fig:overall_procedure",
       "line": 10,
+      "min_subfigures": null,
       "obligation": "architecture and plane-separation figure",
       "passes": true,
       "path": "Paper/3_Design.tex",
-      "reference_count": 8
+      "reference_count": 6,
+      "subfigure_count": 0,
+      "subfigure_requirement_present": true
     },
     {
-      "caption": "Architecture-indexed component contracts used to read Figure~\\ref{fig:overall_procedure}.",
-      "caption_terms": [
-        "Architecture-indexed",
-        "component contracts"
-      ],
-      "caption_terms_present": true,
-      "environment": "table*",
-      "extra_labels": [],
-      "kind": "design",
-      "label": "tab:component_contracts",
-      "line": 24,
-      "obligation": "architecture-indexed component contract map",
-      "passes": true,
-      "path": "Paper/3_Design.tex",
-      "reference_count": 2
-    },
-    {
-      "caption": "D/J/C/xattr publication protocol. D is the durable ciphertext sidecar state, J is the journal mapping state, and C is the authenticated checkpoint/logical-size exposure state. The bottom row is the claim boundary: tails without J are unreachable, stale generations cannot supersede newer mappings, TPM replay-after-advance fails closed, and physical power-loss certification remains outside scope.",
+      "caption": "Data/journal/checkpoint (D/J/C)/xattr publication protocol. D is the durable ciphertext sidecar state, J is the journal mapping state, and C is the authenticated checkpoint/logical-size exposure state. The bottom row gives the operational guarantee tested by the paper: tails without J are unreachable, stale generations cannot supersede newer mappings, TPM replay-after-advance fails closed, and physical power-loss certification remains outside scope.",
       "caption_terms": [
         "publication protocol",
-        "claim boundary"
+        "tails without J"
       ],
       "caption_terms_present": true,
-      "environment": "figure*",
+      "environment": "figure",
       "extra_labels": [],
+      "includegraphics_count": 1,
       "kind": "design",
       "label": "fig:djc_state_machine",
-      "line": 60,
-      "obligation": "D/J/C/xattr publication state machine",
+      "line": 41,
+      "min_subfigures": null,
+      "obligation": "data/journal/checkpoint/xattr publication state machine",
       "passes": true,
       "path": "Paper/3_Design.tex",
-      "reference_count": 1
+      "reference_count": 1,
+      "subfigure_count": 0,
+      "subfigure_requirement_present": true
     },
     {
-      "caption": "Threat classes and mechanism boundaries.",
-      "caption_terms": [
-        "Threat",
-        "boundaries"
-      ],
-      "caption_terms_present": true,
-      "environment": "table",
-      "extra_labels": [],
-      "kind": "RQ1/RQ4",
-      "label": "tab:threat_boundary",
-      "line": 15,
-      "obligation": "threat-model and recovery boundary",
-      "passes": true,
-      "path": "Paper/8_Security_Analysis.tex",
-      "reference_count": 1
-    },
-    {
-      "caption": "Evaluation summary generated from retained validation JSON. Panel~(a) shows the mounted open-file key-plane refresh workflow for RQ1; Panel~(b) shows mounted SQLite QoS and kernel-control rows for RQ2; Panel~(c) shows the strict frozen-contract cost boundary for RQ5.",
+      "caption": "Key-plane refresh. Mounted QoS. Frozen baseline. Evaluation summary: key-plane refresh, mounted SQLite QoS/kernel-control rows, and frozen baseline comparison.",
       "caption_terms": [
         "Evaluation summary",
-        "RQ1",
-        "RQ2",
-        "RQ5"
+        "key-plane",
+        "SQLite",
+        "frozen baseline"
       ],
       "caption_terms_present": true,
-      "environment": "figure*",
+      "environment": "figure",
       "extra_labels": [],
+      "includegraphics_count": 3,
       "kind": "RQ2/RQ3/RQ5",
       "label": "fig:evaluation_summary",
-      "line": 20,
+      "line": 22,
+      "min_subfigures": 3,
       "obligation": "evaluation spine across cost, QoS, and key-plane placement",
       "passes": true,
       "path": "Paper/4_Evaluation.tex",
-      "reference_count": 4
+      "reference_count": 4,
+      "subfigure_count": 3,
+      "subfigure_requirement_present": true
     },
     {
-      "caption": "Graph-driven RQ5 cost boundary. Panel~(a) shows daemon-side FUSE operation latency from retained traces; \\texttt{fsync} dominates ordinary read/write/create costs. Panel~(b) separates strict single-client publication from grouped epoch behavior: grouping can reduce traced sync-family operations, but the loss row shows why it is an admission rule rather than a replacement for strict publication.",
+      "caption": "Baseline comparison. Publication-barrier attribution. Authenticated-publication sync ablation under the frozen strict data/journal/checkpoint write contract.",
       "caption_terms": [
-        "RQ5",
-        "cost",
+        "sync ablation",
         "strict",
-        "grouped"
+        "data/journal/checkpoint"
       ],
       "caption_terms_present": true,
-      "environment": "figure*",
+      "environment": "figure",
       "extra_labels": [],
+      "includegraphics_count": 2,
       "kind": "RQ5",
-      "label": "fig:publication_cost_detail",
-      "line": 33,
-      "obligation": "graph-driven strict-publication cost and grouped-publication boundary",
+      "label": "fig:sync_ablation",
+      "line": 47,
+      "min_subfigures": 2,
+      "obligation": "authenticated-publication sync ablation",
       "passes": true,
       "path": "Paper/4_Evaluation.tex",
-      "reference_count": 1
+      "reference_count": 2,
+      "subfigure_count": 2,
+      "subfigure_requirement_present": true
     },
     {
-      "caption": "Verified primitive placement graph for RQ1. The AES-GCM size sweep shows why foreground file records stay on CPU through the 4~KiB--1~MiB mounted-write range, while the ML-KEM panel shows why independent batched key-plane maintenance may use cuPQC.",
+      "caption": "Throughput by filesystem mode. Latency by filesystem mode. Jetson edge workload filesystem comparison. Subfigures compare plaintext, gocryptfs, dm-crypt, and AEGIS-Q throughput/latency for GStreamer, FFmpeg/SVT-AV1, OpenCV, MCAP sensor-bag, and vector-spill rows; OpenCV uses the 480-frame run.",
       "caption_terms": [
-        "Verified",
-        "RQ1",
+        "Jetson edge workload",
+        "GStreamer",
+        "OpenCV",
+        "MCAP"
+      ],
+      "caption_terms_present": true,
+      "environment": "figure",
+      "extra_labels": [],
+      "includegraphics_count": 2,
+      "kind": "RQ2/RQ5",
+      "label": "fig:publication_cost_detail",
+      "line": 71,
+      "min_subfigures": 2,
+      "obligation": "Jetson edge workload suite breadth and measured scope",
+      "passes": true,
+      "path": "Paper/4_Evaluation.tex",
+      "reference_count": 2,
+      "subfigure_count": 2,
+      "subfigure_requirement_present": true
+    },
+    {
+      "caption": "Physical TensorRT/YOLO co-run stress.",
+      "caption_terms": [
+        "Physical TensorRT/YOLO",
+        "co-run stress"
+      ],
+      "caption_terms_present": true,
+      "environment": "figure",
+      "extra_labels": [],
+      "includegraphics_count": 1,
+      "kind": "RQ3/RQ5",
+      "label": "fig:tensorrt_corun_stress",
+      "line": 88,
+      "min_subfigures": null,
+      "obligation": "physical TensorRT/YOLO co-run stress row",
+      "passes": true,
+      "path": "Paper/4_Evaluation.tex",
+      "reference_count": 3,
+      "subfigure_count": 0,
+      "subfigure_requirement_present": true
+    },
+    {
+      "caption": "Read-ratio sweep. Writer clients. CPU/RSS footprint. Targeted I/O/resource matrix: read-ratio sweep, writer clients, and FUSE-daemon CPU/RSS.",
+      "caption_terms": [
+        "I/O/resource matrix",
+        "read-ratio",
+        "writer clients",
+        "CPU/RSS"
+      ],
+      "caption_terms_present": true,
+      "environment": "figure",
+      "extra_labels": [],
+      "includegraphics_count": 3,
+      "kind": "RQ3/RQ5",
+      "label": "fig:io_resource_matrix",
+      "line": 96,
+      "min_subfigures": 3,
+      "obligation": "read-heavy, writer-scaling, and resource-footprint breadth matrix",
+      "passes": true,
+      "path": "Paper/4_Evaluation.tex",
+      "reference_count": 2,
+      "subfigure_count": 3,
+      "subfigure_requirement_present": true
+    },
+    {
+      "caption": "Polling/check overhead. Footprint breakdown. Post-remount reads. Resource and contention closeout: telemetry overhead, sidecar/daemon footprint, and authenticated reads after remount under writer contention.",
+      "caption_terms": [
+        "Resource and contention closeout",
+        "telemetry",
+        "sidecar",
+        "remount"
+      ],
+      "caption_terms_present": true,
+      "environment": "figure",
+      "extra_labels": [],
+      "includegraphics_count": 3,
+      "kind": "RQ3/RQ5",
+      "label": "fig:resource_contention_closeout",
+      "line": 118,
+      "min_subfigures": 3,
+      "obligation": "resource footprint, telemetry overhead, and post-remount read contention closeout",
+      "passes": true,
+      "path": "Paper/4_Evaluation.tex",
+      "reference_count": 2,
+      "subfigure_count": 3,
+      "subfigure_requirement_present": true
+    },
+    {
+      "caption": "AES-GCM data-plane sweep. ML-KEM key-plane batch. Primitive placement: AES-GCM stays CPU-first across the mounted-write range, while independent batched ML-KEM may use cuPQC.",
+      "caption_terms": [
+        "Primitive placement",
         "AES-GCM",
         "ML-KEM"
       ],
       "caption_terms_present": true,
       "environment": "figure",
       "extra_labels": [],
+      "includegraphics_count": 2,
       "kind": "RQ1",
       "label": "fig:verified_microbench",
-      "line": 41,
+      "line": 140,
+      "min_subfigures": 2,
       "obligation": "verified primitive placement graph for CPU/GPU/PQC policy",
       "passes": true,
       "path": "Paper/4_Evaluation.tex",
-      "reference_count": 1
+      "reference_count": 1,
+      "subfigure_count": 2,
+      "subfigure_requirement_present": true
     },
     {
-      "caption": "Recovery/QoS/admission boundary checks beyond the headline summary. Panel~(a) aggregates generation-fault, daemon-cutpoint, and TPM/replay-after-advance oracle verdicts; acceptable outcomes are latest committed, previous committed, or fail closed under the selected crash/replay model. Panel~(b) shows SQLite QoS sensitivity: most tuned variants remain below the 10~ms foreground p99 target, while queue depth~2 exposes the fragile boundary. White labels report background secure-writer progress in MB/s. Panel~(c) shows slack-gated GPU admission for elastic key-plane jobs.",
+      "caption": "Recovery oracle. QoS sensitivity. Elastic admission. Recovery, QoS, and elastic-admission detail: committed-state oracle, SQLite p99 sensitivity, and slack-gated GPU admission.",
       "caption_terms": [
         "Recovery",
         "QoS",
@@ -228,15 +338,41 @@
         "GPU"
       ],
       "caption_terms_present": true,
-      "environment": "figure*",
+      "environment": "figure",
       "extra_labels": [],
+      "includegraphics_count": 3,
       "kind": "RQ2/RQ3/RQ4",
       "label": "fig:recovery_qos_detail",
-      "line": 60,
+      "line": 185,
+      "min_subfigures": 3,
       "obligation": "recovery oracle, QoS sensitivity, and elastic GPU admission detail",
       "passes": true,
       "path": "Paper/4_Evaluation.tex",
-      "reference_count": 3
+      "reference_count": 4,
+      "subfigure_count": 3,
+      "subfigure_requirement_present": true
+    },
+    {
+      "caption": "Admission and QoS parameters used by the reported experiments.",
+      "caption_terms": [
+        "Admission",
+        "QoS",
+        "parameters"
+      ],
+      "caption_terms_present": true,
+      "environment": "table",
+      "extra_labels": [],
+      "includegraphics_count": 0,
+      "kind": "setup/RQ5",
+      "label": "tab:controller_parameters",
+      "line": 226,
+      "min_subfigures": null,
+      "obligation": "compact reproducibility table for admission and QoS parameters",
+      "passes": true,
+      "path": "Paper/4_Evaluation.tex",
+      "reference_count": 2,
+      "subfigure_count": 0,
+      "subfigure_requirement_present": true
     }
   ],
   "found_labels": [
@@ -244,24 +380,31 @@
     "fig:djc_state_machine",
     "fig:evaluation_summary",
     "fig:first_page_qos",
+    "fig:io_resource_matrix",
     "fig:overall_procedure",
     "fig:problem_boundary",
     "fig:publication_cost_detail",
     "fig:recovery_qos_detail",
+    "fig:resource_contention_closeout",
+    "fig:sync_ablation",
+    "fig:tensorrt_corun_stress",
     "fig:verified_microbench",
     "tab:capability_matrix",
-    "tab:component_contracts",
-    "tab:threat_boundary"
+    "tab:controller_parameters"
   ],
+  "full_width_floats": [],
   "overall_pass": true,
-  "pages": 13,
+  "pages": 14,
   "rendered_path_list_hits": [],
   "schema_version": 1,
   "scope": [
     "all figure/table environments in the main paper inputs",
     "one obligation mapping per figure/table label",
     "caption text names the RQ/design obligation rather than a raw artifact path",
-    "labels are referenced from the paper and Paper/main.pdf has at most 13 pages"
+    "multi-panel evaluation figures remain split into explicit subfigure blocks",
+    "evaluation figures use ordinary one-column figure/table floats, not figure*/table*",
+    "Evaluation keeps previous-paper-style textbf result paragraphs",
+    "labels are referenced from the paper and Paper/main.pdf has at most 14 pages"
   ],
   "violations": []
 }

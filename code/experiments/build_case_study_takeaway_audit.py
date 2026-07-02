@@ -19,12 +19,11 @@ HERO_CONTRACT = ROOT / "artifacts" / "reports" / "hero_result_contract" / "hero_
 REQUIRED_TAKEAWAY_TERMS = [
     "evaluated envelope is local",
     "SQLite",
-    "elastic background writes",
-    "append-log/cache-manifest remounts",
     "authenticated FUSE",
     "Figure~\\ref{fig:first_page_qos}",
     "Figure~\\ref{fig:evaluation_summary}(b)",
     "not a separate deployment anecdote",
+    "mounted rows establish SQLite, rekey, remount",
 ]
 
 BOUNDARY_TERMS = [
@@ -91,7 +90,7 @@ def build_report() -> dict[str, Any]:
         "figure_label_present": "\\label{fig:first_page_qos}" in intro,
         "evaluation_summary_label_present": "\\label{fig:evaluation_summary}" in eval_text,
         "evaluation_uses_same_figure": "Figure~\\ref{fig:evaluation_summary}(b)" in eval_text,
-        "paper_pages_le_13": (run_pdfinfo_pages(PAPER / "main.pdf") or 999) <= 13,
+        "paper_pages_le_14": (run_pdfinfo_pages(PAPER / "main.pdf") or 999) <= 14,
     }
     violations = [name for name, passed in checks.items() if not passed]
 

@@ -1,0 +1,454 @@
+{
+  "abort_reason": null,
+  "artifacts": {
+    "csv": "artifacts/validation/frozen_aegisq_o3_probe_strict/frozen_aegisq_repetitions.csv",
+    "file_preparation": "artifacts/validation/frozen_aegisq_o3_probe_strict/file_preparation.json",
+    "fio_raw_dir": "artifacts/validation/frozen_aegisq_o3_probe_strict/fio_raw",
+    "json": "artifacts/validation/frozen_aegisq_o3_probe_strict/frozen_aegisq_contract.json",
+    "markdown": "artifacts/validation/frozen_aegisq_o3_probe_strict/frozen_aegisq_contract.md",
+    "mount_logs": "artifacts/validation/frozen_aegisq_o3_probe_strict/mount_logs",
+    "platform_manifest": "artifacts/validation/frozen_aegisq_o3_probe_strict/platform_manifest.json",
+    "storage_snapshot": "artifacts/validation/frozen_aegisq_o3_probe_strict/storage_snapshot.json",
+    "thermal_log": "artifacts/validation/frozen_aegisq_o3_probe_strict/thermal_tegrastats.log"
+  },
+  "cleanup": {
+    "mount_dir": "/tmp/aegisq_frozen_mnt_pm_0xlf0",
+    "removed": true,
+    "storage_dir": "/tmp/aegisq_frozen_storage_cmiven5m"
+  },
+  "cold_cache": {
+    "reason": "cold-cache contract requires privileged cache dropping after unmount/remount; this run had no noninteractive sudo/root access",
+    "status": "invalid_not_run",
+    "sudo_probe": {
+      "argv": [
+        "sudo",
+        "-n",
+        "true"
+      ],
+      "available": true,
+      "returncode": 1,
+      "stderr": "sudo: a password is required",
+      "stdout": ""
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "fio",
+        "--name=frozen_randrw_4k_fdatasync",
+        "--ioengine=psync",
+        "--rw=randrw",
+        "--rwmixread=70",
+        "--bs=4k",
+        "--direct=0",
+        "--fdatasync=1",
+        "--iodepth=1",
+        "--numjobs=1",
+        "--size=1G",
+        "--fallocate=none",
+        "--allow_file_create=0",
+        "--overwrite=1",
+        "--time_based",
+        "--runtime=5",
+        "--ramp_time=1",
+        "--directory=/tmp/aegisq_frozen_mnt_pm_0xlf0/contract",
+        "--output-format=json"
+      ],
+      "cwd": "/home/thor/skim/pqc_encrpyted_fs",
+      "end_realtime_ns": 1782967489122598377,
+      "label": "warmup_00",
+      "returncode": 0,
+      "start_realtime_ns": 1782967482844842495,
+      "stderr": "artifacts/validation/frozen_aegisq_o3_probe_strict/fio_raw/warmup_00.stderr.txt",
+      "stdout_json": "artifacts/validation/frozen_aegisq_o3_probe_strict/fio_raw/warmup_00.json",
+      "timed_out": false,
+      "timeout_s": 120.0,
+      "wall_seconds": 6.277755882
+    },
+    {
+      "argv": [
+        "fio",
+        "--name=frozen_randrw_4k_fdatasync",
+        "--ioengine=psync",
+        "--rw=randrw",
+        "--rwmixread=70",
+        "--bs=4k",
+        "--direct=0",
+        "--fdatasync=1",
+        "--iodepth=1",
+        "--numjobs=1",
+        "--size=1G",
+        "--fallocate=none",
+        "--allow_file_create=0",
+        "--overwrite=1",
+        "--time_based",
+        "--runtime=5",
+        "--ramp_time=1",
+        "--directory=/tmp/aegisq_frozen_mnt_pm_0xlf0/contract",
+        "--output-format=json"
+      ],
+      "cwd": "/home/thor/skim/pqc_encrpyted_fs",
+      "end_realtime_ns": 1782967495402398127,
+      "label": "warm_rep_00",
+      "returncode": 0,
+      "start_realtime_ns": 1782967489123237377,
+      "stderr": "artifacts/validation/frozen_aegisq_o3_probe_strict/fio_raw/warm_rep_00.stderr.txt",
+      "stdout_json": "artifacts/validation/frozen_aegisq_o3_probe_strict/fio_raw/warm_rep_00.json",
+      "timed_out": false,
+      "timeout_s": 120.0,
+      "wall_seconds": 6.27916075
+    }
+  ],
+  "comparison_ready": false,
+  "contract_compliant_warm_cache": false,
+  "contract_id": "aegisq-fs-frozen-v2-2026-06-27",
+  "contract_path_sha256": "8e720b11ef1625cf6727e297a22d433f6eeed34384a9ed1d26241546254ac170",
+  "contract_sha256_recorded": "72248aae3fd02b92b88f23ac0989e38960f3cc935a9799d361293ea5e50101d6",
+  "durability_sync_stats": {
+    "available": true,
+    "lifetime": {
+      "anchor_file": 0,
+      "data_sidecar": 16484,
+      "epoch_log": 0,
+      "fdatasync": 49453,
+      "fdatasync_failures": 0,
+      "fdatasync_total_ns": 9965488141,
+      "fsync": 1,
+      "fsync_failures": 0,
+      "fsync_total_ns": 286167,
+      "journal_sidecar": 16484,
+      "keyring_metadata": 2,
+      "marker_metadata": 16484,
+      "other": 0,
+      "parent_dir": 0,
+      "syncfs": 0,
+      "syncfs_failures": 0,
+      "syncfs_total_ns": 0,
+      "user_file": 0
+    },
+    "mounted_operations": {
+      "anchor_file": 0,
+      "data_sidecar": 16484,
+      "epoch_log": 0,
+      "fdatasync": 49452,
+      "fdatasync_failures": 0,
+      "fdatasync_total_ns": 9964773039,
+      "fsync": 0,
+      "fsync_failures": 0,
+      "fsync_total_ns": 0,
+      "journal_sidecar": 16484,
+      "keyring_metadata": 0,
+      "marker_metadata": 16484,
+      "other": 0,
+      "parent_dir": 0,
+      "syncfs": 0,
+      "syncfs_failures": 0,
+      "syncfs_total_ns": 0,
+      "user_file": 0
+    },
+    "path": "artifacts/validation/frozen_aegisq_o3_probe_strict/mount_logs/pqc_fuse.stderr.txt"
+  },
+  "durability_timing_enabled": true,
+  "file_preparation": {
+    "artifact": "artifacts/validation/frozen_aegisq_o3_probe_strict/file_preparation.json",
+    "end_realtime_ns": 1782967482844370291,
+    "error": null,
+    "method": "posix_fallocate",
+    "observed_size_bytes": 1073741824,
+    "path": "/tmp/aegisq_frozen_mnt_pm_0xlf0/contract/frozen_randrw_4k_fdatasync.0.0",
+    "requested_size_bytes": 1073741824,
+    "returncode": 0,
+    "start_realtime_ns": 1782967482843991504,
+    "valid": true,
+    "wall_seconds": 0.000378787
+  },
+  "filesystem_mode": "aegis_q",
+  "fio_command": [
+    "fio",
+    "--name=frozen_randrw_4k_fdatasync",
+    "--ioengine=psync",
+    "--rw=randrw",
+    "--rwmixread=70",
+    "--bs=4k",
+    "--direct=0",
+    "--fdatasync=1",
+    "--iodepth=1",
+    "--numjobs=1",
+    "--size=1G",
+    "--fallocate=none",
+    "--allow_file_create=0",
+    "--overwrite=1",
+    "--time_based",
+    "--runtime=5",
+    "--ramp_time=1",
+    "--directory=${AEGIS_MOUNT}/contract",
+    "--output-format=json"
+  ],
+  "methodology": {
+    "cache_state_policy": {
+      "cold": "invalid unless privileged drop_caches after unmount/remount is available",
+      "warm": "one full fio warmup pass followed by measured repetitions without cache dropping"
+    },
+    "confidence_interval_method": {
+      "confidence_level": 0.95,
+      "metrics": [
+        "throughput_mib_s",
+        "latency_p50_us",
+        "latency_p95_us",
+        "latency_p99_us",
+        "latency_p99_9_us"
+      ],
+      "name": "nonparametric bootstrap",
+      "random_seed": 12648430,
+      "resamples": 10000,
+      "unit": "per-repetition summary rows"
+    },
+    "failure_handling": {
+      "fio_failure": "invalid row with raw stdout/stderr and return code",
+      "fio_timeout": "invalid row with retained command log and backing-store snapshot",
+      "missing_binary": "fatal",
+      "mount_failure": "fatal",
+      "unsupported_cold_cache": "reported as invalid_not_run, not folded into warm-cache results"
+    },
+    "file_preparation": {
+      "observed": {
+        "artifact": "artifacts/validation/frozen_aegisq_o3_probe_strict/file_preparation.json",
+        "end_realtime_ns": 1782967482844370291,
+        "error": null,
+        "method": "posix_fallocate",
+        "observed_size_bytes": 1073741824,
+        "path": "/tmp/aegisq_frozen_mnt_pm_0xlf0/contract/frozen_randrw_4k_fdatasync.0.0",
+        "requested_size_bytes": 1073741824,
+        "returncode": 0,
+        "start_realtime_ns": 1782967482843991504,
+        "valid": true,
+        "wall_seconds": 0.000378787
+      },
+      "required": {
+        "filename": "frozen_randrw_4k_fdatasync.0.0",
+        "procedure": "Before each mode's warm-cache sequence, create ${BENCH_DIR}, create ${BENCH_DIR}/frozen_randrw_4k_fdatasync.0.0, and set its logical length to 1 GiB with posix_fallocate or an equivalent sparse truncate path recorded by the harness.  fio then runs with allow_file_create=0, overwrite=1, and fallocate=none so file-layout writes are not folded into the random read/write workload."
+      }
+    },
+    "methodology_id": "aegisq-frozen-workload-contract-v2",
+    "outlier_policy": {
+      "infrastructure_failure_policy": "fail/mark invalid with raw log and return code",
+      "policy": "retain_all_completed_repetitions",
+      "winsorization": "disabled"
+    },
+    "run_count": {
+      "contract_repetitions": 5,
+      "matches_contract": false,
+      "measured_repetitions": 1
+    },
+    "warmup": {
+      "full_fio_profile_warmup": true,
+      "warmup_runs": 1
+    }
+  },
+  "non_claims": [
+    "not a plaintext/gocryptfs/fscrypt/dm-crypt comparison",
+    "not a cold-cache result when drop_caches is unavailable",
+    "not a QoS or SQLite hero result"
+  ],
+  "overall_pass": false,
+  "platform_manifest": "artifacts/validation/frozen_aegisq_o3_probe_strict/platform_manifest.json",
+  "publication_mode": "strict",
+  "repetitions": [
+    {
+      "cache_state": "warmup",
+      "fio_json": "artifacts/validation/frozen_aegisq_o3_probe_strict/fio_raw/warmup_00.json",
+      "fio_stderr": "artifacts/validation/frozen_aegisq_o3_probe_strict/fio_raw/warmup_00.stderr.txt",
+      "fio_version": "fio-3.36",
+      "job_name": "frozen_randrw_4k_fdatasync",
+      "label": "warmup_00",
+      "latency_p50_us": 14.528,
+      "latency_p95_us": 16.192,
+      "latency_p99_9_us": 51.456,
+      "latency_p99_us": 17.28,
+      "read_clat_p50_us": 14.528,
+      "read_clat_p95_us": 16.192,
+      "read_clat_p99_9_us": 35.072,
+      "read_clat_p99_us": 17.28,
+      "read_io_bytes": 67514368,
+      "read_iops": 3295.940812,
+      "read_ios": 16483,
+      "repetition": null,
+      "returncode": 0,
+      "throughput_mib_s": 18.290871620178223,
+      "timed_out": false,
+      "timeout_s": 120.0,
+      "total_ios": 23417,
+      "valid": true,
+      "wall_seconds": 6.277755882,
+      "write_clat_p50_us": 12.992,
+      "write_clat_p95_us": 14.272,
+      "write_clat_p99_9_us": 51.456,
+      "write_clat_p99_us": 15.68,
+      "write_io_bytes": 28401664,
+      "write_iops": 1386.522695,
+      "write_ios": 6934
+    },
+    {
+      "cache_state": "warm",
+      "fio_json": "artifacts/validation/frozen_aegisq_o3_probe_strict/fio_raw/warm_rep_00.json",
+      "fio_stderr": "artifacts/validation/frozen_aegisq_o3_probe_strict/fio_raw/warm_rep_00.stderr.txt",
+      "fio_version": "fio-3.36",
+      "job_name": "frozen_randrw_4k_fdatasync",
+      "label": "warm_rep_00",
+      "latency_p50_us": 15.808,
+      "latency_p95_us": 24.448,
+      "latency_p99_9_us": 52.48,
+      "latency_p99_us": 26.496,
+      "read_clat_p50_us": 15.808,
+      "read_clat_p95_us": 24.448,
+      "read_clat_p99_9_us": 52.48,
+      "read_clat_p99_us": 26.496,
+      "read_io_bytes": 66555904,
+      "read_iops": 3249.15017,
+      "read_ios": 16249,
+      "repetition": 0,
+      "returncode": 0,
+      "throughput_mib_s": 18.0346736907959,
+      "timed_out": false,
+      "timeout_s": 120.0,
+      "total_ios": 23089,
+      "valid": true,
+      "wall_seconds": 6.27916075,
+      "write_clat_p50_us": 13.12,
+      "write_clat_p95_us": 14.272,
+      "write_clat_p99_9_us": 41.728,
+      "write_clat_p99_us": 15.808,
+      "write_io_bytes": 28016640,
+      "write_iops": 1367.726455,
+      "write_ios": 6840
+    }
+  ],
+  "scope": "AEGIS-Q-only warm-cache execution of the frozen filesystem workload contract.  Baseline modes and valid cold-cache rows are separate checklist items.",
+  "storage_snapshot": {
+    "file_count": 4,
+    "files": [
+      {
+        "bytes": 112,
+        "path": ".pqc_kdf"
+      },
+      {
+        "bytes": 1073741824,
+        "path": "contract/frozen_randrw_4k_fdatasync.0.0"
+      },
+      {
+        "bytes": 67518464,
+        "path": "contract/frozen_randrw_4k_fdatasync.0.0.pqcdata"
+      },
+      {
+        "bytes": 3164928,
+        "path": "contract/frozen_randrw_4k_fdatasync.0.0.pqcmeta"
+      }
+    ],
+    "path": "artifacts/validation/frozen_aegisq_o3_probe_strict/storage_snapshot.json",
+    "storage_dir": "/tmp/aegisq_frozen_storage_cmiven5m",
+    "total_file_bytes": 1144425328,
+    "truncated_to_files": 200
+  },
+  "sync_ablation_mode": "full",
+  "thermal_logging": {
+    "available": true,
+    "command": [
+      "tegrastats",
+      "--interval",
+      "500"
+    ],
+    "line_count": 25,
+    "nonempty": true,
+    "path": "artifacts/validation/frozen_aegisq_o3_probe_strict/thermal_tegrastats.log",
+    "returncode": -15,
+    "started": true
+  },
+  "unmount": {
+    "argv": [
+      "fusermount3",
+      "-u",
+      "/tmp/aegisq_frozen_mnt_pm_0xlf0"
+    ],
+    "fuse_returncode": 8,
+    "returncode": 0
+  },
+  "warm_cache_summary": {
+    "cache_state": "warm",
+    "expected_repetitions": 5,
+    "latency_definition": "latency_pXX_us is the conservative maximum of read and write fio clat_ns percentile values for the mixed 70/30 workload; read/write direction percentiles are retained separately.",
+    "metrics": {
+      "latency_p50_us": {
+        "ci95_high": 15.808,
+        "ci95_low": 15.808,
+        "median": 15.808,
+        "p05": 15.808,
+        "p95": 15.808,
+        "samples": [
+          15.808
+        ]
+      },
+      "latency_p95_us": {
+        "ci95_high": 24.448,
+        "ci95_low": 24.448,
+        "median": 24.448,
+        "p05": 24.448,
+        "p95": 24.448,
+        "samples": [
+          24.448
+        ]
+      },
+      "latency_p99_9_us": {
+        "ci95_high": 52.48,
+        "ci95_low": 52.48,
+        "median": 52.48,
+        "p05": 52.48,
+        "p95": 52.48,
+        "samples": [
+          52.48
+        ]
+      },
+      "latency_p99_us": {
+        "ci95_high": 26.496,
+        "ci95_low": 26.496,
+        "median": 26.496,
+        "p05": 26.496,
+        "p95": 26.496,
+        "samples": [
+          26.496
+        ]
+      },
+      "read_clat_p99_us": {
+        "ci95_high": 26.496,
+        "ci95_low": 26.496,
+        "median": 26.496,
+        "p05": 26.496,
+        "p95": 26.496,
+        "samples": [
+          26.496
+        ]
+      },
+      "throughput_mib_s": {
+        "ci95_high": 18.0346736907959,
+        "ci95_low": 18.0346736907959,
+        "median": 18.0346736907959,
+        "p05": 18.0346736907959,
+        "p95": 18.0346736907959,
+        "samples": [
+          18.0346736907959
+        ]
+      },
+      "write_clat_p99_us": {
+        "ci95_high": 15.808,
+        "ci95_low": 15.808,
+        "median": 15.808,
+        "p05": 15.808,
+        "p95": 15.808,
+        "samples": [
+          15.808
+        ]
+      }
+    },
+    "valid_repetitions": 1
+  },
+  "workload_profile": "fio_randrw_4k_70r30w_fdatasync_qd1"
+}

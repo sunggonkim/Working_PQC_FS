@@ -1,17 +1,17 @@
 # Paper spine gate
 
 - Overall pass: `True`
-- Page count: `13`
-- Figure source: `artifacts/validation/sqlite_hero_validity_closeout/sqlite_hero_validity_closeout.json`
+- Page count: `14`
+- Figure source: `artifacts/results/paper_spine_gate/first_page_frozen_baseline_data.json`
 
 ## First-page figure data
 
-| Mode | p99 ms | Deadline misses | Background MB/s |
+| Row | Throughput MiB/s | p99 ms | Pass |
 | --- | ---: | ---: | ---: |
-| App | 7.253 | 0 | 0.000 |
-| Pressure | 9.621 | 0 | 6.984 |
-| Simple | 7.544 | 0 | 1.497 |
-| AEGIS-Q | 8.151 | 0 | 3.016 |
+| Plaintext | 30.238 | 0.079 | `True` |
+| gocryptfs | 21.712 | 0.061 | `True` |
+| dm-crypt | 9.948 | 0.264 | `True` |
+| AEGIS-Q strict | 18.144 | 0.027 | `True` |
 
 ## Gate checks
 

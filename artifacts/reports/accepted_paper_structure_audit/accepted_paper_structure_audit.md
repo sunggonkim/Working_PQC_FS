@@ -2,7 +2,7 @@
 
 - Overall pass: `True`
 - Required source examples found: `5` / `5`
-- AEGIS-Q page count at audit time: `13`
+- AEGIS-Q page count at audit time: `14`
 
 ## Required local sources
 
@@ -16,8 +16,8 @@
 
 ## AEGIS-Q spine
 
-- First-page pressure result: `True` (SQLite p99 (ms))
-- Capability table: `True` (Table 1: Capability comparison that defines AEGIS-)
+- First-page pressure result: `True` (18.14 MiB/s against gocryptfs at 21.71 MiB/s, while the The open systems problem is therefore to build secure file)
+- Capability table: `True` (Table 1: Capability comparison for the mounted edge- implements authenticated envelopes, generation-)
 - Top-level order matches audit target: `True`
 - Deployment takeaway present: `True`
 
@@ -26,7 +26,7 @@
 | Mechanism | Design present | Evaluation present | Mapped |
 | --- | ---: | ---: | ---: |
 | first-page pressure/gap | `True` | `True` | `True` |
-| authenticated format and D/J/C publication | `True` | `True` | `True` |
+| authenticated format and data/journal/checkpoint publication | `True` | `True` | `True` |
 | CPU-first data lane and elastic key lane | `True` | `True` | `True` |
 | external replay boundary | `True` | `True` | `True` |
 | telemetry-to-storage QoS | `True` | `True` | `True` |

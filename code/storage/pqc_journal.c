@@ -272,6 +272,33 @@ int pqc_journal_lookup_mapping_committed(int journal_fd,
     return 0;
 }
 
+int pqc_journal_for_each_committed_mapping(int journal_fd,
+                                           uint64_t max_generation,
+                                           pqc_journal_mapping_iter_fn fn,
+                                           void *opaque)
+{
+    if (!fn)
+        return -EINVAL;
+
+    journal_record_t record;
+    off_t pos = 0;
+    ssize_t n = 0;
+    while ((n = pread(journal_fd, &record, sizeof(record), pos)) ==
+           (ssize_t)sizeof(record)) {
+        pos += (off_t)sizeof(record);
+        if (!journal_record_valid(&record) ||
+            !journal_record_is_data_mapping(&record) ||
+            record.mapping.generation > max_generation)
+            continue;
+        int rc = fn(&record.mapping, opaque);
+        if (rc != 0)
+            return rc;
+    }
+    if (n < 0)
+        return -errno;
+    return 0;
+}
+
 void pqc_journal_lookup_view_init(pqc_journal_lookup_view_t *view,
                                   uint64_t first_block,
                                   uint64_t last_block,

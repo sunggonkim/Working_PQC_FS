@@ -1,0 +1,105 @@
+{
+  "acceptable": true,
+  "admission": {
+    "ai_qos_exhausted_records": [
+      {
+        "age_clock": "CLOCK_MONOTONIC",
+        "ai_inference_deadline_ns": 5000000000,
+        "ai_qos_budget_remaining_ns": 0,
+        "batch_age_ns": 1000000000,
+        "batch_count": 512,
+        "bytes_total": 573440,
+        "chosen_target": "CPU",
+        "cpu_load_avg": 0.25,
+        "cpu_queue_depth": 512,
+        "decision_reason": 2,
+        "deferral_reason": 2,
+        "gpu_d2h_staging_ns": 16384,
+        "gpu_h2d_staging_ns": 573440,
+        "gpu_kernel_est_ns": 250000,
+        "gpu_load_avg": 0.0,
+        "gpu_queue_depth": 0,
+        "producer_slack_age_ns": 442074746,
+        "producer_slack_stale": false,
+        "producer_slack_stale_after_ns": 10000000000,
+        "queue_delay_ns": 512000,
+        "service_time_ns": 839824,
+        "telemetry_mem_bandwidth_util": 0.9,
+        "telemetry_tensor_core_util": 0.1,
+        "timestamp_ns": 1782965519674181151,
+        "trace_timestamp_clock": "CLOCK_REALTIME",
+        "uma_migration_bytes_est": 0,
+        "uma_migration_cost_ns": 0
+      }
+    ],
+    "path": "artifacts/validation/keyplane_rekey_phase_map_fixed/files_512/rep_01/policy_fallback/admission_trace.jsonl",
+    "records": [
+      {
+        "age_clock": "CLOCK_MONOTONIC",
+        "ai_inference_deadline_ns": 5000000000,
+        "ai_qos_budget_remaining_ns": 0,
+        "batch_age_ns": 1000000000,
+        "batch_count": 512,
+        "bytes_total": 573440,
+        "chosen_target": "CPU",
+        "cpu_load_avg": 0.25,
+        "cpu_queue_depth": 512,
+        "decision_reason": 2,
+        "deferral_reason": 2,
+        "gpu_d2h_staging_ns": 16384,
+        "gpu_h2d_staging_ns": 573440,
+        "gpu_kernel_est_ns": 250000,
+        "gpu_load_avg": 0.0,
+        "gpu_queue_depth": 0,
+        "producer_slack_age_ns": 442074746,
+        "producer_slack_stale": false,
+        "producer_slack_stale_after_ns": 10000000000,
+        "queue_delay_ns": 512000,
+        "service_time_ns": 839824,
+        "telemetry_mem_bandwidth_util": 0.9,
+        "telemetry_tensor_core_util": 0.1,
+        "timestamp_ns": 1782965519674181151,
+        "trace_timestamp_clock": "CLOCK_REALTIME",
+        "uma_migration_bytes_est": 0,
+        "uma_migration_cost_ns": 0
+      }
+    ],
+    "targets": {
+      "CPU": 1,
+      "GPU": 0
+    }
+  },
+  "files_requested": 512,
+  "mode": "policy_fallback",
+  "rekey": {
+    "event_count": 1,
+    "events": [
+      {
+        "budget_ns": 0,
+        "decision_reason": 2,
+        "deferral_reason": 2,
+        "detail_line": "[PQC-FUSE 2026-07-02 13:11:59.685] REKEY WORKER DETAIL: work_bytes=573440 budget_ns=0 decision_reason=2 deferral_reason=2",
+        "files": 512,
+        "line": "[PQC-FUSE 2026-07-02 13:11:59.685] REKEY WORKER: batched 512 files 11432.1\u00b5s (target=CPU, run=CPU)",
+        "run": "CPU",
+        "target": "CPU",
+        "usec": 11432.1,
+        "work_bytes": 573440
+      }
+    ],
+    "files_refreshed": 512,
+    "path": "artifacts/validation/keyplane_rekey_phase_map_fixed/files_512/rep_01/policy_fallback/mount_logs/pqc_fuse.stderr.txt",
+    "run_counts": {
+      "CPU": 1,
+      "GPU": 0
+    },
+    "sha256": "c2f286b1c4b3940fdb416c22e59079dfb70f2305c79e018bc3b7cea64b42f39c",
+    "target_counts": {
+      "CPU": 1,
+      "GPU": 0
+    }
+  },
+  "scope": "Mounted open-file envelope refresh; not deployed key lifecycle, persistent KEM hierarchy, or foreground QoS recovery.",
+  "throughput_files_per_s": 44786.17226931185,
+  "total_rekey_usec": 11432.1
+}

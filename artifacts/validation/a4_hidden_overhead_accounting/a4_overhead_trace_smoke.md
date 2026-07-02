@@ -5,20 +5,20 @@
 
 ## FUSE Operation Counters
 
-- `create` calls `1`, errors `0`, total_ns `319130`, max_ns `319130`
-- `write` calls `1`, errors `0`, total_ns `45871`, max_ns `45871`
-- `fsync` calls `1`, errors `0`, total_ns `113655141`, max_ns `113655141`
-- `read` calls `1`, errors `0`, total_ns `228268`, max_ns `228268`
-- `release` calls `1`, errors `0`, total_ns `789324`, max_ns `789324`
-- `readdir` calls `1`, errors `0`, total_ns `14046`, max_ns `14046`
+- `create` calls `1`, errors `0`, total_ns `337065`, max_ns `337065`
+- `write` calls `1`, errors `0`, total_ns `39861`, max_ns `39861`
+- `fsync` calls `1`, errors `0`, total_ns `116271722`, max_ns `116271722`
+- `read` calls `1`, errors `0`, total_ns `230389`, max_ns `230389`
+- `release` calls `1`, errors `0`, total_ns `789898`, max_ns `789898`
+- `readdir` calls `1`, errors `0`, total_ns `17834`, max_ns `17834`
 
 ## Publication Trace Counters
 
-- Publication events: `28`
-- Publication elapsed_ns total: `37573287`
-- Publication sync_count total: `56`
-- Data fdatasync count: `28`
-- Journal fdatasync count: `28`
+- Publication events: `29`
+- Publication elapsed_ns total: `38788620`
+- Publication sync_count total: `58`
+- Data fdatasync count: `29`
+- Journal fdatasync count: `29`
 - Epoch-log fdatasync count: `0`
 
 ## Mounted Durability Counters

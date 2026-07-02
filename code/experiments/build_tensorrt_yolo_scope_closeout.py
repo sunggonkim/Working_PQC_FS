@@ -308,7 +308,7 @@ def main() -> int:
         "",
         "## Interpretation",
         "- The TensorRT/YOLO rows remain interference/prototype evidence.",
-        "- The CUPTI bridge is same-run telemetry-to-mounted-FUSE-throttle wiring evidence.",
+        "- The CUPTI bridge shows same-run telemetry reaching the mounted-FUSE throttle path.",
         "- The closeout does not permit a foreground AI/TensorRT p99 recovery claim.",
         "",
         "## Claim Scan",

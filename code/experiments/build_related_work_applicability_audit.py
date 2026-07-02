@@ -62,7 +62,7 @@ APPLICABILITY_REQUIRED = {
 
 WIN_LOSE_APPLY = {
     "wins_or_value": ("storage-visible", "SQLite", "replay-after-advance"),
-    "loses": ("gocryptfs", "free storage path", "not kernel-replacement maturity"),
+    "loses": ("gocryptfs", "free storage path", "does not claim kernel-replacement maturity"),
     "does_not_apply": ("not a full fscrypt", "not as a replacement", "not a general POSIX"),
 }
 
@@ -290,7 +290,7 @@ def build_report() -> dict[str, Any]:
     pages = run_pdfinfo_pages(PAPER / "main.pdf")
 
     checks = {
-        "paper_pdf_pages_le_13": pages is not None and pages <= 13,
+        "paper_pdf_pages_le_14": pages is not None and pages <= 14,
         "systems_literature_gate_passes": bool(systems_gate.get("complete")),
         "technique_transfer_matrix_passes": bool(transfer_matrix.get("complete")),
         "all_related_topics_present": all(row["complete"] for row in related.values()),

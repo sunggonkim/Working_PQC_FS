@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "fio",
+    "--name=writer_scale",
+    "--ioengine=psync",
+    "--rw=randwrite",
+    "--bs=4k",
+    "--direct=0",
+    "--fdatasync=1",
+    "--iodepth=1",
+    "--numjobs=2",
+    "--filename_format=$jobnum",
+    "--allow_file_create=0",
+    "--overwrite=1",
+    "--directory=/tmp/aegisq_io_matrix_6ntsz1v6/gocryptfs/gocryptfs_mnt/io_matrix/writers",
+    "--time_based",
+    "--runtime=4",
+    "--ramp_time=1",
+    "--group_reporting=1",
+    "--output-format=json"
+  ],
+  "daemon": {
+    "available": true,
+    "cpu_percent_one_core": 15.074151659093484,
+    "cpu_seconds": 21.0,
+    "pid": 502459,
+    "rss_mib": 46.4765625,
+    "rss_mib_median": 48.1015625,
+    "rss_mib_peak": 52.50390625
+  },
+  "returncode": 0,
+  "stderr": "artifacts/validation/io_resource_matrix/modes/gocryptfs/fio_raw/writer_clients_2_rep_00.stderr.txt",
+  "stdout_json": "artifacts/validation/io_resource_matrix/modes/gocryptfs/fio_raw/writer_clients_2_rep_00.json",
+  "timed_out": false,
+  "timeout_s": 90.0,
+  "wall_s": 5.306867426261306
+}

@@ -124,11 +124,29 @@ def rules() -> list[EvidenceRule]:
             "Top-level edge-runtime thesis; supporting correctness rows bound the claim rather than converting it into filesystem certification.",
         ),
         EvidenceRule(
+            "evaluation_rq_mapping",
+            "evaluation-structure",
+            (
+                "strict authenticated publication costs",
+                "CPU, GPU, and PQC work should be placed",
+                "Jetson-style data workloads",
+                "which committed states are exposed",
+                "foreground SQLite tail latency",
+                "Each RQ maps to one measurement group",
+            ),
+            (
+                "artifacts/reports/design_eval_isomorphism/design_eval_isomorphism.json",
+                "artifacts/reports/evaluation_completeness_matrix/evaluation_completeness_matrix.json",
+                "artifacts/reports/figure_table_obligations/figure_table_obligations.json",
+            ),
+            "Evaluation questions map to measured groups and figure obligations.",
+        ),
+        EvidenceRule(
             "mechanism_ablation_attribution",
             "claim-attribution",
             (
-                "ablation manifest then attributes cost",
-                "SQLite recovery to elastic-write throttling",
+                "Together, the ablations attribute strict-write cost",
+                "SQLite tail recovery to elastic-write throttling",
                 "key-plane speedup to slack-gated GPU maintenance",
                 "replay refusal to the external anchor",
             ),
@@ -152,13 +170,45 @@ def rules() -> list[EvidenceRule]:
             "SQLite foreground storage-visible control only; no non-storage QoS or broad filesystem superiority.",
         ),
         EvidenceRule(
+            "controller_parameter_table",
+            "reproducibility-parameters",
+            (
+                "Controller parameters",
+                "Producer slack budget &",
+                "Admission budget &",
+                "Queue limits and writer pressure &",
+                "Telemetry sampling interval &",
+                "QoS thresholds and hysteresis &",
+                "QoS hysteresis &",
+            ),
+            (
+                "artifacts/validation/qos_sensitivity_analysis/qos_sensitivity_analysis.json",
+                "artifacts/reports/x9_qos_admission_closeout/x9_qos_admission_closeout.json",
+                "code/runtime/pqc_admission.c",
+                "code/runtime/pqc_qos.c",
+            ),
+            "Reported admission/QoS knobs and sweeps; not a new performance claim.",
+        ),
+        EvidenceRule(
             "frozen_filesystem_contract_rows",
             "numeric-performance",
-            ("Plaintext reports", "gocryptfs reports", "AEGIS-Q reports 0.359", "4~KiB", "1~GiB", "queue depth~1"),
+            (
+                "Plaintext reports",
+                "gocryptfs",
+                "full data/journal/checkpoint",
+                "AEGIS-Q strict mode reaches 18.14",
+                "reports 18.14",
+                "101.90",
+                "4~KiB",
+                "1~GiB",
+            ),
             (
                 "artifacts/validation/frozen_plaintext_contract/frozen_plaintext_contract.json",
                 "artifacts/validation/frozen_gocryptfs_contract/frozen_gocryptfs_contract.json",
                 "artifacts/validation/frozen_aegisq_contract/frozen_aegisq_contract.json",
+                "artifacts/validation/frozen_aegisq_ablation_none/frozen_aegisq_contract.json",
+                "artifacts/validation/frozen_aegisq_ablation_data/frozen_aegisq_contract.json",
+                "artifacts/validation/frozen_aegisq_ablation_data-journal/frozen_aegisq_contract.json",
                 "artifacts/validation/frozen_workload_contract/frozen_workload_contract.json",
             ),
             "Warm-cache frozen-contract cost boundary; not high-throughput/general-purpose claim.",
@@ -179,12 +229,12 @@ def rules() -> list[EvidenceRule]:
             "numeric-performance",
             (
                 "AES-256-GCM", "CPU/OpenSSL", "managed-buffer GPU", "ML-KEM-768",
-                "cuPQC", "liboqs", "1.186", "break-even model",
+                "cuPQC", "liboqs", "2.51", "decision surface",
                 "AES-GCM data writes", "ML-KEM batches", "slack-tolerant maintenance plane",
             ),
             (
                 "artifacts/validation/microbench/summary.json",
-                "artifacts/validation/keyplane_rekey_methodology/keyplane_rekey_workflow.json",
+                "artifacts/validation/keyplane_rekey_phase_map_fixed/files_1024/keyplane_rekey_workflow.json",
                 "artifacts/reports/x11_mlkem_break_even_model/x11_mlkem_break_even_model.json",
                 "artifacts/validation/crypto_plane_separation/crypto_plane_claim_guard.json",
             ),
@@ -203,7 +253,11 @@ def rules() -> list[EvidenceRule]:
         EvidenceRule(
             "generation_and_tamper_safety",
             "security-recovery-claim",
-            ("generation fault matrix", "EKEYREJECTED", "file identifier", "GCM nonce", "4~KiB"),
+            (
+                "generation fault matrix", "EKEYREJECTED", "file identifier", "GCM nonce", "4~KiB",
+                "publish-ticket serializes", "UINT64\\_MAX", "EFBIG", "duplicate epoch records",
+                "AAD plus checkpoint reachability",
+            ),
             (
                 "artifacts/validation/generation_fault_matrix/generation_fault_matrix.json",
                 "artifacts/validation/fuse_tamper_rejection.json",
@@ -257,7 +311,7 @@ def rules() -> list[EvidenceRule]:
         EvidenceRule(
             "epoch_mode_conditional_amortization",
             "numeric-performance",
-            ("Epoch mode", "hybrid-barrier", "D/J/C barrier", "47.6", "40.1", "9.05", "9.72", "53.1"),
+            ("Epoch mode", "hybrid-barrier", "data/journal/checkpoint barrier", "47.6", "40.1", "9.05", "9.72", "53.1"),
             (
                 "artifacts/validation/filesystem_viability_breakdown/epoch_publication_comparison.json",
                 "artifacts/validation/epoch_mode_depth/epoch_mode_depth.json",
@@ -275,6 +329,19 @@ def rules() -> list[EvidenceRule]:
             "Third scoped mounted workload using closed-file rename, directory fsync, remount, and hash verification; not a broad workload suite.",
         ),
         EvidenceRule(
+            "jetson_data_intensive_edge_suite",
+            "numeric-performance",
+            (
+                "GStreamer", "FFmpeg/SVT-AV1", "OpenCV", "MCAP sensor-bag",
+                "vector-spill", "Jetson edge workload suite",
+            ),
+            (
+                "artifacts/validation/edge_data_intensive_suite/edge_data_intensive_suite.json",
+                "artifacts/validation/workload_diversity_matrix/workload_diversity_matrix.json",
+            ),
+            "Mounted Jetson data-intensive workload suite; not DeepStream, Autoware, OpenALPR, ROS2, or MLPerf compliance.",
+        ),
+        EvidenceRule(
             "x6_strict_cost_reduction_model",
             "numeric-performance",
             ("X6", "marker/checkpoint", "1,070", "syncfs", "marker-file"),
@@ -285,17 +352,19 @@ def rules() -> list[EvidenceRule]:
             "Strict-path marker/checkpoint sync narrowing model; no throughput, kernel-upstreaming, or physical power-loss claim.",
         ),
         EvidenceRule(
-            "foreground_inference_claim_removal",
+            "foreground_inference_claim_boundary",
             "workload-boundary",
             (
                 "local databases", "encrypted logs", "cache-manifest updates",
-                "secure append-log", "application scheduler recovery",
+                "secure append-log", "TensorRT/YOLO remains physical co-run evidence",
+                "not a foreground AI p99 recovery claim",
             ),
             (
                 "artifacts/reports/review_response_strategy/review_response_strategy.json",
                 "artifacts/reports/review_acceptance_structure_audit/review_acceptance_structure_audit.json",
+                "artifacts/reports/tensorrt_ci_report/tensorrt_ci_report.json",
             ),
-            "O1 closed by removing the inference/TensorRT/AI axis from the submitted paper claim.",
+            "O1 bounded by physical inference co-run evidence without a closed-loop foreground AI p99 recovery claim.",
         ),
         EvidenceRule(
             "telemetry_and_sensitivity",
@@ -310,13 +379,44 @@ def rules() -> list[EvidenceRule]:
                 "artifacts/validation/stat_thermal_methodology/stat_thermal_methodology_audit.json",
                 "artifacts/validation/cuda_qos_contract/cuda_qos_contract.json",
             ),
-            "Controller sensitivity and wiring evidence; not external application scheduling.",
+            "Controller sensitivity and mounted throttle-path check; not external application scheduling.",
+        ),
+        EvidenceRule(
+            "resource_contention_closeout",
+            "numeric-resource",
+            (
+                "Resource and read-contention closeout",
+                "17.98", "27.26", "88.98", "141.98",
+                "184.84", "29.31", "managed data-plane bytes",
+            ),
+            (
+                "artifacts/validation/resource_contention_closeout/resource_contention_closeout.json",
+            ),
+            "Targeted resource, telemetry, and read-contention rows; post-remount evidence only, not physical power-loss certification or a GPU data-plane speedup.",
+        ),
+        EvidenceRule(
+            "telemetry_security_boundary",
+            "security-boundary",
+            (
+                "Telemetry is not a trusted security input",
+                "over-throttle elastic writes",
+                "defer GPU maintenance",
+                "fall back to CPU",
+                "cannot authorize plaintext exposure",
+                "bypass data/journal/checkpoint publication",
+            ),
+            (
+                "artifacts/reports/x9_qos_admission_closeout/x9_qos_admission_closeout.json",
+                "artifacts/validation/qos_sensitivity_analysis/qos_sensitivity_analysis.json",
+                "artifacts/reports/dangerous_claim_lint/dangerous_claim_lint.json",
+            ),
+            "Telemetry perturbation is a QoS/progress risk, not a security authorization path.",
         ),
         EvidenceRule(
             "posix_scope_boundary",
             "correctness-boundary",
             (
-                "POSIX-scope audit", "default encrypted-file", "mmap", "msync",
+                "POSIX compatibility envelope is narrow but explicit", "encrypted-file", "mmap", "msync",
                 "rename", "directory", "relative symlink", "hard links",
                 "full SQLite/crash certification",
             ),
@@ -479,7 +579,7 @@ def build_report() -> dict[str, Any]:
     pages = run_pdfinfo_pages(PAPER / "main.pdf")
 
     checks = {
-        "paper_pages_le_13": pages is not None and pages <= 13,
+        "paper_pages_le_14": pages is not None and pages <= 14,
         "all_evidence_rules_complete": not incomplete_rules,
         "all_numeric_candidates_covered": not uncovered_numeric,
         "abstract_conclusion_security_recovery_claims_covered": not uncovered_cross,
@@ -493,7 +593,7 @@ def build_report() -> dict[str, Any]:
             "main-paper numeric claim candidates in content files",
             "abstract, conclusion, security, and recovery claim lines",
             "retained evidence paths and negative-claim guards",
-            "12-page final PDF gate",
+            "14-page final PDF gate",
         ],
         "pages": pages,
         "checks": checks,

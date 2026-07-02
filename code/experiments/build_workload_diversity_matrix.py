@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Build a scoped workload-diversity matrix from retained evidence.
 
-This is an evidence aggregation step, not a new benchmark.  The matrix records
-which retained workloads are synthetic filesystem microbenchmarks, which are
-application-level storage workloads, and which are trace-only interference
-evidence.  It deliberately keeps TensorRT/YOLO separate from the SQLite QoS
-claim and keeps WAL/FULL evidence separate from the DELETE/FULL QoS bundle.
+This is an evidence aggregation step.  The matrix records which workloads are
+synthetic filesystem microbenchmarks, which are application-level storage
+workloads, which are physical Jetson-style data-intensive edge workloads, and
+which are physical TensorRT/YOLO co-run measurements.  It deliberately keeps
+TensorRT/YOLO separate from the SQLite QoS claim and keeps WAL/FULL evidence
+separate from the DELETE/FULL QoS bundle.
 """
 
 from __future__ import annotations
@@ -26,6 +27,9 @@ SQLITE_ORACLE = ROOT / "artifacts" / "validation" / "sqlite_recovery_oracle" / "
 SQLITE_QOS = ROOT / "artifacts" / "validation" / "qos_sqlite_hero_bundle" / "qos_sqlite_hero_bundle.json"
 COMBINED_DURABILITY = ROOT / "artifacts" / "validation" / "combined_durability_bundle" / "combined_durability_bundle.json"
 TENSORRT_CI = ROOT / "artifacts" / "reports" / "tensorrt_ci_report" / "tensorrt_ci_report.json"
+EDGE_DATA_SUITE = ROOT / "artifacts" / "validation" / "edge_data_intensive_suite" / "edge_data_intensive_suite.json"
+EDGE_BASELINE_MATRIX = ROOT / "artifacts" / "validation" / "edge_baseline_matrix" / "edge_baseline_matrix.json"
+EDGE_OPENCV_LATENCY_480 = ROOT / "artifacts" / "validation" / "edge_opencv_latency_480" / "edge_baseline_matrix.json"
 
 FROZEN_SCRIPT = ROOT / "code" / "experiments" / "run_frozen_aegisq_contract.py"
 SQLITE_ORACLE_SCRIPT = ROOT / "code" / "experiments" / "build_sqlite_recovery_oracle.py"
@@ -33,6 +37,8 @@ MOTIVATION_SCRIPT = ROOT / "code" / "experiments" / "run_motivation_bench.py"
 QOS_SCRIPT = ROOT / "code" / "experiments" / "run_qos_sqlite_hero_bundle.py"
 COMBINED_SCRIPT = ROOT / "code" / "experiments" / "run_combined_durability_bundle.py"
 TENSORRT_SCRIPT = ROOT / "code" / "experiments" / "benchmark_tensorrt_interference.py"
+EDGE_DATA_SCRIPT = ROOT / "code" / "experiments" / "run_edge_data_intensive_suite.py"
+EDGE_BASELINE_SCRIPT = ROOT / "code" / "experiments" / "run_edge_baseline_matrix.py"
 
 PAPER_FILES = [
     ROOT / "Paper" / "4_Evaluation.tex",
@@ -289,8 +295,8 @@ def build_tensorrt_row(report: dict[str, Any], tensorrt_script: str) -> dict[str
         "row_id": "tensorrt_yolo_secure_io_corun",
         "required_category": "foreground_inference_co_run_workload",
         "workload": "TensorRT YOLOv8 foreground inference co-run with mounted AEGIS-Q secure writer",
-        "evidence_type": "foreground-inference interference trace",
-        "paper_claim_scope": "co-run interference evidence only; not a validated closed-loop foreground AI p99 recovery claim",
+        "evidence_type": "physical foreground-inference co-run measurement",
+        "paper_claim_scope": "physical YOLO co-run evidence only; not a validated closed-loop foreground AI p99 recovery claim",
         "artifact_paths": [relpath(TENSORRT_CI), str(source.get("resolved"))],
         "script_paths": [relpath(TENSORRT_SCRIPT)],
         "filesystem_modes": {
@@ -318,6 +324,94 @@ def build_tensorrt_row(report: dict[str, Any], tensorrt_script: str) -> dict[str
     }
 
 
+def build_edge_data_suite_row(report: dict[str, Any], baseline: dict[str, Any],
+                              opencv_480: dict[str, Any], edge_script: str,
+                              baseline_script: str) -> dict[str, Any]:
+    workloads = {row.get("workload"): row for row in report.get("workloads") or []}
+    baseline_comparison = baseline.get("comparison") or {}
+    baseline_modes = set(baseline_comparison.get("modes") or [])
+    baseline_matrix = baseline_comparison.get("matrix") or {}
+    opencv_480_row = (
+        (opencv_480.get("comparison") or {})
+        .get("matrix", {})
+        .get("opencv_frame_archive", {})
+    )
+    required = {
+        "gstreamer_multimedia_frame_ingest",
+        "ffmpeg_svt_av1_video_encode",
+        "opencv_frame_archive",
+        "mcap_sensor_bag",
+        "feature_vector_spill",
+    }
+    return {
+        "row_id": "jetson_data_intensive_edge_suite",
+        "required_category": "jetson_data_intensive_edge_workloads",
+        "workload": "Jetson data-intensive suite: GStreamer, FFmpeg/SVT-AV1, OpenCV, MCAP sensor bag, and vector spill",
+        "evidence_type": "physical mounted edge data-pipeline measurement and mode-aligned filesystem baseline matrix",
+        "paper_claim_scope": "Jetson-style data-intensive storage workload breadth and plaintext/gocryptfs/dm-crypt/AEGIS-Q comparison; not DeepStream, Autoware, OpenALPR, ROS2, or MLPerf compliance",
+        "artifact_paths": [relpath(EDGE_DATA_SUITE), relpath(EDGE_BASELINE_MATRIX), relpath(EDGE_OPENCV_LATENCY_480)],
+        "script_paths": [relpath(EDGE_DATA_SCRIPT), relpath(EDGE_BASELINE_SCRIPT)],
+        "filesystem_modes": {
+            "fuse_cache_setting": "run_edge_data_intensive_suite.py mounts final pqc_fuse without writeback_cache option",
+            "sync_fsync_behavior": "workloads fsync files or directories before remount verification",
+            "journal_or_wal_mode": "multimedia files, encoded video, MCAP bag, and vector spill files; no application WAL",
+            "cache_state": "temporary mount with remount hash verification; no cold/warm filesystem-comparison claim",
+        },
+        "metrics": {
+            "workloads": sorted(workloads),
+            "throughput_mib_s": {
+                key: float(row.get("throughput_mib_s") or 0.0)
+                for key, row in workloads.items()
+            },
+            "total_mib": {
+                key: float(((row.get("summary") or {}).get("total_mib")) or 0.0)
+                for key, row in workloads.items()
+            },
+            "remount_verify": report.get("remount_verify"),
+            "baseline_modes": sorted(baseline_modes),
+            "baseline_throughput_mib_s": {
+                wid: {
+                    mode: float((baseline_matrix.get(wid) or {}).get(mode, {}).get("throughput_mib_s") or 0.0)
+                    for mode in sorted(baseline_modes)
+                }
+                for wid in required
+            },
+            "baseline_latency_ms": {
+                wid: {
+                    mode: float((baseline_matrix.get(wid) or {}).get(mode, {}).get("latency_p99_or_wall_ms") or 0.0)
+                    for mode in sorted(baseline_modes)
+                }
+                for wid in required
+            },
+            "opencv_480_latency_ms": {
+                mode: float((opencv_480_row.get(mode) or {}).get("latency_p99_or_wall_ms") or 0.0)
+                for mode in sorted(baseline_modes)
+            },
+        },
+        "checks": {
+            "artifact_exists": EDGE_DATA_SUITE.exists(),
+            "artifact_pass": report.get("overall_pass") is True,
+            "baseline_artifact_exists": EDGE_BASELINE_MATRIX.exists(),
+            "baseline_artifact_pass": baseline.get("overall_pass") is True,
+            "opencv_480_artifact_exists": EDGE_OPENCV_LATENCY_480.exists(),
+            "opencv_480_artifact_pass": opencv_480.get("overall_pass") is True,
+            "opencv_480_modes_present": {"plaintext", "gocryptfs", "dmcrypt", "aegisq"}.issubset(set(opencv_480_row)),
+            "baseline_modes_present": {"plaintext", "gocryptfs", "dmcrypt", "aegisq"}.issubset(baseline_modes),
+            "baseline_required_workloads_present": required.issubset(set(baseline_matrix)),
+            "required_workloads_present": required.issubset(set(workloads)),
+            "all_workloads_pass": all(row.get("pass") is True for row in workloads.values()) and bool(workloads),
+            "remount_verify_pass": (report.get("remount_verify") or {}).get("pass") is True,
+            "script_uses_gstreamer": "gst-launch-1.0" in edge_script,
+            "script_uses_svt_av1": "libsvtav1" in edge_script,
+            "script_uses_opencv": "cv2.imencode" in edge_script,
+            "script_uses_mcap": "from mcap.writer import Writer" in edge_script,
+            "script_mounts_final_fuse": "str(FUSE_BIN), str(storage_dir), str(mount_dir), \"-f\"" in edge_script,
+            "baseline_script_uses_dmcrypt": "setup_dmcrypt" in baseline_script,
+            "baseline_script_uses_gocryptfs": "start_gocryptfs" in baseline_script,
+        },
+    }
+
+
 def row_pass(row: dict[str, Any]) -> bool:
     return all(bool(value) for value in (row.get("checks") or {}).values())
 
@@ -325,10 +419,13 @@ def row_pass(row: dict[str, Any]) -> bool:
 def paper_scope_gate() -> dict[str, bool]:
     paper = "\n".join(read_text(path) for path in PAPER_FILES)
     return {
-        "mentions_workload_diversity_manifest": "workload-diversity manifest" in paper,
-        "separates_fio_and_application_evidence": "fio and primitive benchmarks explain placement/overhead" in paper,
-        "mentions_sqlite_dbm_application_scope": "SQLite and \\texttt{dbm.dumb} are the application-level storage evidence" in paper,
-        "keeps_tensorrt_trace_only": "TensorRT/YOLO remains co-run interference trace evidence" in paper,
+        "mentions_jetson_edge_workload_suite": "Jetson edge workload suite" in paper,
+        "separates_fio_and_application_evidence": "fio 4~KiB fsync cost row" in paper,
+        "mentions_data_intensive_edge_suite": "GStreamer, FFmpeg/SVT-AV1, OpenCV, MCAP sensor-bag, and vector-spill" in paper,
+        "mentions_mode_aligned_edge_matrix": "plaintext, gocryptfs, dm-crypt, and AEGIS-Q run the same GStreamer" in paper,
+        "mentions_opencv_480_latency": "OpenCV 480-frame p99" in paper,
+        "mentions_sqlite_dbm_application_scope": "SQLite WAL/FULL durability samples" in paper and "\\texttt{dbm.dumb} embedded key-value replay" in paper,
+        "keeps_tensorrt_physical_corun_boundary": "TensorRT/YOLO remains physical co-run evidence" in paper,
         "keeps_no_ai_recovery_claim": "foreground AI p99 recovery" in paper and "not" in paper,
     }
 
@@ -339,6 +436,9 @@ def build_manifest() -> dict[str, Any]:
     qos = load_json(SQLITE_QOS)
     combined = load_json(COMBINED_DURABILITY)
     tensorrt = load_json(TENSORRT_CI)
+    edge_data = load_json(EDGE_DATA_SUITE)
+    edge_baseline = load_json(EDGE_BASELINE_MATRIX)
+    edge_opencv_480 = load_json(EDGE_OPENCV_LATENCY_480)
 
     scripts = {
         "frozen": read_text(FROZEN_SCRIPT),
@@ -346,12 +446,16 @@ def build_manifest() -> dict[str, Any]:
         "qos": read_text(QOS_SCRIPT),
         "combined": read_text(COMBINED_SCRIPT),
         "tensorrt": read_text(TENSORRT_SCRIPT),
+        "edge_data": read_text(EDGE_DATA_SCRIPT),
+        "edge_baseline": read_text(EDGE_BASELINE_SCRIPT),
     }
 
     rows = [
         build_fio_row(frozen, scripts["frozen"]),
         build_sqlite_wal_row(oracle, scripts["motivation"]),
         build_sqlite_qos_row(qos, scripts["qos"]),
+        build_edge_data_suite_row(edge_data, edge_baseline, edge_opencv_480,
+                                  scripts["edge_data"], scripts["edge_baseline"]),
         build_dbm_row(combined, scripts["combined"]),
         build_tensorrt_row(tensorrt, scripts["tensorrt"]),
     ]
@@ -359,6 +463,7 @@ def build_manifest() -> dict[str, Any]:
         "synthetic_fio_style_filesystem_workload",
         "sqlite_wal_full",
         "key_value_or_append_log_workload",
+        "jetson_data_intensive_edge_workloads",
         "foreground_inference_co_run_workload",
     }
     passed_required_categories = {
@@ -388,8 +493,11 @@ def build_manifest() -> dict[str, Any]:
             "Scoped workload-diversity matrix over retained artifacts.  It "
             "separates synthetic fio evidence, SQLite WAL/FULL samples, "
             "SQLite DELETE/FULL QoS recovery, dbm.dumb stale-snapshot recovery, "
-            "and TensorRT/YOLO co-run traces.  It does not create a broad "
-            "filesystem baseline matrix or a foreground-AI recovery claim."
+            "Jetson data-intensive GStreamer/SVT-AV1/OpenCV/MCAP/vector rows "
+            "with plaintext/gocryptfs/dm-crypt/AEGIS-Q baseline comparison, "
+            "and physical TensorRT/YOLO co-run measurements.  It does not "
+            "create a broad POSIX certification matrix or a foreground-AI "
+            "recovery claim."
         ),
         "checks": checks,
         "paper_scope_gate": paper_gate,
@@ -397,9 +505,9 @@ def build_manifest() -> dict[str, Any]:
         "passed_required_categories": sorted(passed_required_categories),
         "rows": rows,
         "non_claims": [
-            "no fscrypt/dm-crypt frozen-contract execution",
+            "no fscrypt frozen-contract execution",
             "no cold-cache filesystem result outside the invalid recorded row",
-            "no broad application-workload generalization beyond SQLite/dbm.dumb and TensorRT trace scope",
+            "no broad application-workload generalization beyond the measured Jetson data-intensive suite, SQLite/dbm.dumb, and TensorRT co-run scope",
             "no foreground TensorRT/AI p99 recovery claim",
             "no full crash or power-loss certification",
         ],

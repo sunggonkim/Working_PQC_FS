@@ -20,7 +20,7 @@
   "hero_contract": {
     "artifact_path": "artifacts/validation/sqlite_hero_validity_closeout/sqlite_hero_validity_closeout.json",
     "artifact_present": true,
-    "headline_claim_displayed": "Unthrottled secure-storage pressure reports 9.62 ms SQLite p99 and 6.98 MB/s background writes; AEGIS-Q reports 8.15 ms p99, zero median misses, and 3.02 MB/s background writes.",
+    "headline_claim_displayed": "Unthrottled secure-storage pressure reports 13.82 ms SQLite p99 and 6.79 MB/s background writes; AEGIS-Q reports 8.75 ms p99, zero median misses, and 2.74 MB/s background writes.",
     "hero_id": "sqlite-mounted-qos-recovery-2026-06-27",
     "overall_pass": true,
     "path": "artifacts/reports/hero_result_contract/hero_result_contract.json",
@@ -38,12 +38,11 @@
     "Figure~\\ref{fig:evaluation_summary}(b)": true,
     "Figure~\\ref{fig:first_page_qos}": true,
     "SQLite": true,
-    "append-log/cache-manifest remounts": true,
     "authenticated FUSE": true,
-    "elastic background writes": true,
     "evaluated envelope is local": true,
+    "mounted rows establish SQLite, rekey, remount": true,
     "not a separate deployment anecdote": true
   },
-  "takeaway_text": "The evaluated envelope is local: authenticated FUSE storage with CPU AES-GCM publication, slack-gated PQC maintenance, executor-local managed memory, and kernel/FUSE-daemon trust. Figure~\\ref{fig:first_page_qos} and Figure~\\ref{fig:evaluation_summary}(b) reuse the same SQLite hero artifact; elastic background writes and append-log/cache-manifest remounts are mounted behavior, not a separate deployment anecdote. Jetson/CUDA/TPM dependencies limit portability; TPM is replay-after-advance rather than persistent PCR-bound key release; thermal logs cannot establish energy efficiency. Primitive measurements cannot establish steady-state throughput; mounted rows establish SQLite, rekey, remount, and recovery behavior. Future hardening is separate: TPM NV/PCR rollover and backup policy, wider SQLite/embedded-DB modes, packaged artifact release, GPU maintenance or large-write pipelines beyond ML-KEM, and kernel-path acceleration only if publication and recovery oracles remain intact.",
+  "takeaway_text": "The evaluated envelope is local: authenticated FUSE storage with CPU AES-GCM publication, slack-gated PQC maintenance, executor-local managed memory, and kernel/FUSE-daemon trust. Figure~\\ref{fig:first_page_qos} reports the frozen default baseline and strict D/J/C boundary, Figure~\\ref{fig:sync_ablation} attributes the sync cost, and Figure~\\ref{fig:evaluation_summary}(b) reports mounted SQLite QoS, not a separate deployment anecdote. Jetson/CUDA/TPM dependencies limit portability; thermal logs are observations, not energy-efficiency claims. Primitive measurements do not establish steady-state throughput; mounted rows establish SQLite, rekey, remount, and recovery behavior. Future hardening is TPM NV/PCR lifecycle policy, wider embedded-DB modes, packaged artifacts, GPU maintenance beyond ML-KEM, and kernel-path acceleration only if publication and recovery oracles remain intact.",
   "violations": []
 }

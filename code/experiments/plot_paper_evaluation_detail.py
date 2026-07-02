@@ -14,6 +14,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 OUT_PDF = ROOT / "Paper" / "Figures" / "fig_recovery_qos_detail.pdf"
 OUT_PNG = ROOT / "Paper" / "Figures" / "fig_recovery_qos_detail.png"
+PANEL_RECOVERY = ROOT / "Paper" / "Figures" / "fig_detail_recovery_oracle.pdf"
+PANEL_QOS = ROOT / "Paper" / "Figures" / "fig_detail_qos_sensitivity.pdf"
+PANEL_ADMISSION = ROOT / "Paper" / "Figures" / "fig_detail_elastic_admission.pdf"
 
 GENERATION = ROOT / "artifacts/validation/generation_fault_matrix/generation_fault_matrix.json"
 DAEMON = ROOT / "artifacts/validation/daemon_power_fault_campaign/daemon_power_fault_campaign.json"
@@ -106,25 +109,26 @@ def plot_qos(ax) -> None:
     }
     by_case = {row["case"]: row for row in rows}
     selected = [by_case[name] for name in keep if name in by_case]
-    x = np.arange(len(selected))
+    y = np.arange(len(selected))
     p99 = [float(row["p99_ms"]) for row in selected]
     mbps = [float(row["storage_mb_s"]) for row in selected]
     misses = [int(row["deadline_misses"]) for row in selected]
     colors = ["#197278" if miss == 0 else "#b23a48" for miss in misses]
-    bars = ax.bar(x, p99, color=colors, width=0.62)
-    ax.axhline(10.0, color="#222222", linewidth=0.8, linestyle="--")
-    ax.text(len(selected) - 0.25, 10.18, "10 ms", ha="right", va="bottom", fontsize=6.2)
-    ax.set_xticks(x, [labels[row["case"]] for row in selected])
-    ax.set_ylabel("SQLite p99 (ms)")
+    bars = ax.barh(y, p99, color=colors, height=0.58)
+    ax.axvline(10.0, color="#222222", linewidth=0.8, linestyle="--")
+    ax.text(10.12, -0.45, "10 ms", ha="left", va="bottom", fontsize=6.2)
+    ax.set_yticks(y, [labels[row["case"]].replace("\n", " ") for row in selected])
+    ax.invert_yaxis()
+    ax.set_xlabel("SQLite p99 (ms)")
     ax.set_title("(b) QoS sensitivity envelope")
-    ax.grid(axis="y", alpha=0.25)
-    ax.set_ylim(0, max(12.8, max(p99) * 1.18))
+    ax.grid(axis="x", alpha=0.25)
+    ax.set_xlim(0, max(12.8, max(p99) * 1.18))
     for bar, value, bg, miss in zip(bars, p99, mbps, misses):
-        ax.text(bar.get_x() + bar.get_width() / 2, value + 0.25, f"{value:.1f}", ha="center", va="bottom", fontsize=6.0)
-        ax.text(bar.get_x() + bar.get_width() / 2, 0.35, f"{bg:.1f}", ha="center", va="bottom", fontsize=5.6, color="white")
+        ymid = bar.get_y() + bar.get_height() / 2
+        ax.text(value + 0.18, ymid, f"{value:.1f}", ha="left", va="center", fontsize=6.0)
+        ax.text(0.30, ymid, f"{bg:.1f} MB/s", ha="left", va="center", fontsize=5.5, color="white")
         if miss:
-            ax.text(bar.get_x() + bar.get_width() / 2, value * 0.50, f"{miss} miss", ha="center", va="center", fontsize=5.5, color="white")
-    ax.text(0.01, 0.98, "white text: background MB/s", transform=ax.transAxes, ha="left", va="top", fontsize=5.8)
+            ax.text(value * 0.58, ymid, f"{miss} miss", ha="center", va="center", fontsize=5.3, color="white")
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
@@ -163,6 +167,19 @@ def main() -> int:
     OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT_PDF, bbox_inches="tight")
     fig.savefig(OUT_PNG, dpi=300, bbox_inches="tight")
+    for path, plotter, size in [
+        (PANEL_RECOVERY, plot_recovery, (2.75, 1.95)),
+        (PANEL_QOS, plot_qos, (3.35, 2.35)),
+        (PANEL_ADMISSION, plot_admission, (2.45, 1.95)),
+    ]:
+        pfig, pax = plt.subplots(figsize=size)
+        plotter(pax)
+        pax.set_title("")
+        pax.tick_params(axis="both", labelsize=6.4, length=2)
+        pfig.tight_layout(pad=0.2)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        pfig.savefig(path, bbox_inches="tight")
+        plt.close(pfig)
     return 0
 
 
