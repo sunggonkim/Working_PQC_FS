@@ -161,7 +161,18 @@ def rules() -> list[EvidenceRule]:
         EvidenceRule(
             "sqlite_hero_repeated_medians",
             "numeric-performance",
-            ("SQLite p99", "App only", "Unthrottled", "Simple ctrl.", "AEGIS-Q & storage class", "ionice", "IOWeight"),
+            (
+                "SQLite p99",
+                "App only",
+                "Unthrottled",
+                "Simple ctrl.",
+                "AEGIS-Q & storage class",
+                "ionice",
+                "IOWeight",
+                "IOWriteBandwidthMax",
+                "IODeviceLatencyTargetSec",
+                "io.cost",
+            ),
             (
                 "artifacts/reports/hero_result_contract/hero_result_contract.json",
                 "artifacts/validation/sqlite_hero_validity_closeout/sqlite_hero_validity_closeout.json",

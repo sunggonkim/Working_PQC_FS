@@ -39,15 +39,16 @@ PAPER_FILES = [
     ROOT / "Paper" / "3_Design.tex",
     ROOT / "Paper" / "4_Evaluation.tex",
     ROOT / "Paper" / "6_Conclusion.tex",
+    ROOT / "Paper" / "10_Discussion_and_Limitations.tex",
 ]
 
 REQUIRED_PAPER_PHRASES = {
-    "platform_identified": "The platform was an NVIDIA Jetson AGX Thor Developer Kit",
-    "future_headline_metadata": "future headline comparisons require fixed clock/power/thermal capture",
-    "frozen_cost_boundary": "This is the cost boundary for authenticated publication, not the headline win",
-    "diagnostic_placement_scope": "Figure~\\ref{fig:baseline_comparison} is a diagnostic three-run placement result, not a confidence claim",
-    "sqlite_scope": "This is bounded storage-visible control, not a uniqueness or AI-inference QoS claim",
-    "second_macro_scope": "This is not a broad workload suite or an AI-inference QoS recovery claim",
+    "platform_identified": "The platform is an NVIDIA Jetson AGX Thor Developer Kit",
+    "future_headline_metadata": "thermal logs are observations rather than energy claims",
+    "frozen_cost_boundary": "This sync-cost attribution shows that the remaining baseline gap is dominated by publication barriers",
+    "diagnostic_placement_scope": "The diagnostic placement harness shows that CPU/OpenSSL reaches 1.61~GB/s",
+    "sqlite_scope": "This is bounded storage-visible control, not a uniqueness or non-storage QoS claim",
+    "second_macro_scope": "not a broad workload suite",
 }
 
 FORBIDDEN_PATTERNS = [

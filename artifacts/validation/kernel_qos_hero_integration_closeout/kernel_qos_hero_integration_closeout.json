@@ -3,8 +3,8 @@
   "claim_boundary": {
     "allowed": [
       "bounded SQLite foreground p99 comparison under the retained mounted secure-storage pressure workflow",
-      "AEGIS-Q versus app-only, unthrottled storage, simple controller, ionice, and systemd IOWeight rows",
-      "statement that kernel controls preserve more background throughput in the retained one-run controls",
+      "AEGIS-Q versus app-only, unthrottled storage, simple controller, ionice, IOWeight, write-bandwidth, latency-target, and io.cost-boundary rows",
+      "statement that kernel controls are retained proof rows rather than a broad scheduler study",
       "statement that AEGIS-Q offers storage-visible policy/observability in this workload envelope"
     ],
     "forbidden": [
@@ -31,27 +31,27 @@
   },
   "inputs": {
     "evaluation_tex": {
-      "bytes": 14807,
+      "bytes": 24449,
       "exists": true,
       "path": "Paper/4_Evaluation.tex"
     },
     "generated_qos_recovery_table": {
-      "bytes": 871,
+      "bytes": 1206,
       "exists": true,
       "path": "Paper/generated_qos_recovery_table.tex"
     },
     "kernel_qos_comparison": {
-      "bytes": 31311,
+      "bytes": 44962,
       "exists": true,
       "path": "artifacts/validation/sqlite_kernel_qos_comparison/sqlite_kernel_qos_comparison.json"
     },
     "main_tex": {
-      "bytes": 4945,
+      "bytes": 4869,
       "exists": true,
       "path": "Paper/main.tex"
     },
     "sqlite_hero_validity_closeout": {
-      "bytes": 25804,
+      "bytes": 25857,
       "exists": true,
       "path": "artifacts/validation/sqlite_hero_validity_closeout/sqlite_hero_validity_closeout.json"
     }
@@ -67,9 +67,12 @@
     "required_phrases": {
       "bounded_not_unique": true,
       "five_run_hero_one_run_kernel": true,
+      "io_cost_boundary": true,
       "ionice_result": true,
       "ioweight_result": true,
-      "separate_repeated_and_kernel": true
+      "latency_result": true,
+      "separate_repeated_and_kernel": true,
+      "write_bw_result": true
     },
     "unguarded_forbidden_hits": []
   },
@@ -125,6 +128,26 @@
         "successful_rows": 3,
         "verdict": "measured",
         "writer_start_rows": 3
+      },
+      "systemd_latency": {
+        "background_mb_s": 21.65811090797503,
+        "deadline_misses": 0.0,
+        "overall_pass": true,
+        "p99_ms": 9.41990844,
+        "source": "artifacts/validation/sqlite_kernel_qos_latency/sqlite_kernel_qos_baseline.json",
+        "successful_rows": 3,
+        "verdict": "measured",
+        "writer_start_rows": 3
+      },
+      "systemd_write_bw": {
+        "background_mb_s": 22.816728084344657,
+        "deadline_misses": 0.0,
+        "overall_pass": true,
+        "p99_ms": 8.58605402,
+        "source": "artifacts/validation/sqlite_kernel_qos_write_bw/sqlite_kernel_qos_baseline.json",
+        "successful_rows": 3,
+        "verdict": "measured",
+        "writer_start_rows": 3
       }
     },
     "kernel_controls_measured": true,
@@ -140,23 +163,29 @@
     "complete": true,
     "required_controls": {
       "five_run_caption": true,
+      "io_cost_boundary": true,
       "ionice_class_3": true,
       "ioweight_10": true,
-      "three_run_caption": true
+      "latency_target": true,
+      "three_run_caption": true,
+      "write_bandwidth": true
     },
     "required_labels": {
       "AEGIS-Q": true,
       "App only": true,
       "Kernel IOWeight": true,
+      "Kernel blk-thr.": true,
+      "Kernel io.cost": true,
+      "Kernel io.lat.": true,
       "Kernel ionice": true,
       "Simple ctrl.": true,
       "Unthrottled": true
     },
     "table": {
-      "bytes": 871,
+      "bytes": 1206,
       "exists": true,
       "path": "Paper/generated_qos_recovery_table.tex"
     }
   },
-  "timestamp_utc": "2026-06-30T13:42:43.270199+00:00"
+  "timestamp_utc": "2026-07-02T23:04:47.799709+00:00"
 }

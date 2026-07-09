@@ -62,8 +62,8 @@
         "AEGIS-Q beats standard kernel throttling for SQLite p99 without qualification."
       ],
       "required_before_claim": [
-        "Paper comparison table includes AEGIS-Q hero modes plus ionice and systemd_io_weight rows.",
-        "Paper text states the current repetition mismatch between five-run hero summaries and one-run kernel-control baselines.",
+        "Paper comparison table includes AEGIS-Q hero modes plus ionice, IOWeight, blk-throttle/write-bandwidth, io.latency, and io.cost boundary rows.",
+        "Paper text states the current repetition mismatch between five-run hero summaries and retained kernel-control baselines.",
         "Paper explains whether AEGIS-Q wins, loses, or offers different storage-visible control than kernel QoS."
       ],
       "sqlite_p99_uniqueness_claim_allowed": true
@@ -619,7 +619,7 @@
   },
   "required_inputs": {
     "kernel_qos_comparison": {
-      "bytes": 31311,
+      "bytes": 44962,
       "exists": true,
       "path": "artifacts/validation/sqlite_kernel_qos_comparison/sqlite_kernel_qos_comparison.json"
     },
@@ -756,5 +756,5 @@
       "path": "artifacts/validation/qos_sqlite_hero_methodology/thermal_tegrastats.log"
     }
   },
-  "timestamp_utc": "2026-06-30T13:42:43.242916+00:00"
+  "timestamp_utc": "2026-07-02T23:04:47.850463+00:00"
 }

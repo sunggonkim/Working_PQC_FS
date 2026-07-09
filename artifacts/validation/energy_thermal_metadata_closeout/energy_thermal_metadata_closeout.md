@@ -1,7 +1,7 @@
 # Energy/Thermal Metadata Closeout
 
 - Overall pass: `true`
-- Generated: `2026-06-30T02:44:04.101264+00:00`
+- Generated: `2026-07-02T23:04:31.549106+00:00`
 
 ## Close Conditions
 
@@ -18,7 +18,7 @@
 - `aegisq`: status=`measured`, complete=`true`, thermal=`artifacts/validation/frozen_aegisq_contract/thermal_tegrastats.log`
 - `plaintext`: status=`measured`, complete=`true`, thermal=`artifacts/validation/frozen_plaintext_contract/thermal_tegrastats.log`
 - `gocryptfs`: status=`measured`, complete=`true`, thermal=`artifacts/validation/frozen_gocryptfs_contract/thermal_tegrastats.log`
-- `dmcrypt`: status=`environment-blocked`, complete=`true`, thermal=`n/a`
+- `dmcrypt`: status=`measured`, complete=`true`, thermal=`artifacts/validation/frozen_dmcrypt_contract/thermal_tegrastats.log`
 
 ## Headline Context
 

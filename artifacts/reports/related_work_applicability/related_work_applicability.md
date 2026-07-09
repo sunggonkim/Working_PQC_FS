@@ -25,24 +25,24 @@
 | `kernel_file_encryption` | `True` | `fscrypt`, `dm-crypt`, `kernel` |
 | `userspace_encryption` | `True` | `gocryptfs`, `FUSE` |
 | `integrity_boundaries` | `True` | `fs-verity`, `dm-integrity` |
-| `kernel_qos_controls` | `True` | `kernel QoS`, `ionice`, `IOWeight` |
+| `kernel_qos_controls` | `True` | `kernel QoS`, `ionice`, `IOWeight`, `IOWriteBandwidthMax`, `IODeviceLatencyTargetSec`, `io.cost` |
 | `log_structured_storage` | `True` | `F2FS`, `ScaleFS`, `FastCommit` |
 | `journaling_group_commit` | `True` | `journal`, `epoch`, `barrier` |
 | `tpm_tee_freshness` | `True` | `TPM`, `TEE`, `OP-TEE`, `PCR` |
 | `gpu_crypto_storage_staging` | `True` | `GPU`, `fscrypt-GPU`, `FlashNeuron`, `Fastensor`, `SnuQS`, `Speculative GPU encryption` |
 | `gpu_filesystem_boundary` | `True` | `GPUstore`, `GPUfs`, `GeminiFS`, `GPU4FS`, `GPU-side execution` |
 | `storage_bypass_nonclaims` | `True` | `SPDK`, `GPUDirect Storage`, `cuFile`, `direct storage/GPU data path`, `FUSE` |
-| `same_contract_baseline_boundary` | `True` | `same-contract rows`, `artificial throughput row`, `mode-aligned measured rows` |
+| `same_contract_baseline_boundary` | `True` | `same-contract scoped-publication/QoS rows`, `implied speedup`, `mode-aligned` |
 
 ## Applicability Boundary
 
 | Row | Complete | Required terms |
 | --- | ---: | --- |
 | `first_page_boundary` | `True` | `tab:applicability_boundary` |
-| `protection_domain` | `True` | `authenticated FUSE`, `mounted runtime` |
+| `protection_domain` | `True` | `FUSE-mounted user-space runtime`, `mounted runtime` |
 | `trust_assumptions` | `True` | `kernel/FUSE-daemon trust` |
 | `platform_dependencies` | `True` | `Jetson/CUDA/TPM dependencies` |
-| `known_loss_cases` | `True` | `gocryptfs`, `free storage path` |
+| `known_loss_cases` | `True` | `gocryptfs`, `mature POSIX throughput` |
 | `unsupported_guarantees` | `True` | `not a general POSIX`, `PCR-bound`, `power-loss` |
 
 ## Win/Loss/Non-Apply Language
@@ -50,8 +50,8 @@
 | Row | Complete | Required terms |
 | --- | ---: | --- |
 | `wins_or_value` | `True` | `storage-visible`, `SQLite`, `replay-after-advance` |
-| `loses` | `True` | `gocryptfs`, `free storage path`, `does not claim kernel-replacement maturity` |
-| `does_not_apply` | `True` | `not a full fscrypt`, `not as a replacement`, `not a general POSIX` |
+| `loses` | `True` | `gocryptfs`, `mature POSIX throughput`, `kernel replacement` |
+| `does_not_apply` | `True` | `full fscrypt implementation`, `kernel replacement`, `not a general POSIX` |
 
 ## Checklist Competitor Strategy
 

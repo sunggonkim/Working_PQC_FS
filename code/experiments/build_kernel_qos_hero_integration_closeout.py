@@ -4,7 +4,7 @@
 This is a narrow paper-facing integration guard.  It checks that the SQLite
 hero claim is no longer compared only against internal modes: the retained table
 must include app-only, unthrottled storage, simple-controller, AEGIS-Q policy,
-and two Linux kernel QoS controls, while the paper keeps the comparison scoped.
+    and Linux kernel QoS controls, while the paper keeps the comparison scoped.
 """
 
 from __future__ import annotations
@@ -36,6 +36,8 @@ REQUIRED_HERO_MODES = [
 REQUIRED_KERNEL_CONTROLS = [
     "ionice",
     "systemd_io_weight",
+    "systemd_write_bw",
+    "systemd_latency",
 ]
 
 REQUIRED_TABLE_LABELS = [
@@ -45,6 +47,9 @@ REQUIRED_TABLE_LABELS = [
     "AEGIS-Q",
     "Kernel ionice",
     "Kernel IOWeight",
+    "Kernel blk-thr.",
+    "Kernel io.lat.",
+    "Kernel io.cost",
 ]
 
 REQUIRED_PAPER_PHRASES = {
@@ -54,6 +59,12 @@ REQUIRED_PAPER_PHRASES = {
         "\\texttt{ionice} reports 16.22~ms p99 with six misses",
     "ioweight_result":
         "\\texttt{IOWeight} reports 12.57~ms p99 with seven misses",
+    "write_bw_result":
+        "\\texttt{IOWriteBandwidthMax} reports 8.59~ms p99 with 22.82~MB/s background progress",
+    "latency_result":
+        "\\texttt{IODeviceLatencyTargetSec} reports 9.42~ms p99 with 21.66~MB/s",
+    "io_cost_boundary":
+        "\\texttt{io.cost} was unavailable in this user-scope kernel configuration",
     "bounded_not_unique":
         "This is bounded storage-visible control, not a uniqueness or non-storage QoS claim",
     "separate_repeated_and_kernel":
@@ -170,6 +181,9 @@ def table_guard() -> dict[str, Any]:
     required_controls = {
         "ionice_class_3": "\\texttt{ionice -c 3}" in text,
         "ioweight_10": "\\texttt{IOWeight=10}" in text,
+        "write_bandwidth": "\\texttt{IOWriteBandwidthMax}" in text,
+        "latency_target": "\\texttt{IODeviceLatencyTargetSec}" in text,
+        "io_cost_boundary": "\\texttt{io.cost}" in text,
         "five_run_caption": "Hero rows are five-run medians" in text,
         "three_run_caption": "kernel rows are 3 retained runs each" in text,
     }
@@ -271,8 +285,8 @@ def build_report() -> dict[str, Any]:
         "claim_boundary": {
             "allowed": [
                 "bounded SQLite foreground p99 comparison under the retained mounted secure-storage pressure workflow",
-                "AEGIS-Q versus app-only, unthrottled storage, simple controller, ionice, and systemd IOWeight rows",
-                "statement that kernel controls preserve more background throughput in the retained one-run controls",
+                "AEGIS-Q versus app-only, unthrottled storage, simple controller, ionice, IOWeight, write-bandwidth, latency-target, and io.cost-boundary rows",
+                "statement that kernel controls are retained proof rows rather than a broad scheduler study",
                 "statement that AEGIS-Q offers storage-visible policy/observability in this workload envelope",
             ],
             "forbidden": [

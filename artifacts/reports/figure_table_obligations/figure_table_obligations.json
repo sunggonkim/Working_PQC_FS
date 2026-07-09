@@ -22,7 +22,7 @@
       "Writer scaling and footprint": true
     },
     "required_terms_present": true,
-    "textbf_count": 18
+    "textbf_count": 20
   },
   "expected_labels": [
     "fig:dataplane_negative_control",
@@ -35,11 +35,13 @@
     "fig:publication_cost_detail",
     "fig:recovery_qos_detail",
     "fig:resource_contention_closeout",
+    "fig:sqlite_mode_matrix",
     "fig:sync_ablation",
     "fig:tensorrt_corun_stress",
     "fig:verified_microbench",
     "tab:capability_matrix",
-    "tab:controller_parameters"
+    "tab:controller_parameters",
+    "tab:lowerfs_matrix"
   ],
   "figure_tables": [
     {
@@ -55,12 +57,12 @@
       "includegraphics_count": 1,
       "kind": "RQ5",
       "label": "fig:first_page_qos",
-      "line": 36,
+      "line": 45,
       "min_subfigures": null,
       "obligation": "first-page frozen baseline and strict-publication boundary",
       "passes": true,
       "path": "Paper/1_Introduction.tex",
-      "reference_count": 3,
+      "reference_count": 2,
       "subfigure_count": 0,
       "subfigure_requirement_present": true
     },
@@ -78,7 +80,7 @@
       "includegraphics_count": 0,
       "kind": "design",
       "label": "tab:capability_matrix",
-      "line": 44,
+      "line": 53,
       "min_subfigures": null,
       "obligation": "capability table defining the mounted edge-runtime gap",
       "passes": true,
@@ -99,7 +101,7 @@
       "includegraphics_count": 1,
       "kind": "motivation",
       "label": "fig:problem_boundary",
-      "line": 39,
+      "line": 49,
       "min_subfigures": null,
       "obligation": "problem boundary for the edge-runtime thesis",
       "passes": true,
@@ -121,7 +123,7 @@
       "includegraphics_count": 1,
       "kind": "motivation/RQ2",
       "label": "fig:dataplane_negative_control",
-      "line": 87,
+      "line": 97,
       "min_subfigures": null,
       "obligation": "AES-GCM data-plane size sweep motivating CPU-first placement",
       "passes": true,
@@ -147,7 +149,7 @@
       "obligation": "architecture and plane-separation figure",
       "passes": true,
       "path": "Paper/3_Design.tex",
-      "reference_count": 6,
+      "reference_count": 5,
       "subfigure_count": 0,
       "subfigure_requirement_present": true
     },
@@ -163,12 +165,34 @@
       "includegraphics_count": 1,
       "kind": "design",
       "label": "fig:djc_state_machine",
-      "line": 41,
+      "line": 36,
       "min_subfigures": null,
       "obligation": "data/journal/checkpoint/xattr publication state machine",
       "passes": true,
       "path": "Paper/3_Design.tex",
       "reference_count": 1,
+      "subfigure_count": 0,
+      "subfigure_requirement_present": true
+    },
+    {
+      "caption": "Lower-filesystem D/J/C assumption probes on Linux 6.8.12-tegra. Rows are clean-remount loopback checks, not power-loss tests.",
+      "caption_terms": [
+        "Lower-filesystem",
+        "D/J/C",
+        "power-loss"
+      ],
+      "caption_terms_present": true,
+      "environment": "table",
+      "extra_labels": [],
+      "includegraphics_count": 0,
+      "kind": "security/RQ4",
+      "label": "tab:lowerfs_matrix",
+      "line": 17,
+      "min_subfigures": null,
+      "obligation": "lower-filesystem boundary for the D/J/C crash model",
+      "passes": true,
+      "path": "Paper/8_Security_Analysis.tex",
+      "reference_count": 2,
       "subfigure_count": 0,
       "subfigure_requirement_present": true
     },
@@ -303,7 +327,7 @@
       "obligation": "resource footprint, telemetry overhead, and post-remount read contention closeout",
       "passes": true,
       "path": "Paper/4_Evaluation.tex",
-      "reference_count": 2,
+      "reference_count": 1,
       "subfigure_count": 3,
       "subfigure_requirement_present": true
     },
@@ -353,6 +377,29 @@
       "subfigure_requirement_present": true
     },
     {
+      "caption": "SQLite durability-mode and DB-size breadth on mounted AEGIS-Q. Bars report five fresh mounted repetitions for single-process \\texttt{DELETE}/\\texttt{WAL} and \\texttt{FULL}/\\texttt{NORMAL} settings over small and large preloaded databases.",
+      "caption_terms": [
+        "SQLite durability-mode",
+        "DB-size",
+        "DELETE",
+        "WAL"
+      ],
+      "caption_terms_present": true,
+      "environment": "figure",
+      "extra_labels": [],
+      "includegraphics_count": 1,
+      "kind": "RQ5",
+      "label": "fig:sqlite_mode_matrix",
+      "line": 228,
+      "min_subfigures": null,
+      "obligation": "SQLite durability-mode and DB-size breadth beyond the QoS hero row",
+      "passes": true,
+      "path": "Paper/4_Evaluation.tex",
+      "reference_count": 2,
+      "subfigure_count": 0,
+      "subfigure_requirement_present": true
+    },
+    {
       "caption": "Admission and QoS parameters used by the reported experiments.",
       "caption_terms": [
         "Admission",
@@ -365,7 +412,7 @@
       "includegraphics_count": 0,
       "kind": "setup/RQ5",
       "label": "tab:controller_parameters",
-      "line": 226,
+      "line": 242,
       "min_subfigures": null,
       "obligation": "compact reproducibility table for admission and QoS parameters",
       "passes": true,
@@ -386,11 +433,13 @@
     "fig:publication_cost_detail",
     "fig:recovery_qos_detail",
     "fig:resource_contention_closeout",
+    "fig:sqlite_mode_matrix",
     "fig:sync_ablation",
     "fig:tensorrt_corun_stress",
     "fig:verified_microbench",
     "tab:capability_matrix",
-    "tab:controller_parameters"
+    "tab:controller_parameters",
+    "tab:lowerfs_matrix"
   ],
   "full_width_floats": [],
   "overall_pass": true,

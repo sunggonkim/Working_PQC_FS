@@ -41,29 +41,36 @@ RELATED_REQUIRED = {
     "kernel_file_encryption": ("fscrypt", "dm-crypt", "kernel"),
     "userspace_encryption": ("gocryptfs", "FUSE"),
     "integrity_boundaries": ("fs-verity", "dm-integrity"),
-    "kernel_qos_controls": ("kernel QoS", "ionice", "IOWeight"),
+    "kernel_qos_controls": (
+        "kernel QoS",
+        "ionice",
+        "IOWeight",
+        "IOWriteBandwidthMax",
+        "IODeviceLatencyTargetSec",
+        "io.cost",
+    ),
     "log_structured_storage": ("F2FS", "ScaleFS", "FastCommit"),
     "journaling_group_commit": ("journal", "epoch", "barrier"),
     "tpm_tee_freshness": ("TPM", "TEE", "OP-TEE", "PCR"),
     "gpu_crypto_storage_staging": ("GPU", "fscrypt-GPU", "FlashNeuron", "Fastensor", "SnuQS", "Speculative GPU encryption"),
     "gpu_filesystem_boundary": ("GPUstore", "GPUfs", "GeminiFS", "GPU4FS", "GPU-side execution"),
     "storage_bypass_nonclaims": ("SPDK", "GPUDirect Storage", "cuFile", "direct storage/GPU data path", "FUSE"),
-    "same_contract_baseline_boundary": ("same-contract rows", "artificial throughput row", "mode-aligned measured rows"),
+    "same_contract_baseline_boundary": ("same-contract scoped-publication/QoS rows", "implied speedup", "mode-aligned"),
 }
 
 APPLICABILITY_REQUIRED = {
     "first_page_boundary": ("tab:applicability_boundary",),
-    "protection_domain": ("authenticated FUSE", "mounted runtime"),
+    "protection_domain": ("FUSE-mounted user-space runtime", "mounted runtime"),
     "trust_assumptions": ("kernel/FUSE-daemon trust",),
     "platform_dependencies": ("Jetson/CUDA/TPM dependencies",),
-    "known_loss_cases": ("gocryptfs", "free storage path"),
+    "known_loss_cases": ("gocryptfs", "mature POSIX throughput"),
     "unsupported_guarantees": ("not a general POSIX", "PCR-bound", "power-loss"),
 }
 
 WIN_LOSE_APPLY = {
     "wins_or_value": ("storage-visible", "SQLite", "replay-after-advance"),
-    "loses": ("gocryptfs", "free storage path", "does not claim kernel-replacement maturity"),
-    "does_not_apply": ("not a full fscrypt", "not as a replacement", "not a general POSIX"),
+    "loses": ("gocryptfs", "mature POSIX throughput", "kernel replacement"),
+    "does_not_apply": ("full fscrypt implementation", "kernel replacement", "not a general POSIX"),
 }
 
 CHECKLIST_COMPETITOR_STRATEGY = {
@@ -132,6 +139,8 @@ BIBLIOGRAPHY_COMPETITOR_SET = {
     ),
 }
 
+# Non-claim guard: these patterns are forbidden positive claims to flag in
+# paper text, not claims made by this audit script itself.
 DANGEROUS_CLAIMS = {
     "ready_for_deployment": re.compile(r"\bready for deployment\b|\bproduction ready\b", re.IGNORECASE),
     "general_purpose_filesystem": re.compile(r"\bgeneral-purpose filesystem\b", re.IGNORECASE),

@@ -21,10 +21,12 @@ DEFAULT_HERO = ROOT / "artifacts" / "validation" / "qos_sqlite_hero_methodology"
 DEFAULT_FALLBACK_HERO = ROOT / "artifacts" / "validation" / "qos_sqlite_hero_bundle" / "qos_sqlite_hero_bundle.json"
 DEFAULT_IONICE = ROOT / "artifacts" / "validation" / "sqlite_kernel_qos_baseline" / "sqlite_kernel_qos_baseline.json"
 DEFAULT_CGROUP = ROOT / "artifacts" / "validation" / "sqlite_kernel_qos_baseline_cgroup" / "sqlite_kernel_qos_baseline.json"
+DEFAULT_WRITE_BW = ROOT / "artifacts" / "validation" / "sqlite_kernel_qos_write_bw" / "sqlite_kernel_qos_baseline.json"
+DEFAULT_LATENCY = ROOT / "artifacts" / "validation" / "sqlite_kernel_qos_latency" / "sqlite_kernel_qos_baseline.json"
 DEFAULT_OUT = ROOT / "artifacts" / "validation" / "sqlite_kernel_qos_comparison"
 DEFAULT_PAPER_TABLE = ROOT / "Paper" / "generated_qos_recovery_table.tex"
 REQUIRED_HERO_MODES = ["app_only", "unthrottled_storage", "simple_controller", "aegis_policy"]
-REQUIRED_KERNEL_CONTROLS = ["ionice", "systemd_io_weight"]
+REQUIRED_KERNEL_CONTROLS = ["ionice", "systemd_io_weight", "systemd_write_bw", "systemd_latency"]
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -134,10 +136,37 @@ def kernel_control_detail(control: dict[str, Any]) -> str:
         return f"ionice class {cls}, level {level}"
     if name == "systemd_io_weight":
         return f"systemd IOWeight={control.get('io_weight')}"
+    if name == "systemd_write_bw":
+        return f"systemd IOWriteBandwidthMax={control.get('write_bandwidth_max')}"
+    if name == "systemd_latency":
+        return f"systemd IODeviceLatencyTargetSec={control.get('latency_target')}"
     return str(name)
 
 
 def summarize_kernel(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        control_name = path.parent.name.replace("sqlite_kernel_qos_", "")
+        control_map = {
+            "baseline": "ionice",
+            "baseline_cgroup": "systemd_io_weight",
+            "write_bw": "systemd_write_bw",
+            "latency": "systemd_latency",
+        }
+        return {
+            "row_type": "kernel_baseline",
+            "source": rel(path),
+            "verdict": "missing",
+            "overall_pass": False,
+            "mode": f"missing_{control_name}",
+            "kernel_control": control_map.get(control_name, control_name),
+            "kernel_control_detail": "missing artifact",
+            "successful_rows": 0,
+            "writer_start_rows": 0,
+            "foreground_p99_ms": metric_bundle(None),
+            "deadline_misses": metric_bundle(None),
+            "background_throughput_mb_s": metric_bundle(None),
+            "raw_rows": [],
+        }
     data = load_json(path)
     control = data.get("kernel_control") or {}
     summary = data.get("summary") or {}
@@ -156,6 +185,24 @@ def summarize_kernel(path: Path) -> dict[str, Any]:
         "deadline_misses": metric_bundle(summary.get("deadline_misses")),
         "background_throughput_mb_s": metric_bundle(summary.get("background_throughput_mb_s")),
         "raw_rows": rows,
+    }
+
+
+def io_cost_unavailable_row() -> dict[str, Any]:
+    return {
+        "row_type": "environment_blocked",
+        "mode": "io_cost_unavailable",
+        "kernel_control": "io_cost",
+        "kernel_control_detail": "io.cost/IOCost unavailable in user-scope systemd on this kernel",
+        "source": "systemd-run --user rejects IOCostQoS/IOCostModel; current cgroup exposes no io.cost files",
+        "verdict": "environment-blocked",
+        "overall_pass": False,
+        "runs": 0,
+        "successful_rows": 0,
+        "writer_start_rows": 0,
+        "foreground_p99_ms": metric_bundle(None),
+        "deadline_misses": metric_bundle(None),
+        "background_throughput_mb_s": metric_bundle(None),
     }
 
 
@@ -224,6 +271,13 @@ def scan_paper_claims(paper_dir: Path) -> dict[str, Any]:
         "exists": True,
         "mentions_ionice": "ionice" in joined,
         "mentions_systemd_io_weight": ("systemd_io_weight" in joined or "IOWeight" in joined),
+        "mentions_blk_throttle": (
+            "blk-throttle" in joined
+            or "IOWriteBandwidthMax" in joined
+            or "write-bandwidth" in joined
+        ),
+        "mentions_io_latency": ("io.latency" in joined or "IODeviceLatencyTargetSec" in joined),
+        "mentions_io_cost": ("io.cost" in joined or "IOCost" in joined),
         "mentions_kernel_qos": "kernel QoS" in joined or "kernel-level" in joined,
         "mentions_repetition_mismatch": (
             ("five-run" in joined or "five retained runs" in joined)
@@ -258,6 +312,9 @@ def latex_row_label(row: dict[str, Any]) -> str:
         "aegis_policy": "AEGIS-Q",
         "kernel_ionice_idle": "Kernel ionice",
         "kernel_systemd_io_weight": "Kernel IOWeight",
+        "kernel_systemd_write_bw": "Kernel blk-thr.",
+        "kernel_systemd_latency": "Kernel io.lat.",
+        "io_cost_unavailable": "Kernel io.cost",
     }
     return labels.get(str(row.get("mode") or row.get("kernel_control")), str(row.get("mode") or row.get("kernel_control")))
 
@@ -276,6 +333,12 @@ def latex_control(row: dict[str, Any]) -> str:
         return "\\texttt{ionice -c 3}"
     if mode == "kernel_systemd_io_weight":
         return "\\texttt{IOWeight=10}"
+    if mode == "kernel_systemd_write_bw":
+        return "\\texttt{IOWriteBandwidthMax}"
+    if mode == "kernel_systemd_latency":
+        return "\\texttt{IODeviceLatencyTargetSec}"
+    if mode == "io_cost_unavailable":
+        return "\\texttt{io.cost}"
     return "-"
 
 
@@ -283,6 +346,8 @@ def latex_scope(row: dict[str, Any]) -> str:
     runs = row.get("runs") or row.get("foreground_p99_ms", {}).get("runs")
     if row.get("row_type") == "hero_mode":
         return f"{runs}-run med."
+    if row.get("row_type") == "environment_blocked":
+        return "unsupported"
     return f"{runs}-run proof"
 
 
@@ -301,10 +366,11 @@ def write_latex_table(report: dict[str, Any], path: Path) -> None:
         "\\centering",
         "\\caption{SQLite p99 under mounted secure-storage pressure.  Hero rows are five-run medians; kernel rows are "
         + kernel_scope
-        + ".}",
-        "\\scriptsize",
-        "\\setlength{\\tabcolsep}{2pt}",
-        "\\begin{tabularx}{\\columnwidth}{P{0.18\\columnwidth}|P{0.22\\columnwidth}|r|r|r|P{0.18\\columnwidth}}",
+        + "; unsupported rows record the observed kernel/user-scope boundary.}",
+        "\\tiny",
+        "\\setlength{\\tabcolsep}{1.2pt}",
+        "\\renewcommand{\\arraystretch}{0.88}",
+        "\\begin{tabularx}{\\columnwidth}{P{0.18\\columnwidth}|P{0.27\\columnwidth}|r|r|r|P{0.17\\columnwidth}}",
         "\\toprule",
         "\\textbf{Row} & \\textbf{Control} & \\textbf{p99} & \\textbf{Miss} & \\textbf{MB/s} & \\textbf{Evidence}\\\\",
         "\\midrule",
@@ -342,6 +408,9 @@ def write_markdown(report: dict[str, Any], path: Path) -> None:
         f"- SQLite p99 uniqueness claim allowed: `{str(report['claim_guard']['sqlite_p99_uniqueness_claim_allowed']).lower()}`",
         f"- Paper mentions ionice: `{str(report['paper_claim_scan']['mentions_ionice']).lower()}`",
         f"- Paper mentions systemd IOWeight: `{str(report['paper_claim_scan']['mentions_systemd_io_weight']).lower()}`",
+        f"- Paper mentions blk-throttle/write bandwidth: `{str(report['paper_claim_scan']['mentions_blk_throttle']).lower()}`",
+        f"- Paper mentions io.latency: `{str(report['paper_claim_scan']['mentions_io_latency']).lower()}`",
+        f"- Paper mentions io.cost boundary: `{str(report['paper_claim_scan']['mentions_io_cost']).lower()}`",
         f"- Paper states repetition mismatch: `{str(report['paper_claim_scan']['mentions_repetition_mismatch']).lower()}`",
         f"- Paper states no-uniqueness boundary: `{str(report['paper_claim_scan']['mentions_no_uniqueness_boundary']).lower()}`",
         f"- Paper SQLite/p99 candidate lines: `{len(report['paper_claim_scan']['sqlite_p99_candidate_lines'])}`",
@@ -366,7 +435,7 @@ def write_markdown(report: dict[str, Any], path: Path) -> None:
         "",
         "- The kernel-control rows currently have retained repetitions shown in the comparison table.",
         "- The repeated hero artifact and kernel baselines may still have different repetition counts and foreground sample counts, so paper text must avoid broad superiority wording.",
-        "- The table includes both kernel controls, but no broad SQLite p99 uniqueness claim is allowed without broader platform and workload coverage.",
+        "- The table includes kernel weight, bandwidth, latency-target, and unsupported cost rows, but no broad SQLite p99 uniqueness claim is allowed without broader platform and workload coverage.",
         "",
     ])
     path.write_text("\n".join(lines), encoding="utf-8")
@@ -378,6 +447,8 @@ def main() -> int:
     ap.add_argument("--fallback-hero", type=Path, default=DEFAULT_FALLBACK_HERO)
     ap.add_argument("--ionice", type=Path, default=DEFAULT_IONICE)
     ap.add_argument("--cgroup", type=Path, default=DEFAULT_CGROUP)
+    ap.add_argument("--write-bw", type=Path, default=DEFAULT_WRITE_BW)
+    ap.add_argument("--latency", type=Path, default=DEFAULT_LATENCY)
     ap.add_argument("--paper-dir", type=Path, default=ROOT / "Paper")
     ap.add_argument("--paper-table", type=Path, default=DEFAULT_PAPER_TABLE)
     ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT)
@@ -387,16 +458,22 @@ def main() -> int:
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
     hero_summary = summarize_hero(hero_path)
-    kernel_rows = [summarize_kernel(args.ionice), summarize_kernel(args.cgroup)]
+    kernel_rows = [
+        summarize_kernel(args.ionice),
+        summarize_kernel(args.cgroup),
+        summarize_kernel(args.write_bw),
+        summarize_kernel(args.latency),
+    ]
+    unavailable_rows = [io_cost_unavailable_row()]
     controls = {str(row.get("kernel_control")) for row in kernel_rows}
-    comparison_rows = hero_summary["rows"] + kernel_rows
+    comparison_rows = hero_summary["rows"] + kernel_rows + unavailable_rows
 
-    two_kernel_baselines_measured = (
+    kernel_baselines_measured = (
         all(row.get("overall_pass") and row.get("verdict") == "measured" for row in kernel_rows)
         and all(control in controls for control in REQUIRED_KERNEL_CONTROLS)
     )
     hero_modes_available = bool(hero_summary["required_modes_present"])
-    b3_code_artifact_ready = two_kernel_baselines_measured and hero_modes_available
+    b3_code_artifact_ready = kernel_baselines_measured and hero_modes_available
 
     report = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
@@ -404,24 +481,29 @@ def main() -> int:
         "overall_pass": b3_code_artifact_ready,
         "b3_code_artifact_ready": b3_code_artifact_ready,
         "parent_b3_gate_closed": False,
-        "two_kernel_baselines_measured": two_kernel_baselines_measured,
+        "two_kernel_baselines_measured": kernel_baselines_measured,
+        "kernel_baselines_measured": kernel_baselines_measured,
         "hero_modes_available": hero_modes_available,
         "paper_compares_both_kernel_baselines": False,
         "source_artifacts": {
             "hero": hero_summary["source"],
             "ionice": rel(args.ionice),
             "systemd_io_weight": rel(args.cgroup),
+            "systemd_write_bw": rel(args.write_bw),
+            "systemd_latency": rel(args.latency),
+            "io_cost": "environment-blocked",
         },
         "hero_summary": hero_summary,
         "kernel_rows": kernel_rows,
+        "unavailable_rows": unavailable_rows,
         "comparison_rows": comparison_rows,
         "aegis_policy_deltas": delta_rows(comparison_rows),
         "paper_claim_scan": {},
         "claim_guard": {
             "sqlite_p99_uniqueness_claim_allowed": False,
             "required_before_claim": [
-                "Paper comparison table includes AEGIS-Q hero modes plus ionice and systemd_io_weight rows.",
-                "Paper text states the current repetition mismatch between five-run hero summaries and one-run kernel-control baselines.",
+                "Paper comparison table includes AEGIS-Q hero modes plus ionice, IOWeight, blk-throttle/write-bandwidth, io.latency, and io.cost boundary rows.",
+                "Paper text states the current repetition mismatch between five-run hero summaries and retained kernel-control baselines.",
                 "Paper explains whether AEGIS-Q wins, loses, or offers different storage-visible control than kernel QoS.",
             ],
             "forbidden_until_closed": [
@@ -444,6 +526,9 @@ def main() -> int:
     paper_compares_both_kernel_baselines = (
         bool(paper_scan["mentions_ionice"])
         and bool(paper_scan["mentions_systemd_io_weight"])
+        and bool(paper_scan["mentions_blk_throttle"])
+        and bool(paper_scan["mentions_io_latency"])
+        and bool(paper_scan["mentions_io_cost"])
         and bool(paper_scan["mentions_kernel_qos"])
         and bool(paper_scan["mentions_repetition_mismatch"])
         and bool(paper_scan["mentions_no_uniqueness_boundary"])
@@ -466,6 +551,7 @@ def main() -> int:
         "overall_pass": report["overall_pass"],
         "parent_b3_gate_closed": report["parent_b3_gate_closed"],
         "two_kernel_baselines_measured": report["two_kernel_baselines_measured"],
+        "kernel_baselines_measured": report["kernel_baselines_measured"],
         "hero_modes_available": report["hero_modes_available"],
         "paper_compares_both_kernel_baselines": report["paper_compares_both_kernel_baselines"],
     }, indent=2))

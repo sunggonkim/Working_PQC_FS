@@ -95,6 +95,26 @@
         "p99_ms": 12.574790109999999,
         "policy_throttle_rows": null,
         "runs": 3
+      },
+      "systemd_latency": {
+        "background_mb_s": 21.65811090797503,
+        "daemon_throttle_rows": null,
+        "deadline_misses": 0.0,
+        "detail": "systemd IODeviceLatencyTargetSec=/ 10ms",
+        "mode": "kernel_systemd_latency",
+        "p99_ms": 9.41990844,
+        "policy_throttle_rows": null,
+        "runs": 3
+      },
+      "systemd_write_bw": {
+        "background_mb_s": 22.816728084344657,
+        "daemon_throttle_rows": null,
+        "deadline_misses": 0.0,
+        "detail": "systemd IOWriteBandwidthMax=/ 3M",
+        "mode": "kernel_systemd_write_bw",
+        "p99_ms": 8.58605402,
+        "policy_throttle_rows": null,
+        "runs": 3
       }
     },
     "overall_pass": true,
@@ -112,28 +132,29 @@
     "forbidden_hits": [
       {
         "guarded": true,
-        "line": 94,
-        "path": "Paper/4_Evaluation.tex",
-        "text": "The app-level result uses SQLite transaction latency because it exercises the mounted file-encryption path, foreground tail latency, and elastic background pressure together.  Table~\\ref{tab:qos_sqlite_recovery} reports five-run hero medians and three-run kernel QoS controls.  AEGIS-Q reports 8.15~ms p99, zero median misses, and 3.02~MB/s background progress; unthrottled storage reports 9.62~ms and 6.98~MB/s.  This is a Pareto point rather than a free throughput improvement: the simple controller reaches 7.54~ms p99 but only 1.50~MB/s background progress.  Kernel controls preserve background throughput but not the tail here: \\texttt{ionice} reports 16.22~ms p99 with six misses, and \\texttt{IOWeight} reports 12.57~ms p99 with seven misses.  This is bounded storage-visible control, not a uniqueness or non-storage QoS claim."
+        "line": 117,
+        "path": "Paper/3_Design.tex",
+        "text": "The mounted interface exposes \\texttt{user.pqc\\_qos\\_class}: latency files are traced but never daemon-slept, elastic files are throttle-eligible, and SQLite sidecars inherit the base-file class.  This is mounted-FUSE throttling, not an external application scheduler.  Throttling can delay an elastic flush, but it cannot skip publication, change generations, or make a GPU record visible earlier.  Figure~\\ref{fig:first_page_qos} therefore reports the frozen full data/journal/checkpoint write path across baseline filesystems, while Section~\\ref{sec:eval_qos} carries the SQLite-tail QoS result."
       },
       {
         "guarded": true,
-        "line": 96,
+        "line": 158,
         "path": "Paper/4_Evaluation.tex",
-        "text": "The sensitivity bundle varies budget, sampling interval, threshold, queue depth, and writer intensity.  The default storage-pressure controller uses 20~ms telemetry sampling, 0.70/0.60 enter/exit thresholds, and a two-sample hold; admission defaults are a 128~KiB minimum GPU byte gate, 1.73~ms minimum producer slack, 100~\\(\\mu\\)s deadline margin, 250~ms telemetry-age limit, and 0.80 queue threshold.  The key-plane workflow additionally requires an envelope-count gate and reports its separate break-even above, so a 4~KiB foreground record is never promoted to GPU merely because admission exists.  Baseline p99 is 6.4~ms; 80~ms sampling and 128~KiB chunks remain at 7.0/7.2~ms, high threshold disables throttling (0 sleeps, 8.8~ms), and two writers is fragile (12.3~ms, one miss).  No-throttle/no-slack fallbacks pass, and hysteresis records 9 transitions and 8 flips rather than per-sample oscillation.  We therefore interpret misclassification cost asymmetrically: a stale or conservative decision loses elastic background progress or ML-KEM speedup, while an aggressive threshold shows up as higher SQLite p99 and is bounded by the CPU/D/J/C foreground path.  This keeps the claim on mounted storage-visible control, not an external application scheduler."
+        "text": "Figure~\\ref{fig:evaluation_summary}(a) and Figure~\\ref{fig:dataplane_negative_control} explain the key placement asymmetry.  The diagnostic placement harness shows that CPU/OpenSSL reaches 1.61~GB/s and the managed-buffer GPU path reaches 0.172~GB/s for 16~MiB input; the data-plane negative-control rows are 20.1--2057$\\times$ slower on the current CUDA path.  Thus the data plane is CPU-first, and the measured key-plane/QoS point is a Pareto point rather than a free throughput improvement."
       }
     ],
     "paper_files": [
       "Paper/10_Discussion_and_Limitations.tex",
       "Paper/1_Introduction.tex",
+      "Paper/3_Design.tex",
       "Paper/4_Evaluation.tex"
     ],
     "required_phrases": {
       "Pareto point rather than a free throughput improvement": true,
-      "The default storage-pressure controller uses 20~ms telemetry sampling": true,
-      "This keeps the claim on mounted storage-visible control, not an external application scheduler": true,
-      "high threshold disables throttling": true,
-      "two writers is fragile": true
+      "Telemetry interval & 20~ms": true,
+      "This is mounted-FUSE throttling, not an external application scheduler": true,
+      "high threshold reaches 8.8~ms": true,
+      "two writers reach 12.3~ms": true
     },
     "unguarded_forbidden_hits": []
   },
@@ -281,6 +302,6 @@
       "code/runtime/pqc_qos.c"
     ]
   },
-  "timestamp_utc": "2026-07-01T12:29:23.732026+00:00",
+  "timestamp_utc": "2026-07-02T23:04:08.468834+00:00",
   "verdict": "X9 is closed: the paper has enough retained evidence to answer the repeated QoS tradeoff review as a scoped Pareto/admission result, provided it keeps external application scheduling and free-throughput language out of claim scope."
 }

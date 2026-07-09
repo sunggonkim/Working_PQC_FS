@@ -11,7 +11,7 @@ The platform is an NVIDIA Jetson AGX Thor Developer Kit with 14 ARM CPU cores, 1
 The benchmark suite has five groups.  First, a frozen fio row measures 4~KiB \texttt{fdatasync} cost against plaintext, gocryptfs, dm-crypt, and AEGIS-Q.  Second, Jetson data-intensive rows write GStreamer frames, FFmpeg/SVT-AV1 output, OpenCV frame archives, MCAP sensor bags, and vector-spill batches.  Third, application-state rows exercise SQLite, \texttt{dbm.dumb}, model-cache, and append-log behavior.  Fourth, placement rows compare AES-GCM and ML-KEM CPU/GPU execution.  Fifth, TensorRT/YOLO co-run rows create physical accelerator pressure while the mounted storage path is active.
 
 \noindent\textbf{Questions and metrics.}
-RQ1 asks how much strict authenticated publication costs relative to the available lowerfs, gocryptfs, and dm-crypt rows.  RQ2 asks when CPU, GPU, and PQC work should be placed on each lane.  RQ3 asks whether the mounted runtime handles Jetson-style data workloads beyond fio.  RQ4 asks which committed states are exposed after remount, tamper, replay, and daemon-cutpoint tests.  RQ5 asks how storage-visible QoS trades foreground tail latency against elastic background progress across SQLite, streaming/logging/vector rows, and physical TensorRT/YOLO co-run pressure.  Each RQ maps to one measurement group: frozen baselines for RQ1, placement microbenchmarks and mounted rekey for RQ2, workload breadth for RQ3, remount/replay oracles for RQ4, and QoS/co-run sensitivity for RQ5.
+RQ1 measures strict publication cost against lowerfs, gocryptfs, and dm-crypt.  RQ2 asks when CPU, GPU, and PQC work should be placed on each lane.  RQ3 checks Jetson-style workloads beyond fio.  RQ4 asks which committed states appear after remount, tamper, replay, and daemon-cutpoint tests.  RQ5 measures storage-visible QoS across SQLite, streaming/logging/vector rows, and physical TensorRT/YOLO pressure.
 
 \noindent\textbf{Durability contract alignment.}
 Frozen baselines are mode-aligned: plaintext is lowerfs \texttt{fsync} with no encryption; gocryptfs is encrypted FUSE files plus lowerfs \texttt{fsync}; dm-crypt is ext4 over encrypted blocks; AEGIS-Q strict is AES-GCM records plus data-before-journal-before-checkpoint publication.  fscrypt is not plotted because the test kernel/root filesystem does not provide a supported row, so the paper does not claim an fscrypt result.  AEGIS-Q epoch/default rows retain the format but are ablations or cleanup measurements, not the frozen baseline.
@@ -21,12 +21,12 @@ The baseline row uses fio with a synchronous 4~KiB random 70/30 read/write profi
 
 \begin{figure}[t]
   \centering
-  \begin{subfigure}[t]{0.48\columnwidth}
+  \begin{subfigure}[t]{0.49\columnwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/fig_eval_summary_keyplane.pdf}
     \caption{Key-plane refresh.}
   \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.48\columnwidth}
+  \begin{subfigure}[t]{0.49\columnwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/fig_eval_summary_qos.pdf}
     \caption{Mounted QoS.}
@@ -42,16 +42,16 @@ The baseline row uses fio with a synchronous 4~KiB random 70/30 read/write profi
 \end{figure}
 
 \noindent\textbf{Headline result.}
-Figure~\ref{fig:evaluation_summary} shows that AEGIS-Q keeps foreground data writes on the CPU, admits only slack-tolerant key-plane batches to the GPU, and uses mounted QoS to lower SQLite tail latency at the cost of elastic background throughput.  In the frozen 4~KiB 70/30 \texttt{psync}/\texttt{fdatasync} row, AEGIS-Q strict mode reaches 18.14~MiB/s and 27~\(\mu\)s p99; gocryptfs reaches 21.71~MiB/s and 61~\(\mu\)s p99; dm-crypt reaches 9.95~MiB/s and 264~\(\mu\)s p99.  Thus the strict path trails gocryptfs by 3.57~MiB/s (16.4\%) in median throughput; that row alone is not the adoption argument.  The adoption argument is end-to-end: the same mounted path also provides data/journal/checkpoint publication, slack-gated ML-KEM maintenance, mounted QoS, and replay/remount checks.  Epoch/default rows are used only as ablations, so the baseline comparison always uses the strict publication path.
+Figure~\ref{fig:evaluation_summary} shows the paper's core tradeoff: AEGIS-Q keeps data writes on CPU, admits only slack-tolerant key-plane batches to GPU, and uses mounted QoS to lower SQLite tail latency by throttling elastic background progress.  In the frozen 4~KiB 70/30 \texttt{psync}/\texttt{fdatasync} row, plaintext reaches 30.24~MiB/s; strict mode reaches 18.14~MiB/s and 27~\(\mu\)s p99, compared with gocryptfs at 21.71~MiB/s and 61~\(\mu\)s and dm-crypt at 9.95~MiB/s and 264~\(\mu\)s.  The strict path therefore trails gocryptfs by 16.4\%, but adds data/journal/checkpoint publication, slack-gated ML-KEM maintenance, mounted QoS, and replay/remount checks in the same path.
 
 \begin{figure}[t]
   \centering
-  \begin{subfigure}[t]{0.48\columnwidth}
+  \begin{subfigure}[t]{0.49\columnwidth}
     \centering
     \includegraphics[width=\linewidth,height=0.78in,keepaspectratio]{Figures/fig_sync_ablation_baselines.pdf}
     \caption{Baseline comparison.}
   \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.48\columnwidth}
+  \begin{subfigure}[t]{0.49\columnwidth}
     \centering
     \includegraphics[width=\linewidth,height=0.78in,keepaspectratio]{Figures/fig_sync_ablation_steps.pdf}
     \caption{Publication-barrier attribution.}
@@ -95,12 +95,12 @@ Figure~\ref{fig:sync_ablation} isolates the cost of making encrypted writes publ
 
 \begin{figure}[t]
   \centering
-  \begin{subfigure}[t]{0.48\columnwidth}
+  \begin{subfigure}[t]{0.49\columnwidth}
     \centering
     \includegraphics[width=\linewidth,height=0.68in,keepaspectratio]{Figures/fig_io_resource_read_ratio.pdf}
     \caption{Read-ratio sweep.}
   \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.48\columnwidth}
+  \begin{subfigure}[t]{0.49\columnwidth}
     \centering
     \includegraphics[width=\linewidth,height=0.68in,keepaspectratio]{Figures/fig_io_resource_writer_scaling.pdf}
     \caption{Writer clients.}
@@ -117,12 +117,12 @@ Figure~\ref{fig:sync_ablation} isolates the cost of making encrypted writes publ
 
 \begin{figure}[t]
   \centering
-  \begin{subfigure}[t]{0.48\columnwidth}
+  \begin{subfigure}[t]{0.49\columnwidth}
     \centering
     \includegraphics[width=\linewidth,height=0.62in,keepaspectratio]{Figures/fig_resource_overhead.pdf}
     \caption{Polling/check overhead.}
   \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.48\columnwidth}
+  \begin{subfigure}[t]{0.49\columnwidth}
     \centering
     \includegraphics[width=\linewidth,height=0.62in,keepaspectratio]{Figures/fig_resource_footprint_breakdown.pdf}
     \caption{Footprint breakdown.}
@@ -139,12 +139,12 @@ Figure~\ref{fig:sync_ablation} isolates the cost of making encrypted writes publ
 
 \begin{figure}[t]
   \centering
-  \begin{subfigure}[t]{0.48\columnwidth}
+  \begin{subfigure}[t]{0.49\columnwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/fig_verified_microbench_aes.pdf}
     \caption{AES-GCM data-plane sweep.}
   \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.48\columnwidth}
+  \begin{subfigure}[t]{0.49\columnwidth}
     \centering
     \includegraphics[width=\linewidth]{Figures/fig_verified_microbench_mlkem.pdf}
     \caption{ML-KEM key-plane batch.}
@@ -164,7 +164,7 @@ Figure~\ref{fig:verified_microbench} makes the placement rule explicit rather th
 The mounted ML-KEM-768 key-plane workflow opens encrypted files and refreshes HMAC-protected envelopes through open-file envelope refresh, modeling batched edge lifecycle events such as group rotation or incident-response rewraps rather than per-block encryption.  The 1,024-file summary in Figure~\ref{fig:evaluation_summary}(a) takes 22.48~ms on CPU, 8.94~ms on the slack-admitted GPU lane, and 22.59~ms under no-slack fallback, a 2.51$\times$ median GPU/CPU speedup only for the eligible maintenance batch.  The phase map shows the decision surface: 128 files remain CPU-favored at 0.84$\times$, while 512, 1,024, and 2,048 files reach 1.68$\times$, 2.51$\times$, and 2.87$\times$; the no-slack line stays near 1.0$\times$ because admission returns CPU.  Thus AEGIS-Q keeps AES-GCM data writes on CPU and admits GPU only for large elastic ML-KEM maintenance with producer slack and fresh telemetry.
 
 \noindent\textbf{Jetson workload breadth.}
-Figure~\ref{fig:publication_cost_detail} extends the comparison beyond fio.  Plaintext, gocryptfs, dm-crypt, and AEGIS-Q run the same GStreamer, FFmpeg/SVT-AV1, OpenCV, MCAP sensor-bag, and vector-spill workloads.  AEGIS-Q reaches 7.43~MiB/s on GStreamer frame ingest, 0.27~MiB/s on compute-bound SVT-AV1, 23.99~MiB/s on the 480-frame OpenCV archive, 80.36~MiB/s on MCAP, and 160.06~MiB/s on vector spill.  Against gocryptfs, those rows are 13.35, 0.27, 39.72, 85.10, and 235.76~MiB/s; against dm-crypt, they are 15.33, 0.27, 9.06, 13.88, and 11.51~MiB/s.  The OpenCV 480-frame p99 is 3.59~ms, versus gocryptfs at 1.24~ms and dm-crypt at 12.13~ms.  This is a mixed adoption envelope, not a universal throughput win: AEGIS-Q is most compelling when the workload also needs authenticated publication, recovery/replay checks, mounted QoS, or elastic key-plane maintenance in the same path.
+Figure~\ref{fig:publication_cost_detail} runs plaintext, gocryptfs, dm-crypt, and AEGIS-Q on GStreamer, FFmpeg/\allowbreak SVT-AV1, OpenCV, MCAP, and vector-spill rows.  AEGIS-Q reaches 7.43, 0.27, 23.99, 80.36, and 160.06~MiB/s; gocryptfs reaches 13.35, 0.27, 39.72, 85.10, and 235.76~MiB/s; dm-crypt reaches 15.33, 0.27, 9.06, 13.88, and 11.51~MiB/s.  This is a mixed adoption envelope, not a universal throughput win: AEGIS-Q is most compelling when authenticated publication, recovery/replay checks, mounted QoS, or elastic key-plane maintenance are needed in the same path.
 
 \noindent\textbf{GPU co-run stress.}
 Figure~\ref{fig:tensorrt_corun_stress} reports the physical TensorRT/YOLO co-run interference row.  YOLOv8 inference-only p99 is 0.92~ms; CPU-pressure co-run remains 0.91~ms; adaptive co-run rises to 2.84~ms; and GPU-pressure co-run reaches 4.95~ms.  The same retained CUPTI bridge drives the mounted-FUSE throttle path and records 5 throttled runtime rows out of 19 with 250~ms total daemon sleep.  These rows quantify accelerator interference seen by the runtime; they are not a foreground AI-QoS restoration claim.
@@ -176,7 +176,7 @@ Figure~\ref{fig:io_resource_matrix}(a) fills the read-heavy gap.  At 50, 70, 90,
 Figure~\ref{fig:io_resource_matrix}(b--c) shows the remaining multi-writer and memory costs.  With 1, 2, and 4 writers, AEGIS-Q reaches 5.98, 7.65, and 13.04~MiB/s, below gocryptfs at 11.79, 15.44, and 30.07~MiB/s.  The bottleneck is not GPU admission; it is per-file publication serialization, FUSE crossings, append-only sidecar/journal traffic, and checkpoint metadata.  At 70/30, AEGIS-Q uses 14.7\% of one core and 118~MiB peak RSS, versus gocryptfs at 17.0\% and 55~MiB.  Per-file worker shards, read-buffer reuse, and checkpoint batching are plausible mitigations only if they preserve the same publication oracle.
 
 \noindent\textbf{Resource and read-contention closeout.}
-Figure~\ref{fig:resource_contention_closeout} isolates the resource/telemetry rows.  On the same 4~KiB 70/30 mounted workload, 20~ms polling reports 17.98~MiB/s and 27.26~\(\mu\)s p99 versus 17.78~MiB/s and 27.01~\(\mu\)s without telemetry; the low-pressure throttle-check path reports 17.90~MiB/s and 27.52~\(\mu\)s.  The footprint row reports 88.98~MiB daemon RSS, 141.98~MiB data sidecar bytes, 5.17~MiB journal sidecar bytes, and zero foreground managed data-plane bytes because mounted AES-GCM stays CPU-first.  After remount validation, 4~KiB random reads reach 184.84~MiB/s and 24.19~\(\mu\)s p99; with a concurrent \texttt{fdatasync} writer, reads stay at 185.72~MiB/s with 29.31~\(\mu\)s p99 while the writer makes 5.89~MiB/s.  These rows are post-remount authenticated-read evidence, not physical power-loss certification.
+Figure~\ref{fig:resource_contention_closeout} isolates telemetry and footprint costs.  On 4~KiB 70/30, 20~ms polling changes throughput/p99 only from 17.78~MiB/s and 27.01~\(\mu\)s to 17.98~MiB/s and 27.26~\(\mu\)s; low-pressure throttle checks report 17.90~MiB/s and 27.52~\(\mu\)s.  The footprint row reports 88.98~MiB daemon RSS, 141.98~MiB data sidecars, 5.17~MiB journal sidecars, and no foreground managed data-plane bytes.  A 512-iteration same-block overwrite stress adds 4,096~B data and 192~B journal per 4~KiB overwrite, with 1.33~ms median and 1.75~ms p99 overwrite+\texttt{fsync}; unlink reclaims all data+journal bytes.  This is linear retained-record growth plus lifetime-boundary reclaim, not online compaction.  After remount, random reads reach 184.84~MiB/s and 24.19~\(\mu\)s p99, or 185.72~MiB/s and 29.31~\(\mu\)s with a concurrent \texttt{fdatasync} writer.
 
 \subsection{Reliability and Recovery}
 \label{sec:eval_workloads}
@@ -184,12 +184,12 @@ Figure~\ref{fig:resource_contention_closeout} isolates the resource/telemetry ro
 
 \begin{figure}[t]
   \centering
-  \begin{subfigure}[t]{0.43\columnwidth}
+  \begin{subfigure}[t]{0.44\columnwidth}
     \centering
     \includegraphics[width=\linewidth,height=0.70in,keepaspectratio]{Figures/fig_detail_recovery_oracle.pdf}
     \caption{Recovery oracle.}
   \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.53\columnwidth}
+  \begin{subfigure}[t]{0.55\columnwidth}
     \centering
     \includegraphics[width=\linewidth,height=0.70in,keepaspectratio]{Figures/fig_detail_qos_sensitivity.pdf}
     \caption{QoS sensitivity.}
@@ -205,23 +205,39 @@ Figure~\ref{fig:resource_contention_closeout} isolates the resource/telemetry ro
 \end{figure}
 
 \noindent\textbf{Recovery oracle.}
-Figure~\ref{fig:recovery_qos_detail}(a) summarizes the recovery tests.  GPU integrity passes leaf/Merkle parity; FUSE self-tests cover journal/checkpoint/anchor units and generation replay; clean remount byte-compares plaintext after \texttt{fsync}; and envelope tamper returns \texttt{EKEYREJECTED}.  The generation fault matrix covers partial update, remount, torn tails, stale snapshots, journal loss, older-generation append, and duplicate-generation replay without silent corruption; X10 adds near-wrap refusal, publish-ticket reservation, and bounded writer stress.
+Figure~\ref{fig:recovery_qos_detail}(a) summarizes the recovery tests.  GPU integrity passes leaf/Merkle parity; FUSE self-tests cover journal/checkpoint/anchor units and generation replay; clean remount byte-compares plaintext after \texttt{fsync}; and envelope tamper returns \texttt{EKEYREJECTED}.  The generation fault matrix covers partial update, remount, torn tails, stale snapshots, journal loss, older-generation append, duplicate-generation replay, near-wrap refusal, publish-ticket reservation, and bounded writer stress without silent corruption.
 
-The POSIX compatibility envelope is narrow but explicit.  Ordinary read/write/\texttt{fsync}, scoped rename, directory \texttt{fsync}, no-open hard links, symlinks, open-fd truncate/fallocate, user xattrs, and bounded writer races pass; shared encrypted-file \texttt{mmap}/\texttt{msync}, arbitrary byte-range transactions, lower-filesystem xattr atomicity, and full crash-time POSIX visibility are outside scope.  The workload suite therefore uses explicit file-publication paths--fio \texttt{fdatasync}, append logs, cache manifests, SQLite file I/O, multimedia outputs, sensor bags, and vector spill batches--rather than a drop-in POSIX claim.
+The POSIX compatibility envelope is narrow but explicit.  Ordinary read/write/\texttt{fsync}, scoped rename, directory \texttt{fsync}, no-open hard links, symlinks, open-fd truncate/fallocate, user xattrs, and bounded writer races pass; shared encrypted-file \texttt{mmap}/\texttt{msync}, arbitrary byte-range transactions, lower-filesystem xattr atomicity, and full crash-time POSIX visibility are outside scope.  The workload suite therefore uses explicit file-publication paths rather than a drop-in POSIX claim.
 
-The daemon campaign kills the binary at data, journal, checkpoint, anchor, \texttt{fsync}, remount, and authenticated-read cut points; the hardware replay matrix checks TPM replay-after-advance behavior.  X1 lower-block \texttt{error} rows for \texttt{.pqcdata} and \texttt{.pqcmeta} recover the previous committed payload before commit and the latest committed payload after \texttt{fsync}.  These rows assume P1--P3 and exercise the selected daemon/lower-block model, not arbitrary xattr semantics, physical power loss, kernel crash, or device-cache certification.
+The daemon campaign kills the binary at data, journal, checkpoint, anchor, \texttt{fsync}, remount, and authenticated-read cut points; the hardware replay matrix checks TPM replay-after-advance behavior.  X1 lower-block \texttt{error} rows recover the previous committed payload before commit and the latest committed payload after \texttt{fsync}.  Table~\ref{tab:lowerfs_matrix} adds lowerfs sanity: ext4 passes data/journal \texttt{fdatasync}, checkpoint/logical-size xattr, and rename+directory-\texttt{fsync}; f2fs and XFS are non-claims on this Jetson kernel.  These rows assume P1--P3 and exercise the selected daemon/lower-block model, not arbitrary xattr semantics, physical power loss, kernel crash, or device-cache certification.
 
 Recovery/replay outcomes connect to realistic file patterns: append-log verifies ordered 16~KiB records after remount, cache-manifest verifies 24 hashed objects after rename and directory \texttt{fsync}, Jetson rows cover multimedia/sensor/vector storage paths, and the multi-writer row exposes queue-depth limits.
 
 \subsection{QoS Sensitivity}
 \label{sec:eval_qos}
 
-The tegrastats/CUPTI runs drive the mounted throttle path used by elastic writes.  The app-level result uses SQLite transaction latency; Figure~\ref{fig:evaluation_summary}(b) reports five-run hero medians and three-run kernel QoS controls: AEGIS-Q reports 8.15~ms p99 with 3.02~MB/s background progress; unthrottled storage reports 9.62~ms and 6.98~MB/s; \texttt{ionice}/\texttt{IOWeight} report 16.22/12.57~ms.  AEGIS-Q improves the foreground tail by throttling elastic storage work without changing the publication path; this is bounded storage-visible control, not scheduler replacement.
+The tegrastats/CUPTI runs drive the mounted throttle path used by elastic writes.  Figure~\ref{fig:evaluation_summary}(b) reports SQLite transaction latency and background progress: AEGIS-Q reaches 8.15~ms p99 and 3.02~MB/s, unthrottled storage reaches 9.62~ms and 6.98~MB/s, and \texttt{ionice}/\texttt{IOWeight} reach 16.22/12.57~ms.  AEGIS-Q improves the foreground tail by throttling elastic storage work without changing the publication path.
 
-Figure~\ref{fig:recovery_qos_detail}(b--c) splits storage-tail control from elastic GPU admission.  More slack admits more key-plane GPU jobs; tight slack falls back to CPU.  The QoS panel varies budget, sampling interval, threshold, queue depth, writer intensity, and hysteresis: baseline p99 is 6.4~ms, slow sampling/chunks stay near 7.0/7.2~ms, high threshold reaches 8.8~ms, and two writers reach 12.3~ms.  Conservative decisions lose elastic progress; aggressive decisions raise SQLite tail latency.
+\input{generated_qos_recovery_table.tex}
+
+\noindent\textbf{Kernel-controller ablation.}
+Table~\ref{tab:qos_sqlite_recovery} reports five-run hero medians and three-run kernel QoS controls.  \texttt{ionice} reports 16.22~ms p99 with six misses, \texttt{IOWeight} reports 12.57~ms p99 with seven misses, \texttt{IOWriteBandwidthMax} reports 8.59~ms p99 with 22.82~MB/s background progress, and \texttt{IODeviceLatencyTargetSec} reports 9.42~ms p99 with 21.66~MB/s.  \texttt{io.cost} was unavailable in this user-scope kernel configuration.  This is bounded storage-visible control, not a uniqueness or non-storage QoS claim: the result does not say kernel QoS is weak in general, only that this mounted publication path benefits from file-class and checkpoint-state visibility that lower controllers do not observe.
+
+Figure~\ref{fig:recovery_qos_detail}(b--c) splits storage-tail control from elastic GPU admission.  More slack admits more key-plane GPU jobs; tight slack falls back to CPU.  The QoS panel varies budget, sampling interval, threshold, queue depth, writer intensity, and hysteresis: baseline p99 is 6.4~ms, slow sampling/chunks stay near 7.0/7.2~ms, high threshold reaches 8.8~ms, and two writers reach 12.3~ms.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{Figures/fig_sqlite_mode_matrix.pdf}
+  \caption{SQLite durability-mode and DB-size breadth on mounted AEGIS-Q.  Bars report five fresh mounted repetitions for single-process \texttt{DELETE}/\texttt{WAL} and \texttt{FULL}/\texttt{NORMAL} settings over small and large preloaded databases.}
+  \Description{Two-panel bar chart. The first panel shows p99 transaction latency for DELETE/FULL, DELETE/NORMAL, WAL/FULL, and WAL/NORMAL with small and large databases. The second panel shows transaction throughput for the same rows.}
+  \label{fig:sqlite_mode_matrix}
+\end{figure}
+
+\noindent\textbf{Database-mode breadth.}
+Figure~\ref{fig:sqlite_mode_matrix} separates database durability breadth from the SQLite QoS hero row.  Across 40 fresh mounted runs, all \texttt{DELETE}/\texttt{WAL} and \texttt{FULL}/\texttt{NORMAL} rows pass \texttt{integrity\_check}.  Median p99 ranges from 10.6/10.4~ms for small/large \texttt{DELETE}/\texttt{FULL} to 4.6/6.0~ms for \texttt{WAL}/\texttt{NORMAL}; median throughput spans 112--486 transactions/s.  These rows use a single SQLite connection and exclusive locking to stay inside the mounted-file envelope, so they strengthen configuration breadth without claiming shared \texttt{mmap}/\texttt{msync} or concurrent-WAL semantics.
 
 \noindent\textbf{GPU-pressure and telemetry sensitivity.}
-Figure~\ref{fig:tensorrt_corun_stress} supplies the physical multi-tenant-style GPU-pressure row: YOLO p99 rises from 0.92~ms inference-only to 4.95~ms under GPU pressure, while the retained CUPTI bridge feeds the same mounted-FUSE throttle path.  Figure~\ref{fig:recovery_qos_detail}(b) and Table~\ref{tab:controller_parameters} bound stale or mis-set telemetry for SQLite: 80~ms sampling stays near 7.0~ms, a high threshold reaches 8.8~ms by failing to throttle early, and two writers reach 12.3~ms.  A spoofed telemetry source can therefore materially degrade foreground QoS as availability/DoS--by over-throttling elastic work or by hiding pressure--but it cannot authorize plaintext exposure, move foreground AES-GCM to GPU, or bypass data/journal/checkpoint publication.
+Figure~\ref{fig:tensorrt_corun_stress} supplies the physical GPU-pressure row: YOLO p99 rises from 0.92~ms inference-only to 4.95~ms under GPU pressure, while CUPTI feeds the mounted-FUSE throttle path.  Figure~\ref{fig:recovery_qos_detail}(b) and Table~\ref{tab:controller_parameters} bound stale or mis-set telemetry: 80~ms sampling stays near 7.0~ms, a high threshold reaches 8.8~ms, and two writers reach 12.3~ms.  A 512-sample admission run matches the policy oracle exactly (469 CPU, 43 GPU, zero FP/FN or reason mismatches).  Spoofed telemetry can degrade QoS as availability/DoS, but cannot expose plaintext, move foreground AES-GCM to GPU, or bypass D/J/C publication.
 
 \begin{table}[t]
 \centering
@@ -247,6 +263,6 @@ QoS hysteresis & 0.70/0.60; hold 2 & 0.90/0.80; hold 1--2 & throttle flips\\
 Table~\ref{tab:controller_parameters} lists the knobs behind the admission and QoS rows; Figure~\ref{fig:recovery_qos_detail} reports the resulting sensitivity outcomes.
 
 \noindent\textbf{Application-level breadth.}
-SQLite is not the only mounted application row.  The evaluation includes SQLite WAL/FULL durability samples, \texttt{dbm.dumb} stale-snapshot replay, a cache-manifest workload that publishes 24 objects in 3.45~ms, and a secure append log with 256 durable 16~KiB records at 4.09~ms p99.  Together with Figure~\ref{fig:publication_cost_detail}'s streaming/sensor/vector rows and Figure~\ref{fig:tensorrt_corun_stress}'s physical co-run row, the QoS result is tied to a broader edge workload suite rather than a single database microbenchmark.
+SQLite is not the only mounted application row: the suite also includes \texttt{dbm.dumb} stale-snapshot replay, a cache manifest publishing 24 objects in 3.45~ms, and an append log with 256 durable 16~KiB records at 4.09~ms p99.  Together with Figure~\ref{fig:publication_cost_detail}'s streaming/sensor/vector rows, Figure~\ref{fig:sqlite_mode_matrix}'s mode matrix, and Figure~\ref{fig:tensorrt_corun_stress}'s co-run row, QoS is tied to targeted edge-workload breadth, not a broad workload suite.
 
 Together, the ablations attribute strict-write cost to authenticated publication barriers, SQLite tail recovery to elastic-write throttling, key-plane speedup to slack-gated GPU maintenance, and replay refusal to the external anchor.

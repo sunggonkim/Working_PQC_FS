@@ -103,6 +103,16 @@ EXPECTED_OBLIGATIONS = {
         "obligation": "recovery oracle, QoS sensitivity, and elastic GPU admission detail",
         "caption_terms": ["Recovery", "QoS", "admission", "GPU"],
     },
+    "fig:sqlite_mode_matrix": {
+        "kind": "RQ5",
+        "obligation": "SQLite durability-mode and DB-size breadth beyond the QoS hero row",
+        "caption_terms": ["SQLite durability-mode", "DB-size", "DELETE", "WAL"],
+    },
+    "tab:lowerfs_matrix": {
+        "kind": "security/RQ4",
+        "obligation": "lower-filesystem boundary for the D/J/C crash model",
+        "caption_terms": ["Lower-filesystem", "D/J/C", "power-loss"],
+    },
 }
 
 PATH_LIST_PATTERNS = [

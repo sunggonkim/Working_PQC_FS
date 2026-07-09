@@ -1,26 +1,26 @@
 {
   "artifact": "review_acceptance_structure_audit",
   "current_structure": {
-    "complete": true,
+    "complete": false,
     "required": {
       "capability_matrix": true,
       "claim_boundaries": true,
-      "competitor_boundary": true,
+      "competitor_boundary": false,
       "contributions_before_scope": true,
-      "energy_thermal_observations": true,
+      "energy_thermal_observations": false,
       "first_page_qos_figure": true,
       "foreground_inference_claim_bounded": true,
       "generation_x10": true,
       "jetson_scope_not_portability": true,
       "kernel_assist_roadmap": true,
-      "lowerfs_contract_not_powerloss": true,
+      "lowerfs_contract_not_powerloss": false,
       "naive_failures": true,
       "pressure_opening": true,
       "qos_pareto": true,
-      "rq_mapping": true,
+      "rq_mapping": false,
       "thesis_sentence": true
     },
-    "score": 16,
+    "score": 12,
     "total": 16
   },
   "previous_paper_patterns": [
@@ -143,7 +143,7 @@
     {
       "current_status": "partly_closed",
       "id": "scoping_heavy",
-      "repeat_risk": "low_repeat_risk_after_crisper_spine",
+      "repeat_risk": "medium_repeat_risk",
       "review_phrase_present": false
     },
     {
@@ -155,7 +155,7 @@
     {
       "current_status": "next",
       "id": "related_work_qos_logging",
-      "repeat_risk": "low_repeat_risk_after_qos_related_work",
+      "repeat_risk": "high_repeat_risk_until_next_cursor",
       "review_phrase_present": false
     },
     {
@@ -179,7 +179,7 @@
     {
       "current_status": "osdi_p0",
       "id": "energy_thermal_missing",
-      "repeat_risk": "low_repeat_risk_after_closeout",
+      "repeat_risk": "high_repeat_risk_for_osdi_until_claim_removed_or_new_evidence",
       "review_phrase_present": false
     },
     {
@@ -191,7 +191,7 @@
     {
       "current_status": "partly_closed",
       "id": "competitor_boundary",
-      "repeat_risk": "low_repeat_risk_after_competitor_boundary",
+      "repeat_risk": "medium_repeat_risk",
       "review_phrase_present": false
     }
   ],
@@ -300,12 +300,15 @@
       "violations": []
     }
   },
-  "timestamp_utc": "2026-07-02T12:33:15.342826+00:00",
+  "timestamp_utc": "2026-07-02T23:31:20.264798+00:00",
   "verdict": {
-    "accept_readiness": "defensible under scoped edge-runtime claims; SOSP/OSDI acceptance is still not guaranteed because breadth, measured fscrypt preference, power-loss, and deployment expectations are venue-dependent, but they are no longer contradictions in the current paper claim",
+    "accept_readiness": "not safe to call OSDI/SOSP-ready; the paper is defensible as a scoped edge-runtime result, but the latest review can still repeat the supported-fscrypt baseline objection until that row is implemented or the venue-level baseline claim is removed",
     "gates_ok": true,
-    "highest_remaining_review_risks": [],
-    "logic_structure_vs_previous_papers": "clear and aligned",
+    "highest_remaining_review_risks": [
+      "related_work_qos_logging",
+      "energy_thermal_missing"
+    ],
+    "logic_structure_vs_previous_papers": "mostly aligned but missing at least one first-page/claim-spine anchor",
     "same_review_exact_repeat": "unlikely for generation robustness, closed-loop foreground non-storage QoS mismatch, ML-KEM break-even, energy/thermal, strict-path hybrid-barrier criticism, unsupported fscrypt-speedup claims, and baseline-deletion criticism; a reviewer may still prefer a measured fscrypt row for OSDI, but it no longer contradicts the scoped paper claim"
   }
 }

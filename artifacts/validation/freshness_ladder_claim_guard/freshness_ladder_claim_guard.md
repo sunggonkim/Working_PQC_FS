@@ -1,6 +1,6 @@
 # Freshness Ladder Claim Guard
 
-- Generated: `2026-06-30T03:54:31Z`
+- Generated: `2026-07-02T22:17:22Z`
 - Overall pass: `true`
 - Unguarded dangerous lines: `0`
 

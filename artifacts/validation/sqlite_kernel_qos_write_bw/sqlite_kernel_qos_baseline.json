@@ -1,0 +1,755 @@
+{
+  "args": {
+    "background_chunk_bytes": 65536,
+    "background_fsync_every": 1,
+    "background_pressure_pattern": "",
+    "background_pressure_util": 0.85,
+    "background_warmup_ms": 100,
+    "background_writers": 1,
+    "cgroup_io_weight": 10,
+    "control": "systemd_write_bw",
+    "controller_warmup_transactions": 2,
+    "daemon_throttle_sleep_us": 30000,
+    "deadline_ms": 10.0,
+    "enter_util": 0.7,
+    "exit_util": 0.6,
+    "harness_throttle_sleep_us": 5000,
+    "hold_samples": 1,
+    "inter_transaction_sleep_ms": 1.0,
+    "ionice_class": "3",
+    "ionice_level": null,
+    "overwrite": true,
+    "post_foreground_drain_ms": 150,
+    "repetitions": 3,
+    "rows_per_txn": 8,
+    "sqlite_payload_bytes": 256,
+    "systemd_latency_target": "/ 10ms",
+    "systemd_write_bandwidth_max": "/ 3M",
+    "telemetry_interval_ms": 20,
+    "telemetry_poll_ms": 10,
+    "telemetry_window": 12,
+    "thermal_interval_ms": 100,
+    "transactions": 24
+  },
+  "artifact": "sqlite_kernel_qos_baseline",
+  "artifacts": {
+    "json": "artifacts/validation/sqlite_kernel_qos_write_bw/sqlite_kernel_qos_baseline.json",
+    "markdown": "artifacts/validation/sqlite_kernel_qos_write_bw/sqlite_kernel_qos_baseline.md",
+    "raw_dir": "artifacts/validation/sqlite_kernel_qos_write_bw",
+    "thermal_log": "artifacts/validation/sqlite_kernel_qos_write_bw/thermal_tegrastats.log"
+  },
+  "kernel_control": {
+    "applied_rows": 3,
+    "control": "systemd_write_bw",
+    "details": [
+      {
+        "control": "systemd_write_bw",
+        "io_weight": 10,
+        "latency_target": null,
+        "systemd_run_returncode": 0,
+        "systemd_run_stderr": "Running as unit: run-raf5f720b952442339506b19ac6e5fb2e.scope; invocation ID: da4d957505e04c638b01ebdb76651f3b",
+        "systemd_run_stdout": "",
+        "systemd_unit_probe": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "run-raf5f720b952442339506b19ac6e5fb2e.scope",
+            "-p",
+            "IOWeight",
+            "-p",
+            "IODeviceWeight",
+            "-p",
+            "IOReadBandwidthMax",
+            "-p",
+            "IOWriteBandwidthMax",
+            "-p",
+            "IODeviceLatencyTargetUSec",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "Slice",
+            "-p",
+            "Delegate"
+          ],
+          "available": true,
+          "properties": {
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-raf5f720b952442339506b19ac6e5fb2e.scope",
+            "Delegate": "no",
+            "IOWeight": "[not set]",
+            "IOWriteBandwidthMax": "/ 3000000",
+            "Slice": "app.slice"
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Slice=app.slice\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/run-raf5f720b952442339506b19ac6e5fb2e.scope\nDelegate=no\nIOWeight=[not set]\nIOWriteBandwidthMax=/ 3000000",
+          "unit": "run-raf5f720b952442339506b19ac6e5fb2e.scope"
+        },
+        "write_bandwidth_max": "/ 3M",
+        "writer_kernel_qos_rows": [
+          {
+            "apply_result": {
+              "enabled": true,
+              "method": "systemd-run --user --scope (systemd_write_bw)",
+              "runtime_cgroup": {
+                "available": true,
+                "cgroup_fs_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-raf5f720b952442339506b19ac6e5fb2e.scope",
+                "cgroup_v2_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-raf5f720b952442339506b19ac6e5fb2e.scope",
+                "io_weight": null,
+                "proc_self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/run-raf5f720b952442339506b19ac6e5fb2e.scope"
+              }
+            },
+            "control": "systemd_write_bw",
+            "io_weight": 10,
+            "latency_target": "",
+            "write_bandwidth_max": "/ 3M"
+          }
+        ],
+        "writer_start_rows": 1
+      },
+      {
+        "control": "systemd_write_bw",
+        "io_weight": 10,
+        "latency_target": null,
+        "systemd_run_returncode": 0,
+        "systemd_run_stderr": "Running as unit: run-r30e6d5095148481fb5677761e91cfc28.scope; invocation ID: 0d80a2bd3ee84a56973a2e57f57b6092",
+        "systemd_run_stdout": "",
+        "systemd_unit_probe": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "run-r30e6d5095148481fb5677761e91cfc28.scope",
+            "-p",
+            "IOWeight",
+            "-p",
+            "IODeviceWeight",
+            "-p",
+            "IOReadBandwidthMax",
+            "-p",
+            "IOWriteBandwidthMax",
+            "-p",
+            "IODeviceLatencyTargetUSec",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "Slice",
+            "-p",
+            "Delegate"
+          ],
+          "available": true,
+          "properties": {
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-r30e6d5095148481fb5677761e91cfc28.scope",
+            "Delegate": "no",
+            "IOWeight": "[not set]",
+            "IOWriteBandwidthMax": "/ 3000000",
+            "Slice": "app.slice"
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Slice=app.slice\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/run-r30e6d5095148481fb5677761e91cfc28.scope\nDelegate=no\nIOWeight=[not set]\nIOWriteBandwidthMax=/ 3000000",
+          "unit": "run-r30e6d5095148481fb5677761e91cfc28.scope"
+        },
+        "write_bandwidth_max": "/ 3M",
+        "writer_kernel_qos_rows": [
+          {
+            "apply_result": {
+              "enabled": true,
+              "method": "systemd-run --user --scope (systemd_write_bw)",
+              "runtime_cgroup": {
+                "available": true,
+                "cgroup_fs_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-r30e6d5095148481fb5677761e91cfc28.scope",
+                "cgroup_v2_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-r30e6d5095148481fb5677761e91cfc28.scope",
+                "io_weight": null,
+                "proc_self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/run-r30e6d5095148481fb5677761e91cfc28.scope"
+              }
+            },
+            "control": "systemd_write_bw",
+            "io_weight": 10,
+            "latency_target": "",
+            "write_bandwidth_max": "/ 3M"
+          }
+        ],
+        "writer_start_rows": 1
+      },
+      {
+        "control": "systemd_write_bw",
+        "io_weight": 10,
+        "latency_target": null,
+        "systemd_run_returncode": 0,
+        "systemd_run_stderr": "Running as unit: run-r4e6158028a6a40bab8b10d7aa45d1a67.scope; invocation ID: fcdb2209928948b09fefd1366a224b9b",
+        "systemd_run_stdout": "",
+        "systemd_unit_probe": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "run-r4e6158028a6a40bab8b10d7aa45d1a67.scope",
+            "-p",
+            "IOWeight",
+            "-p",
+            "IODeviceWeight",
+            "-p",
+            "IOReadBandwidthMax",
+            "-p",
+            "IOWriteBandwidthMax",
+            "-p",
+            "IODeviceLatencyTargetUSec",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "Slice",
+            "-p",
+            "Delegate"
+          ],
+          "available": true,
+          "properties": {
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-r4e6158028a6a40bab8b10d7aa45d1a67.scope",
+            "Delegate": "no",
+            "IOWeight": "[not set]",
+            "IOWriteBandwidthMax": "/ 3000000",
+            "Slice": "app.slice"
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Slice=app.slice\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/run-r4e6158028a6a40bab8b10d7aa45d1a67.scope\nDelegate=no\nIOWeight=[not set]\nIOWriteBandwidthMax=/ 3000000",
+          "unit": "run-r4e6158028a6a40bab8b10d7aa45d1a67.scope"
+        },
+        "write_bandwidth_max": "/ 3M",
+        "writer_kernel_qos_rows": [
+          {
+            "apply_result": {
+              "enabled": true,
+              "method": "systemd-run --user --scope (systemd_write_bw)",
+              "runtime_cgroup": {
+                "available": true,
+                "cgroup_fs_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-r4e6158028a6a40bab8b10d7aa45d1a67.scope",
+                "cgroup_v2_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-r4e6158028a6a40bab8b10d7aa45d1a67.scope",
+                "io_weight": null,
+                "proc_self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/run-r4e6158028a6a40bab8b10d7aa45d1a67.scope"
+              }
+            },
+            "control": "systemd_write_bw",
+            "io_weight": 10,
+            "latency_target": "",
+            "write_bandwidth_max": "/ 3M"
+          }
+        ],
+        "writer_start_rows": 1
+      }
+    ],
+    "failed_rows": 0,
+    "io_weight": 10,
+    "latency_target": null,
+    "missing_rows": 0,
+    "successful_rows": 3,
+    "write_bandwidth_max": "/ 3M",
+    "writer_start_rows": 3
+  },
+  "modes": [
+    {
+      "acceptable": true,
+      "background": {
+        "bytes_written": 11993088,
+        "harness_throttle_sleep_us_total": 0,
+        "harness_throttle_sleeps": 0,
+        "throughput_mb_s": 22.816728084344657,
+        "write_events": 183,
+        "writer_started": true,
+        "writer_stop_rows": [
+          {
+            "bytes_written": 11993088,
+            "chunks_written": 183,
+            "elapsed_ns": 501276956,
+            "event": "writer_stop",
+            "kernel_qos": {
+              "control": "systemd_write_bw",
+              "io_weight": 10,
+              "latency_target": "",
+              "runtime_cgroup": {
+                "available": true,
+                "cgroup_fs_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-raf5f720b952442339506b19ac6e5fb2e.scope",
+                "cgroup_v2_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-raf5f720b952442339506b19ac6e5fb2e.scope",
+                "io_weight": null,
+                "proc_self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/run-raf5f720b952442339506b19ac6e5fb2e.scope"
+              },
+              "write_bandwidth_max": "/ 3M"
+            },
+            "throughput_mb_s": 22.816728084344657,
+            "timestamp_ns": 1783033015631455422,
+            "writer_id": 0
+          }
+        ]
+      },
+      "config": {
+        "background_writer": true,
+        "controller_label": "systemd_write_bandwidth",
+        "daemon_throttle": false,
+        "harness_throttle": false
+      },
+      "error": null,
+      "foreground": {
+        "deadline_misses": 0,
+        "deadline_ms": 10.0,
+        "integrity_check": "ok",
+        "latency_log": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_00/kernel_systemd_write_bw/foreground_sqlite_latency.jsonl",
+        "max_ms": 8.247852,
+        "mean_ms": 6.7838045,
+        "p50_ms": 6.687199,
+        "p95_ms": 7.54532365,
+        "p99_ms": 8.0867669,
+        "row_count": 192,
+        "rows_written": 192,
+        "samples": 24
+      },
+      "kernel_control": {
+        "control": "systemd_write_bw",
+        "io_weight": 10,
+        "latency_target": null,
+        "systemd_run_returncode": 0,
+        "systemd_run_stderr": "Running as unit: run-raf5f720b952442339506b19ac6e5fb2e.scope; invocation ID: da4d957505e04c638b01ebdb76651f3b",
+        "systemd_run_stdout": "",
+        "systemd_unit_probe": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "run-raf5f720b952442339506b19ac6e5fb2e.scope",
+            "-p",
+            "IOWeight",
+            "-p",
+            "IODeviceWeight",
+            "-p",
+            "IOReadBandwidthMax",
+            "-p",
+            "IOWriteBandwidthMax",
+            "-p",
+            "IODeviceLatencyTargetUSec",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "Slice",
+            "-p",
+            "Delegate"
+          ],
+          "available": true,
+          "properties": {
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-raf5f720b952442339506b19ac6e5fb2e.scope",
+            "Delegate": "no",
+            "IOWeight": "[not set]",
+            "IOWriteBandwidthMax": "/ 3000000",
+            "Slice": "app.slice"
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Slice=app.slice\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/run-raf5f720b952442339506b19ac6e5fb2e.scope\nDelegate=no\nIOWeight=[not set]\nIOWriteBandwidthMax=/ 3000000",
+          "unit": "run-raf5f720b952442339506b19ac6e5fb2e.scope"
+        },
+        "write_bandwidth_max": "/ 3M",
+        "writer_kernel_qos_rows": [
+          {
+            "apply_result": {
+              "enabled": true,
+              "method": "systemd-run --user --scope (systemd_write_bw)",
+              "runtime_cgroup": {
+                "available": true,
+                "cgroup_fs_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-raf5f720b952442339506b19ac6e5fb2e.scope",
+                "cgroup_v2_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-raf5f720b952442339506b19ac6e5fb2e.scope",
+                "io_weight": null,
+                "proc_self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/run-raf5f720b952442339506b19ac6e5fb2e.scope"
+              }
+            },
+            "control": "systemd_write_bw",
+            "io_weight": 10,
+            "latency_target": "",
+            "write_bandwidth_max": "/ 3M"
+          }
+        ],
+        "writer_start_rows": 1
+      },
+      "logs": {
+        "background_jsonl": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_00/kernel_systemd_write_bw/background_writer.jsonl",
+        "foreground_jsonl": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_00/kernel_systemd_write_bw/foreground_sqlite_latency.jsonl",
+        "fuse_stderr": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_00/kernel_systemd_write_bw/mount_logs/pqc_fuse.stderr.txt",
+        "fuse_stdout": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_00/kernel_systemd_write_bw/mount_logs/pqc_fuse.stdout.txt",
+        "runtime_fuse_admission_trace": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_00/kernel_systemd_write_bw/runtime_fuse_admission_trace.jsonl",
+        "runtime_fuse_throttle_trace": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_00/kernel_systemd_write_bw/runtime_fuse_throttle_trace.jsonl",
+        "runtime_telemetry": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_00/kernel_systemd_write_bw/runtime_telemetry.txt",
+        "systemd_run_stderr": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_00/kernel_systemd_write_bw/systemd_run.stderr.txt",
+        "systemd_run_stdout": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_00/kernel_systemd_write_bw/systemd_run.stdout.txt"
+      },
+      "mode": "kernel_systemd_write_bw"
+    },
+    {
+      "acceptable": true,
+      "background": {
+        "bytes_written": 11796480,
+        "harness_throttle_sleep_us_total": 0,
+        "harness_throttle_sleeps": 0,
+        "throughput_mb_s": 21.98402916364962,
+        "write_events": 180,
+        "writer_started": true,
+        "writer_stop_rows": [
+          {
+            "bytes_written": 11796480,
+            "chunks_written": 180,
+            "elapsed_ns": 511735129,
+            "event": "writer_stop",
+            "kernel_qos": {
+              "control": "systemd_write_bw",
+              "io_weight": 10,
+              "latency_target": "",
+              "runtime_cgroup": {
+                "available": true,
+                "cgroup_fs_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-r30e6d5095148481fb5677761e91cfc28.scope",
+                "cgroup_v2_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-r30e6d5095148481fb5677761e91cfc28.scope",
+                "io_weight": null,
+                "proc_self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/run-r30e6d5095148481fb5677761e91cfc28.scope"
+              },
+              "write_bandwidth_max": "/ 3M"
+            },
+            "throughput_mb_s": 21.98402916364962,
+            "timestamp_ns": 1783033016467827773,
+            "writer_id": 0
+          }
+        ]
+      },
+      "config": {
+        "background_writer": true,
+        "controller_label": "systemd_write_bandwidth",
+        "daemon_throttle": false,
+        "harness_throttle": false
+      },
+      "error": null,
+      "foreground": {
+        "deadline_misses": 0,
+        "deadline_ms": 10.0,
+        "integrity_check": "ok",
+        "latency_log": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_01/kernel_systemd_write_bw/foreground_sqlite_latency.jsonl",
+        "max_ms": 8.588222,
+        "mean_ms": 7.138688916666666,
+        "p50_ms": 6.997624999999999,
+        "p95_ms": 8.56787255,
+        "p99_ms": 8.58605402,
+        "row_count": 192,
+        "rows_written": 192,
+        "samples": 24
+      },
+      "kernel_control": {
+        "control": "systemd_write_bw",
+        "io_weight": 10,
+        "latency_target": null,
+        "systemd_run_returncode": 0,
+        "systemd_run_stderr": "Running as unit: run-r30e6d5095148481fb5677761e91cfc28.scope; invocation ID: 0d80a2bd3ee84a56973a2e57f57b6092",
+        "systemd_run_stdout": "",
+        "systemd_unit_probe": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "run-r30e6d5095148481fb5677761e91cfc28.scope",
+            "-p",
+            "IOWeight",
+            "-p",
+            "IODeviceWeight",
+            "-p",
+            "IOReadBandwidthMax",
+            "-p",
+            "IOWriteBandwidthMax",
+            "-p",
+            "IODeviceLatencyTargetUSec",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "Slice",
+            "-p",
+            "Delegate"
+          ],
+          "available": true,
+          "properties": {
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-r30e6d5095148481fb5677761e91cfc28.scope",
+            "Delegate": "no",
+            "IOWeight": "[not set]",
+            "IOWriteBandwidthMax": "/ 3000000",
+            "Slice": "app.slice"
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Slice=app.slice\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/run-r30e6d5095148481fb5677761e91cfc28.scope\nDelegate=no\nIOWeight=[not set]\nIOWriteBandwidthMax=/ 3000000",
+          "unit": "run-r30e6d5095148481fb5677761e91cfc28.scope"
+        },
+        "write_bandwidth_max": "/ 3M",
+        "writer_kernel_qos_rows": [
+          {
+            "apply_result": {
+              "enabled": true,
+              "method": "systemd-run --user --scope (systemd_write_bw)",
+              "runtime_cgroup": {
+                "available": true,
+                "cgroup_fs_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-r30e6d5095148481fb5677761e91cfc28.scope",
+                "cgroup_v2_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-r30e6d5095148481fb5677761e91cfc28.scope",
+                "io_weight": null,
+                "proc_self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/run-r30e6d5095148481fb5677761e91cfc28.scope"
+              }
+            },
+            "control": "systemd_write_bw",
+            "io_weight": 10,
+            "latency_target": "",
+            "write_bandwidth_max": "/ 3M"
+          }
+        ],
+        "writer_start_rows": 1
+      },
+      "logs": {
+        "background_jsonl": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_01/kernel_systemd_write_bw/background_writer.jsonl",
+        "foreground_jsonl": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_01/kernel_systemd_write_bw/foreground_sqlite_latency.jsonl",
+        "fuse_stderr": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_01/kernel_systemd_write_bw/mount_logs/pqc_fuse.stderr.txt",
+        "fuse_stdout": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_01/kernel_systemd_write_bw/mount_logs/pqc_fuse.stdout.txt",
+        "runtime_fuse_admission_trace": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_01/kernel_systemd_write_bw/runtime_fuse_admission_trace.jsonl",
+        "runtime_fuse_throttle_trace": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_01/kernel_systemd_write_bw/runtime_fuse_throttle_trace.jsonl",
+        "runtime_telemetry": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_01/kernel_systemd_write_bw/runtime_telemetry.txt",
+        "systemd_run_stderr": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_01/kernel_systemd_write_bw/systemd_run.stderr.txt",
+        "systemd_run_stdout": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_01/kernel_systemd_write_bw/systemd_run.stdout.txt"
+      },
+      "mode": "kernel_systemd_write_bw"
+    },
+    {
+      "acceptable": true,
+      "background": {
+        "bytes_written": 12320768,
+        "harness_throttle_sleep_us_total": 0,
+        "harness_throttle_sleeps": 0,
+        "throughput_mb_s": 23.09489348947641,
+        "write_events": 188,
+        "writer_started": true,
+        "writer_stop_rows": [
+          {
+            "bytes_written": 12320768,
+            "chunks_written": 188,
+            "elapsed_ns": 508770478,
+            "event": "writer_stop",
+            "kernel_qos": {
+              "control": "systemd_write_bw",
+              "io_weight": 10,
+              "latency_target": "",
+              "runtime_cgroup": {
+                "available": true,
+                "cgroup_fs_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-r4e6158028a6a40bab8b10d7aa45d1a67.scope",
+                "cgroup_v2_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-r4e6158028a6a40bab8b10d7aa45d1a67.scope",
+                "io_weight": null,
+                "proc_self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/run-r4e6158028a6a40bab8b10d7aa45d1a67.scope"
+              },
+              "write_bandwidth_max": "/ 3M"
+            },
+            "throughput_mb_s": 23.09489348947641,
+            "timestamp_ns": 1783033017322467412,
+            "writer_id": 0
+          }
+        ]
+      },
+      "config": {
+        "background_writer": true,
+        "controller_label": "systemd_write_bandwidth",
+        "daemon_throttle": false,
+        "harness_throttle": false
+      },
+      "error": null,
+      "foreground": {
+        "deadline_misses": 0,
+        "deadline_ms": 10.0,
+        "integrity_check": "ok",
+        "latency_log": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_02/kernel_systemd_write_bw/foreground_sqlite_latency.jsonl",
+        "max_ms": 9.159213,
+        "mean_ms": 7.06581425,
+        "p50_ms": 6.954962500000001,
+        "p95_ms": 8.48418345,
+        "p99_ms": 9.005095979999998,
+        "row_count": 192,
+        "rows_written": 192,
+        "samples": 24
+      },
+      "kernel_control": {
+        "control": "systemd_write_bw",
+        "io_weight": 10,
+        "latency_target": null,
+        "systemd_run_returncode": 0,
+        "systemd_run_stderr": "Running as unit: run-r4e6158028a6a40bab8b10d7aa45d1a67.scope; invocation ID: fcdb2209928948b09fefd1366a224b9b",
+        "systemd_run_stdout": "",
+        "systemd_unit_probe": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "run-r4e6158028a6a40bab8b10d7aa45d1a67.scope",
+            "-p",
+            "IOWeight",
+            "-p",
+            "IODeviceWeight",
+            "-p",
+            "IOReadBandwidthMax",
+            "-p",
+            "IOWriteBandwidthMax",
+            "-p",
+            "IODeviceLatencyTargetUSec",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "Slice",
+            "-p",
+            "Delegate"
+          ],
+          "available": true,
+          "properties": {
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-r4e6158028a6a40bab8b10d7aa45d1a67.scope",
+            "Delegate": "no",
+            "IOWeight": "[not set]",
+            "IOWriteBandwidthMax": "/ 3000000",
+            "Slice": "app.slice"
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Slice=app.slice\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/run-r4e6158028a6a40bab8b10d7aa45d1a67.scope\nDelegate=no\nIOWeight=[not set]\nIOWriteBandwidthMax=/ 3000000",
+          "unit": "run-r4e6158028a6a40bab8b10d7aa45d1a67.scope"
+        },
+        "write_bandwidth_max": "/ 3M",
+        "writer_kernel_qos_rows": [
+          {
+            "apply_result": {
+              "enabled": true,
+              "method": "systemd-run --user --scope (systemd_write_bw)",
+              "runtime_cgroup": {
+                "available": true,
+                "cgroup_fs_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-r4e6158028a6a40bab8b10d7aa45d1a67.scope",
+                "cgroup_v2_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-r4e6158028a6a40bab8b10d7aa45d1a67.scope",
+                "io_weight": null,
+                "proc_self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/run-r4e6158028a6a40bab8b10d7aa45d1a67.scope"
+              }
+            },
+            "control": "systemd_write_bw",
+            "io_weight": 10,
+            "latency_target": "",
+            "write_bandwidth_max": "/ 3M"
+          }
+        ],
+        "writer_start_rows": 1
+      },
+      "logs": {
+        "background_jsonl": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_02/kernel_systemd_write_bw/background_writer.jsonl",
+        "foreground_jsonl": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_02/kernel_systemd_write_bw/foreground_sqlite_latency.jsonl",
+        "fuse_stderr": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_02/kernel_systemd_write_bw/mount_logs/pqc_fuse.stderr.txt",
+        "fuse_stdout": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_02/kernel_systemd_write_bw/mount_logs/pqc_fuse.stdout.txt",
+        "runtime_fuse_admission_trace": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_02/kernel_systemd_write_bw/runtime_fuse_admission_trace.jsonl",
+        "runtime_fuse_throttle_trace": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_02/kernel_systemd_write_bw/runtime_fuse_throttle_trace.jsonl",
+        "runtime_telemetry": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_02/kernel_systemd_write_bw/runtime_telemetry.txt",
+        "systemd_run_stderr": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_02/kernel_systemd_write_bw/systemd_run.stderr.txt",
+        "systemd_run_stdout": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_02/kernel_systemd_write_bw/systemd_run.stdout.txt"
+      },
+      "mode": "kernel_systemd_write_bw"
+    }
+  ],
+  "non_claims": [
+    "not evidence that AEGIS-Q beats kernel QoS",
+    "not a complete kernel QoS comparison by itself",
+    "not foreground AI/TensorRT QoS recovery evidence"
+  ],
+  "overall_pass": true,
+  "platform": {
+    "cpu_count": 14,
+    "device_model": "NVIDIA Jetson AGX Thor Developer Kit",
+    "fuse_binary": {
+      "exists": true,
+      "path": "build/pqc_fuse",
+      "sha256": "f9f3e39361aa36facd1fbbd0407016ecb4e6d7bcc53afdddac31d571628c6351"
+    },
+    "git_dirty_short": "M Paper/10_Discussion_and_Limitations.tex\n M Paper/1_Introduction.tex\n M Paper/2_Background.tex\n M Paper/3_Design.tex\n M Paper/4_Evaluation.tex\n M Paper/5_Related_Works.tex\n M Paper/7_Implementation_Details.tex\n M Paper/8_Security_Analysis.tex\n M Paper/Figures/fig_first_page_qos.pdf\n M Paper/Figures/fig_sync_ablation.pdf\n M Paper/Figures/fig_sync_ablation_baselines.pdf\n M Paper/Figures/fig_sync_ablation_steps.pdf\n M Paper/generated_qos_recovery_table.tex\n M Paper/main.pdf\n M Paper/main.tex\n M README.md\n M SUBMISSION_CHECKLIST.md\n M artifacts/reports/cross_section_alignment/cross_section_alignment.json\n M artifacts/reports/cross_section_alignment/cross_section_alignment.md\n M artifacts/reports/figure_table_obligations/figure_table_obligations.json\n M artifacts/reports/figure_table_obligations/figure_table_obligations.md\n M artifacts/reports/final_claim_evidence_manifest/final_claim_evidence_manifest.json\n M artifacts/reports/final_claim_evidence_manifest/final_claim_evidence_manifest.md\n M artifacts/reports/related_work_applicability/related_work_applicability.json\n M artifacts/reports/related_work_applicability/related_work_applicability.md\n M artifacts/validation/freshness_ladder_claim_guard/freshness_ladder_claim_guard.json\n M artifacts/validation/freshness_ladder_claim_guard/freshness_ladder_claim_guard.md\n M artifacts/validation/lowerfs_durability_assumptions/lowerfs_durability_assumptions.json\n M artifacts/validation/nonce_generation_fault_verdict/nonce_generation_fault_verdict.json\n M artifacts/validation/nonce_generation_fault_verdict/nonce_generation_fault_verdict.md\n M artifacts/validation/pcr_anchor_decision/pcr_anchor_decision.json\n M artifacts/validation/sqlite_kernel_qos_comparison/sqlite_kernel_qos_comparison.json\n M artifacts/validation/sqlite_kernel_qos_comparison/sqlite_kernel_qos_comparison.md\n M code/crypto/pqc_crypto.c\n M code/experiments/build_figure_table_obligation_audit.py\n M code/experiments/build_freshness_ladder_claim_guard.py\n M code/experiments/build_nonce_generation_fault_verdict.py\n M code/experiments/build_related_work_applicability_audit.py\n M code/experiments/build_sqlite_kernel_qos_comparison.py\n M code/experiments/run_sqlite_kernel_qos_baseline.py\n?? Paper/Figures/fig_sqlite_mode_matrix.pdf\n?? artifacts/validation/lowerfs_semantics_matrix/\n?? artifacts/validation/sqlite_kernel_qos_write_bw/\n?? artifacts/validation/sqlite_mode_matrix/\n?? code/experiments/run_lowerfs_semantics_matrix.py\n?? code/experiments/run_sqlite_mode_matrix.py",
+    "git_head": "bd3dcac62bdf32bac6ca883837033bf16d1eb04e",
+    "kernel": "Linux thor 6.8.12-tegra #1 SMP PREEMPT Tue Dec 30 15:40:41 PST 2025 aarch64 aarch64 aarch64 GNU/Linux",
+    "machine": "aarch64",
+    "nvcc": {
+      "argv": [
+        "nvcc",
+        "--version"
+      ],
+      "available": true,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jul_16_07:31:19_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.48\nBuild cuda_13.0.r13.0/compiler.36260728_0"
+    },
+    "python": "3.12.3",
+    "system": "Linux-6.8.12-tegra-aarch64-with-glibc2.39",
+    "timestamp_utc": "2026-07-02T22:56:57.457919+00:00"
+  },
+  "repetitions": 3,
+  "rows": [
+    {
+      "acceptable": true,
+      "background_bytes_written": 11993088,
+      "background_throughput_mb_s": 22.816728084344657,
+      "deadline_misses": 0,
+      "foreground_p95_ms": 7.54532365,
+      "foreground_p99_ms": 8.0867669,
+      "mode_summary": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_00/kernel_systemd_write_bw/mode_summary.json",
+      "repetition": 0
+    },
+    {
+      "acceptable": true,
+      "background_bytes_written": 11796480,
+      "background_throughput_mb_s": 21.98402916364962,
+      "deadline_misses": 0,
+      "foreground_p95_ms": 8.56787255,
+      "foreground_p99_ms": 8.58605402,
+      "mode_summary": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_01/kernel_systemd_write_bw/mode_summary.json",
+      "repetition": 1
+    },
+    {
+      "acceptable": true,
+      "background_bytes_written": 12320768,
+      "background_throughput_mb_s": 23.09489348947641,
+      "deadline_misses": 0,
+      "foreground_p95_ms": 8.48418345,
+      "foreground_p99_ms": 9.005095979999998,
+      "mode_summary": "artifacts/validation/sqlite_kernel_qos_write_bw/rep_02/kernel_systemd_write_bw/mode_summary.json",
+      "repetition": 2
+    }
+  ],
+  "scope": [
+    "First kernel-control baseline for SQLite foreground p99 under mounted secure-storage pressure.",
+    "Applies the selected Linux kernel control only to the background secure-storage writer.",
+    "Does not close Gate B3 by itself because the parent gate requires at least two kernel-level baselines plus paper text."
+  ],
+  "summary": {
+    "background_throughput_mb_s": {
+      "max": 23.09489348947641,
+      "median": 22.816728084344657,
+      "min": 21.98402916364962,
+      "samples": 3
+    },
+    "deadline_misses": {
+      "max": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "samples": 3
+    },
+    "foreground_p99_ms": {
+      "max": 9.005095979999998,
+      "median": 8.58605402,
+      "min": 8.0867669,
+      "samples": 3
+    }
+  },
+  "thermal_logging": {
+    "available": true,
+    "command": [
+      "tegrastats",
+      "--interval",
+      "100"
+    ],
+    "line_count": 26,
+    "nonempty": true,
+    "path": "artifacts/validation/sqlite_kernel_qos_write_bw/thermal_tegrastats.log",
+    "returncode": -15,
+    "started": true
+  },
+  "timestamp_utc": "2026-07-02T22:56:57.457842+00:00",
+  "verdict": "measured"
+}

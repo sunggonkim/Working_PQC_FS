@@ -1,0 +1,274 @@
+{
+  "artifact": "lowerfs_semantics_matrix",
+  "claim_guard": "Use as practical lower-filesystem compatibility evidence only. Do not claim power-loss certification, kernel-crash ordering, device-cache durability, or full POSIX crash semantics.",
+  "filesystems": [
+    {
+      "claim_scope": "clean unmount/remount syscall-visibility probe; not physical power-loss, kernel-crash, or drive-cache certification",
+      "filesystem": "ext4",
+      "mounted_as": "ext4   rw,relatime",
+      "pass": true,
+      "size_mib": 192,
+      "status": "measured",
+      "steps": [
+        {
+          "name": "losetup",
+          "result": {
+            "argv": [
+              "sudo",
+              "losetup",
+              "--find",
+              "--show",
+              "/tmp/aegisq_lowerfs_matrix_6tztntjm/ext4.img"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "/dev/loop9"
+          }
+        },
+        {
+          "name": "mkfs",
+          "result": {
+            "argv": [
+              "sudo",
+              "mkfs.ext4",
+              "-q",
+              "-F",
+              "/dev/loop9"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": ""
+          }
+        },
+        {
+          "name": "mount",
+          "result": {
+            "argv": [
+              "sudo",
+              "mount",
+              "/dev/loop9",
+              "/tmp/aegisq_lowerfs_matrix_6tztntjm/ext4.mnt"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": ""
+          }
+        },
+        {
+          "name": "chown_mount",
+          "result": {
+            "argv": [
+              "sudo",
+              "chown",
+              "1000:1000",
+              "/tmp/aegisq_lowerfs_matrix_6tztntjm/ext4.mnt"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": ""
+          }
+        },
+        {
+          "name": "findmnt",
+          "result": {
+            "argv": [
+              "findmnt",
+              "-T",
+              "/tmp/aegisq_lowerfs_matrix_6tztntjm/ext4.mnt",
+              "-no",
+              "FSTYPE,OPTIONS"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "ext4   rw,relatime"
+          }
+        },
+        {
+          "name": "umount_after_write",
+          "result": {
+            "argv": [
+              "sudo",
+              "umount",
+              "/tmp/aegisq_lowerfs_matrix_6tztntjm/ext4.mnt"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": ""
+          }
+        },
+        {
+          "name": "remount",
+          "result": {
+            "argv": [
+              "sudo",
+              "mount",
+              "/dev/loop9",
+              "/tmp/aegisq_lowerfs_matrix_6tztntjm/ext4.mnt"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": ""
+          }
+        },
+        {
+          "name": "chown_remount",
+          "result": {
+            "argv": [
+              "sudo",
+              "chown",
+              "1000:1000",
+              "/tmp/aegisq_lowerfs_matrix_6tztntjm/ext4.mnt"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": ""
+          }
+        }
+      ],
+      "verify_after_clean_remount": {
+        "all_visible_after_clean_remount": true,
+        "checkpoint_xattr_visible": true,
+        "data_visible": true,
+        "journal_visible": true,
+        "logical_size_xattr_visible": true,
+        "rename_visible": true
+      },
+      "write_probe": {
+        "expected": {
+          "checkpoint_len": 80,
+          "data_sha256_len": 4096,
+          "journal_len": 96,
+          "logical_size": 4096
+        },
+        "write_phase": {
+          "checkpoint_xattr_set": true,
+          "data_fdatasync": true,
+          "journal_fdatasync": true,
+          "logical_size_xattr_set": true,
+          "marker_fsync": true,
+          "rename_then_directory_fsync": true
+        }
+      }
+    },
+    {
+      "claim_scope": "clean unmount/remount syscall-visibility probe; not physical power-loss, kernel-crash, or drive-cache certification",
+      "filesystem": "f2fs",
+      "pass": null,
+      "size_mib": 256,
+      "status": "kernel_unsupported",
+      "steps": [
+        {
+          "name": "losetup",
+          "result": {
+            "argv": [
+              "sudo",
+              "losetup",
+              "--find",
+              "--show",
+              "/tmp/aegisq_lowerfs_matrix_6tztntjm/f2fs.img"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "/dev/loop9"
+          }
+        },
+        {
+          "name": "mkfs",
+          "result": {
+            "argv": [
+              "sudo",
+              "mkfs.f2fs",
+              "-q",
+              "-f",
+              "/dev/loop9"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": ""
+          }
+        },
+        {
+          "name": "mount",
+          "result": {
+            "argv": [
+              "sudo",
+              "mount",
+              "/dev/loop9",
+              "/tmp/aegisq_lowerfs_matrix_6tztntjm/f2fs.mnt"
+            ],
+            "returncode": 32,
+            "stderr": "mount: /tmp/aegisq_lowerfs_matrix_6tztntjm/f2fs.mnt: unknown filesystem type 'f2fs'.\n       dmesg(1) may have more information after failed mount system call.",
+            "stdout": ""
+          }
+        }
+      ]
+    },
+    {
+      "claim_scope": "clean unmount/remount syscall-visibility probe; not physical power-loss, kernel-crash, or drive-cache certification",
+      "filesystem": "xfs",
+      "pass": null,
+      "size_mib": 512,
+      "status": "kernel_unsupported",
+      "steps": [
+        {
+          "name": "losetup",
+          "result": {
+            "argv": [
+              "sudo",
+              "losetup",
+              "--find",
+              "--show",
+              "/tmp/aegisq_lowerfs_matrix_6tztntjm/xfs.img"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "/dev/loop9"
+          }
+        },
+        {
+          "name": "mkfs",
+          "result": {
+            "argv": [
+              "sudo",
+              "mkfs.xfs",
+              "-f",
+              "-q",
+              "/dev/loop9"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": ""
+          }
+        },
+        {
+          "name": "mount",
+          "result": {
+            "argv": [
+              "sudo",
+              "mount",
+              "/dev/loop9",
+              "/tmp/aegisq_lowerfs_matrix_6tztntjm/xfs.mnt"
+            ],
+            "returncode": 32,
+            "stderr": "mount: /tmp/aegisq_lowerfs_matrix_6tztntjm/xfs.mnt: unknown filesystem type 'xfs'.\n       dmesg(1) may have more information after failed mount system call.",
+            "stdout": ""
+          }
+        }
+      ]
+    }
+  ],
+  "kernel": {
+    "config": {
+      "ext4": "y",
+      "f2fs": "not_set",
+      "xfs": "not_set"
+    },
+    "machine": "aarch64",
+    "release": "6.8.12-tegra"
+  },
+  "matrix_complete": true,
+  "measured_filesystems_pass": true,
+  "overall_pass": true,
+  "scope": "disposable loopback filesystems; data fdatasync, journal fdatasync, checkpoint/logical-size xattrs, rename, directory fsync, and clean unmount/remount visibility",
+  "timestamp_utc": "2026-07-02T22:08:43.253924+00:00"
+}

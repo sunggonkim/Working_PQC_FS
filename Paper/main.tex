@@ -38,18 +38,14 @@
 \setlength{\floatsep}{5pt plus 1pt minus 1pt}
 \setlength{\intextsep}{5pt plus 1pt minus 1pt}
 \setlength{\bibsep}{0pt}
-\renewcommand{\bibfont}{\footnotesize}
+\renewcommand{\bibfont}{\scriptsize}
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
 \DeclareUnicodeCharacter{2713}{\checkmark}
 
 
-\definecolor{pred}{rgb}{0.7843, 0.0039, 0.3137}
 \definecolor{dblue}{rgb}{0.0, 0.0, 1.0}
-\definecolor{sorange}{rgb}{0.91, 0.45, 0.32}
-\newcommand{\skim}[1]{{\color{sorange}{#1}}} %
-\newcommand{\changjong}[1]{{\color{pred}{#1}}}
-    
+
 
 \usetikzlibrary{fit,shapes,arrows,positioning}
 
@@ -64,20 +60,9 @@
 \newcommand{\pmark}{{\color{orange!80!black}$\triangle$}}
 
 \title{AEGIS-Q: A UMA-Aware Secure Edge File-Encryption Runtime}
-\author{Changjong Kim}
-\email{changjong5238@seoultech.ac.kr}
-\affiliation{\institution{Seoul National University of Science and Technology}\city{Seoul}\country{Republic of Korea}}
-\author{Ehan Sohn}
-\email{ehanjsohn@seoultech.ac.kr}
-\affiliation{\institution{Seoul National University of Science and Technology}\city{Seoul}\country{Republic of Korea}}
-\author{Yongseok Son}
-\email{sysganda@cau.ac.kr}
-\affiliation{\institution{Chung-Ang University}\city{Seoul}\country{Republic of Korea}}
-\author{Sunggon Kim}
-\email{sunggonkim@seoultech.ac.kr}
-\affiliation{\institution{Seoul National University of Science and Technology}\city{Seoul}\country{Republic of Korea}}
+\author{Anonymous Author(s)}
 
-\renewcommand\shortauthors{Kim et al.}
+\renewcommand\shortauthors{Anonymous Author(s)}
 \setcopyright{none}
 \acmConference[SOSP 2026]{ACM Symposium on Operating Systems Principles}{2026}{}
 \acmBooktitle{Proceedings of the ACM Symposium on Operating Systems Principles, 2026}
@@ -94,8 +79,8 @@
 \begin{document}
 \begin{abstract}
 % Audit anchors: Jetson AGX Thor Developer Kit; fail-closed external-anchor replay-after-advance checks.
-Edge devices keep camera outputs, local databases, encrypted logs, model caches, and manifests on local storage while analytics share CPU, GPU, DRAM, and storage bandwidth.  Existing encryption layers protect bytes, but they do not jointly observe file publication state, accelerator slack, UMA pressure, and foreground QoS.  AEGIS-Q explores this gap as a UMA-aware secure file-encryption runtime that preserves one durable authenticated format with a CPU-first AES-GCM data plane, an elastic GPU/PQC maintenance lane, storage-visible QoS control, and fail-closed external-anchor replay-after-advance checks.
-The core result is asymmetric placement under edge pressure.  AES-GCM file records remain CPU-first; ML-KEM/cuPQC work uses the GPU only when it is independent, batched, and slack-tolerant; storage-visible QoS throttles elastic writes rather than weakening publication order.  On a \mbox{Jetson AGX Thor Developer Kit}, AEGIS-Q's full data/journal/checkpoint frozen write path reaches 18.14~MiB/s against gocryptfs at 21.71~MiB/s, while the sync ablation quantifies the cost of stronger publication barriers.  Under mounted SQLite pressure, AEGIS-Q reports 8.15~ms p99, zero median misses, and 3.02~MB/s background writes, while unthrottled secure-storage pressure reports 9.62~ms and 6.98~MB/s.  The same mounted path exercises lower-filesystem-scoped remount/tamper checks, generation faults, rekey fallback, selected app-crash timing, and telemetry-to-FUSE throttling.  This is a scoped edge file-encryption runtime result, not deployed-filesystem or peak-throughput superiority.
+Edge devices store camera outputs, local databases, logs, model caches, and manifests while analytics share CPU, GPU, DRAM, and storage bandwidth.  Existing encryption layers protect bytes, but they do not jointly control file publication, accelerator slack, UMA pressure, and foreground QoS.  AEGIS-Q is a kernel-unmodified secure file-encryption runtime that provides a selective encrypted namespace for unmodified applications.  Its one durable authenticated format keeps AES-GCM data writes on a CPU publication path, admits only an elastic GPU/PQC maintenance lane for independent slack-tolerant ML-KEM work, throttles elastic writes with storage-visible telemetry, and checks replay-after-advance with fail-closed replay checks.
+On a \mbox{Jetson AGX Thor Developer Kit}, AEGIS-Q's full data/journal/checkpoint write path reaches 18.14~MiB/s against gocryptfs at 21.71~MiB/s; the sync ablation attributes the gap to publication barriers rather than GPU placement.  Under mounted SQLite pressure, AEGIS-Q reports 8.15~ms p99 with 3.02~MB/s background writes, versus 9.62~ms and 6.98~MB/s for unthrottled secure-storage pressure.  The same mounted path exercises remount/tamper checks, generation faults, rekey fallback, app-crash timing, telemetry-to-FUSE throttling, sidecar growth/reclaim, and deterministic admission.  The result is a scoped edge file-encryption runtime, not peak-throughput filesystem superiority.
 \end{abstract}
 
 \keywords{Post-Quantum Cryptography, Edge Computing, Secure Storage, Unified Memory, TPM, FUSE}

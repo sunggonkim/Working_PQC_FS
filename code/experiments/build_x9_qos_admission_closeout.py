@@ -31,6 +31,7 @@ ADMISSION_SOURCE = ROOT / "code" / "runtime" / "pqc_admission.c"
 QOS_SOURCE = ROOT / "code" / "runtime" / "pqc_qos.c"
 EVAL_TEX = ROOT / "Paper" / "4_Evaluation.tex"
 INTRO_TEX = ROOT / "Paper" / "1_Introduction.tex"
+DESIGN_TEX = ROOT / "Paper" / "3_Design.tex"
 DISCUSSION_TEX = ROOT / "Paper" / "10_Discussion_and_Limitations.tex"
 CHECKLIST = ROOT / "SUBMISSION_CHECKLIST.md"
 
@@ -43,6 +44,8 @@ REQUIRED_HERO_MODES = [
 REQUIRED_KERNEL_CONTROLS = [
     "ionice",
     "systemd_io_weight",
+    "systemd_write_bw",
+    "systemd_latency",
 ]
 REQUIRED_SENSITIVITY_CASES = [
     "baseline",
@@ -56,10 +59,10 @@ REQUIRED_SENSITIVITY_CASES = [
 ]
 REQUIRED_PAPER_PHRASES = [
     "Pareto point rather than a free throughput improvement",
-    "The default storage-pressure controller uses 20~ms telemetry sampling",
-    "high threshold disables throttling",
-    "two writers is fragile",
-    "This keeps the claim on mounted storage-visible control, not an external application scheduler",
+    "Telemetry interval & 20~ms",
+    "high threshold reaches 8.8~ms",
+    "two writers reach 12.3~ms",
+    "This is mounted-FUSE throttling, not an external application scheduler",
 ]
 FORBIDDEN_UNGUARDED = [
     re.compile(r"application-wide QoS win", re.I),
@@ -281,7 +284,7 @@ def admission_guard() -> dict[str, Any]:
 
 
 def paper_guard() -> dict[str, Any]:
-    files = [INTRO_TEX, EVAL_TEX, DISCUSSION_TEX]
+    files = [INTRO_TEX, DESIGN_TEX, EVAL_TEX, DISCUSSION_TEX]
     text_by_file = {rel(path): read_text(path) for path in files if path.exists()}
     combined = "\n".join(text_by_file.values())
     required = {phrase: phrase in combined for phrase in REQUIRED_PAPER_PHRASES}

@@ -4,7 +4,8 @@
 This is the first Gate B3 baseline runner.  It keeps the SQLite foreground and
 secure-storage background writer shape from ``run_qos_sqlite_hero_bundle.py``,
 but replaces the AEGIS-Q/harness controller with a standard Linux control:
-``ionice`` applied only to the background writer process.
+``ionice`` applied only to the background writer process, or a systemd cgroup
+I/O controller applied only to the background writer scope.
 """
 
 from __future__ import annotations
@@ -122,6 +123,14 @@ def systemctl_user_show(unit: str | None) -> dict[str, Any]:
         "-p",
         "IOWeight",
         "-p",
+        "IODeviceWeight",
+        "-p",
+        "IOReadBandwidthMax",
+        "-p",
+        "IOWriteBandwidthMax",
+        "-p",
+        "IODeviceLatencyTargetUSec",
+        "-p",
         "ControlGroup",
         "-p",
         "Slice",
@@ -160,7 +169,10 @@ def systemd_worker_main(argv: list[str]) -> int:
     parser.add_argument("--log-path", type=Path, required=True)
     parser.add_argument("--chunk-bytes", type=int, required=True)
     parser.add_argument("--fsync-every", type=int, required=True)
+    parser.add_argument("--control", required=True)
     parser.add_argument("--io-weight", type=int, required=True)
+    parser.add_argument("--write-bandwidth-max", default="")
+    parser.add_argument("--latency-target", default="")
     args = parser.parse_args(argv)
 
     path = args.mount_dir / f"background_{args.writer_id}.bin"
@@ -180,11 +192,13 @@ def systemd_worker_main(argv: list[str]) -> int:
             "chunk_bytes": args.chunk_bytes,
             "fsync_every": args.fsync_every,
             "kernel_qos": {
-                "control": "systemd_io_weight",
+                "control": args.control,
                 "io_weight": args.io_weight,
+                "write_bandwidth_max": args.write_bandwidth_max,
+                "latency_target": args.latency_target,
                 "apply_result": {
                     "enabled": True,
-                    "method": "systemd-run --user --scope -p IOWeight",
+                    "method": f"systemd-run --user --scope ({args.control})",
                     "runtime_cgroup": read_current_cgroup(),
                 },
             },
@@ -220,8 +234,10 @@ def systemd_worker_main(argv: list[str]) -> int:
             "elapsed_ns": elapsed_ns,
             "throughput_mb_s": bytes_written / (1024.0 * 1024.0) / (elapsed_ns / 1_000_000_000.0),
             "kernel_qos": {
-                "control": "systemd_io_weight",
+                "control": args.control,
                 "io_weight": args.io_weight,
+                "write_bandwidth_max": args.write_bandwidth_max,
+                "latency_target": args.latency_target,
                 "runtime_cgroup": read_current_cgroup(),
             },
         })
@@ -309,6 +325,9 @@ def blocked_report(args: argparse.Namespace, reasons: list[str]) -> dict[str, An
             "class": args.ionice_class,
             "level": args.ionice_level,
             "systemd_run_available": shutil.which("systemd-run") is not None,
+            "io_weight": args.cgroup_io_weight,
+            "write_bandwidth_max": args.systemd_write_bandwidth_max,
+            "latency_target": args.systemd_latency_target,
         },
         "platform": hero.platform_manifest(),
         "rows": [],
@@ -320,12 +339,38 @@ def blocked_report(args: argparse.Namespace, reasons: list[str]) -> dict[str, An
     }
 
 
-def run_systemd_io_weight_repetition(
+def systemd_mode_name(control: str) -> str:
+    return {
+        "systemd_io_weight": "kernel_systemd_io_weight",
+        "systemd_write_bw": "kernel_systemd_write_bw",
+        "systemd_latency": "kernel_systemd_latency",
+    }[control]
+
+
+def systemd_controller_label(control: str) -> str:
+    return {
+        "systemd_io_weight": "systemd_io_weight",
+        "systemd_write_bw": "systemd_write_bandwidth",
+        "systemd_latency": "systemd_io_latency",
+    }[control]
+
+
+def systemd_property_args(args: argparse.Namespace) -> list[str]:
+    if args.control == "systemd_io_weight":
+        return ["-p", f"IOWeight={args.cgroup_io_weight}"]
+    if args.control == "systemd_write_bw":
+        return ["-p", f"IOWriteBandwidthMax={args.systemd_write_bandwidth_max}"]
+    if args.control == "systemd_latency":
+        return ["-p", f"IODeviceLatencyTargetSec={args.systemd_latency_target}"]
+    raise ValueError(f"unsupported systemd control {args.control}")
+
+
+def run_systemd_control_repetition(
     out_dir: Path,
     args: argparse.Namespace,
     hero_args: SimpleNamespace,
 ) -> dict[str, Any]:
-    mode_name = "kernel_systemd_io_weight"
+    mode_name = systemd_mode_name(args.control)
     mode_dir = out_dir / mode_name
     if mode_dir.exists():
         shutil.rmtree(mode_dir)
@@ -355,7 +400,7 @@ def run_systemd_io_weight_repetition(
         background_writer=True,
         daemon_throttle=False,
         harness_throttle=False,
-        controller_label="systemd_io_weight",
+        controller_label=systemd_controller_label(args.control),
     )
     fuse: hero.FuseHandle | None = None
     proc: subprocess.Popen[str] | None = None
@@ -368,7 +413,6 @@ def run_systemd_io_weight_repetition(
             mount_dir,
             mode_dir,
             telemetry_file,
-            admission_trace,
             throttle_trace,
             config,
             hero_args,
@@ -377,8 +421,7 @@ def run_systemd_io_weight_repetition(
             "systemd-run",
             "--user",
             "--scope",
-            "-p",
-            f"IOWeight={args.cgroup_io_weight}",
+            *systemd_property_args(args),
             sys.executable,
             str(Path(__file__).resolve()),
             "--worker-background-writer",
@@ -394,8 +437,14 @@ def run_systemd_io_weight_repetition(
             str(args.background_chunk_bytes),
             "--fsync-every",
             str(args.background_fsync_every),
+            "--control",
+            args.control,
             "--io-weight",
             str(args.cgroup_io_weight),
+            "--write-bandwidth-max",
+            str(args.systemd_write_bandwidth_max if args.control == "systemd_write_bw" else ""),
+            "--latency-target",
+            str(args.systemd_latency_target if args.control == "systemd_latency" else ""),
         ]
         with systemd_stdout.open("w", encoding="utf-8") as stdout, \
                 systemd_stderr.open("w", encoding="utf-8") as stderr:
@@ -487,13 +536,15 @@ def run_systemd_io_weight_repetition(
             "background_writer": True,
             "daemon_throttle": False,
             "harness_throttle": False,
-            "controller_label": "systemd_io_weight",
+            "controller_label": systemd_controller_label(args.control),
         },
         "foreground": foreground,
         "background": background,
         "kernel_control": {
-            "control": "systemd_io_weight",
+            "control": args.control,
             "io_weight": args.cgroup_io_weight,
+            "write_bandwidth_max": args.systemd_write_bandwidth_max if args.control == "systemd_write_bw" else None,
+            "latency_target": args.systemd_latency_target if args.control == "systemd_latency" else None,
             "writer_start_rows": len(start_rows),
             "systemd_run_returncode": proc.returncode if proc is not None else None,
             "systemd_run_stdout": systemd_stdout_text.strip(),
@@ -527,7 +578,11 @@ def main() -> int:
         raise SystemExit(systemd_worker_main(sys.argv[2:]))
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--control", choices=["ionice", "systemd_io_weight"], default="ionice")
+    parser.add_argument(
+        "--control",
+        choices=["ionice", "systemd_io_weight", "systemd_write_bw", "systemd_latency"],
+        default="ionice",
+    )
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--repetitions", type=int, default=1)
     parser.add_argument("--thermal-interval-ms", type=int, default=100)
@@ -555,6 +610,8 @@ def main() -> int:
     parser.add_argument("--ionice-class", default="3")
     parser.add_argument("--ionice-level", type=int, default=None)
     parser.add_argument("--cgroup-io-weight", type=int, default=10)
+    parser.add_argument("--systemd-write-bandwidth-max", default="/ 3M")
+    parser.add_argument("--systemd-latency-target", default="/ 10ms")
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
 
@@ -572,7 +629,7 @@ def main() -> int:
     blocking_reasons: list[str] = []
     if args.control == "ionice" and shutil.which("ionice") is None:
         blocking_reasons.append("ionice_missing")
-    if args.control == "systemd_io_weight" and shutil.which("systemd-run") is None:
+    if args.control.startswith("systemd_") and shutil.which("systemd-run") is None:
         blocking_reasons.append("systemd_run_missing")
     if not hero.FUSE_BIN.exists():
         blocking_reasons.append("pqc_fuse_missing")
@@ -607,7 +664,7 @@ def main() -> int:
                 modes.append(hero.run_mode(config, args.out_dir / f"rep_{index:02d}", hero_args))
             else:
                 modes.append(
-                    run_systemd_io_weight_repetition(
+                    run_systemd_control_repetition(
                         args.out_dir / f"rep_{index:02d}",
                         args,
                         hero_args,
@@ -645,8 +702,10 @@ def main() -> int:
             and int((mode.get("kernel_control") or {}).get("writer_start_rows", 0)) > 0
         )
         kernel_control = {
-            "control": "systemd_io_weight",
+            "control": args.control,
             "io_weight": args.cgroup_io_weight,
+            "write_bandwidth_max": args.systemd_write_bandwidth_max if args.control == "systemd_write_bw" else None,
+            "latency_target": args.systemd_latency_target if args.control == "systemd_latency" else None,
             "writer_start_rows": start_rows,
             "applied_rows": start_rows,
             "successful_rows": success_rows,

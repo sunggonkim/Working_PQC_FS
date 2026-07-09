@@ -1,9 +1,9 @@
 # Final Claim-to-Evidence Manifest
 
-- Generated: `2026-07-02T12:30:00Z`
+- Generated: `2026-07-02T23:58:29Z`
 - Overall pass: `True`
-- Paper pages: `14`
-- Numeric claim candidates: `20`
+- Paper pages: `13`
+- Numeric claim candidates: `16`
 - Abstract/conclusion/security/recovery claims: `20`
 - Uncovered numeric candidates: `0`
 - Uncovered cross claims: `0`

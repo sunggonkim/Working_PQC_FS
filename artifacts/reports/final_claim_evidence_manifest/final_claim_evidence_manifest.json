@@ -18,11 +18,13 @@
     {
       "categories": [
         "claim-spine",
+        "numeric-performance",
         "security-recovery-claim",
         "workload-boundary"
       ],
       "claim_ids": [
         "edge_runtime_claim_spine",
+        "primitive_and_keyplane_placement",
         "tpm_freshness_boundary",
         "foreground_inference_claim_boundary"
       ],
@@ -30,7 +32,7 @@
       "line": 3,
       "path": "Paper/main.tex",
       "section": "abstract",
-      "text": "Edge devices keep camera outputs, local databases, encrypted logs, model caches, and manifests on local storage while analytics share CPU, GPU, DRAM, and storage bandwidth. Existing encryption layers protect bytes, but they do not jointly observe file publication state, accelerator slack, UMA pressure, and foreground QoS. AEGIS-Q explores this gap as a UMA-aware secure file-encryption runtime that preserves one durable authenticated format with a CPU-first AES-GCM data plane, an elastic GPU/PQC maintenance lane, storage-visible QoS control, and fail-closed external-anchor replay-after-advance checks."
+      "text": "Edge devices store camera outputs, local databases, logs, model caches, and manifests while analytics share CPU, GPU, DRAM, and storage bandwidth. Existing encryption layers protect bytes, but they do not jointly control file publication, accelerator slack, UMA pressure, and foreground QoS. AEGIS-Q is a kernel-unmodified secure file-encryption runtime that provides a selective encrypted namespace for unmodified applications. Its one durable authenticated format keeps AES-GCM data writes on a CPU publication path, admits only an elastic GPU/PQC maintenance lane for independent slack-tolerant ML-KEM work, throttles elastic writes with storage-visible telemetry, and checks replay-after-advance with fail-closed replay checks."
     },
     {
       "categories": [
@@ -41,7 +43,6 @@
       "claim_ids": [
         "sqlite_hero_repeated_medians",
         "frozen_filesystem_contract_rows",
-        "primitive_and_keyplane_placement",
         "platform_and_resource_context",
         "claim_firewalls"
       ],
@@ -49,7 +50,7 @@
       "line": 4,
       "path": "Paper/main.tex",
       "section": "abstract",
-      "text": "The core result is asymmetric placement under edge pressure. AES-GCM file records remain CPU-first; ML-KEM/cuPQC work uses the GPU only when it is independent, batched, and slack-tolerant; storage-visible QoS throttles elastic writes rather than weakening publication order. On a \\mbox{Jetson AGX Thor Developer Kit}, AEGIS-Q's full data/journal/checkpoint frozen write path reaches 18.14~MiB/s against gocryptfs at 21.71~MiB/s, while the sync ablation quantifies the cost of stronger publication barriers. Under mounted SQLite pressure, AEGIS-Q reports 8.15~ms p99, zero median misses, and 3.02~MB/s background writes, while unthrottled secure-storage pressure reports 9.62~ms and 6.98~MB/s. The same mounted path exercises lower-filesystem-scoped remount/tamper checks, generation faults, rekey fallback, selected app-crash timing, and telemetry-to-FUSE throttling. This is a scoped edge file-encryption runtime result, not deployed-filesystem or peak-throughput superiority."
+      "text": "On a \\mbox{Jetson AGX Thor Developer Kit}, AEGIS-Q's full data/journal/checkpoint write path reaches 18.14~MiB/s against gocryptfs at 21.71~MiB/s; the sync ablation attributes the gap to publication barriers rather than GPU placement. Under mounted SQLite pressure, AEGIS-Q reports 8.15~ms p99 with 3.02~MB/s background writes, versus 9.62~ms and 6.98~MB/s for unthrottled secure-storage pressure. The same mounted path exercises remount/tamper checks, generation faults, rekey fallback, app-crash timing, telemetry-to-FUSE throttling, sidecar growth/reclaim, and deterministic admission. The result is a scoped edge file-encryption runtime, not peak-throughput filesystem superiority."
     },
     {
       "categories": [
@@ -69,17 +70,19 @@
     {
       "categories": [
         "correctness-boundary",
+        "security-boundary",
         "security-recovery-claim"
       ],
       "claim_ids": [
         "tpm_freshness_boundary",
-        "posix_scope_boundary"
+        "posix_scope_boundary",
+        "integrity_and_sidechannel_boundary"
       ],
       "covered": true,
       "line": 7,
       "path": "Paper/8_Security_Analysis.tex",
       "section": "security",
-      "text": "AEGIS-Q considers an attacker who can read, copy, modify, and replay the backing directory but cannot obtain the mount credential or compromise the running kernel, FUSE daemon, CUDA driver, or cryptographic libraries. Under that scope, AES-GCM protects the confidentiality and authenticity of published block records, while the HMAC-protected key envelope and checkpoint detect unauthenticated metadata changes. The adversary can still deny service, delete records, replay a complete file-backed snapshot, or exploit vulnerabilities outside the FUSE process. We make no claim against a privileged local attacker that can read process memory, substitute the CUDA driver, alter the mount executable, or use GPU microarchitectural side channels."
+      "text": "AEGIS-Q considers an attacker who can read, copy, modify, and replay the backing directory but cannot obtain the mount credential or compromise the kernel, FUSE daemon, CUDA driver, or cryptographic libraries. AES-GCM protects published block records, while the HMAC-protected envelope and checkpoint detect unauthenticated metadata changes. The adversary can still deny service, delete records, replay a complete file-backed snapshot, or exploit vulnerabilities outside the FUSE process. Privileged local attacks, driver substitution, executable replacement, and GPU side channels are outside scope."
     },
     {
       "categories": [
@@ -92,25 +95,24 @@
       "line": 11,
       "path": "Paper/8_Security_Analysis.tex",
       "section": "security",
-      "text": "Telemetry is not a trusted security input. A noisy, stale, spoofed, or multi-tenant-contended telemetry source can make AEGIS-Q over-throttle elastic writes, defer GPU maintenance, or fall back to CPU, so denial of service and lost background progress remain possible. It cannot authorize plaintext exposure, move foreground AES-GCM writes to the GPU, bypass data/journal/checkpoint publication, or suppress AEAD/HMAC verification. The evaluation quantifies sampling, threshold, hysteresis, writer-pressure, and physical TensorRT/YOLO co-run sensitivity; it does not prove telemetry authentication, GPU isolation, or adversarial multi-tenant scheduling robustness."
+      "text": "Telemetry is not a trusted security input. Noisy, stale, spoofed, or contended telemetry can over-throttle elastic writes, defer GPU maintenance, or force CPU fallback, so denial of service and lost background progress remain possible. It cannot authorize plaintext exposure, move foreground AES-GCM to GPU, bypass data/journal/checkpoint publication, or suppress AEAD/HMAC verification. The evaluation measures sampling, threshold, hysteresis, writer-pressure, and TensorRT/YOLO co-run sensitivity; it does not prove telemetry authentication, GPU isolation, or adversarial scheduling robustness."
     },
     {
       "categories": [
         "correctness-boundary",
-        "security-boundary",
         "security-recovery-claim"
       ],
       "claim_ids": [
+        "generation_and_tamper_safety",
         "tpm_freshness_boundary",
         "crash_and_recovery_boundary",
-        "posix_scope_boundary",
-        "integrity_and_sidechannel_boundary"
+        "posix_scope_boundary"
       ],
       "covered": true,
       "line": 13,
       "path": "Paper/8_Security_Analysis.tex",
       "section": "security",
-      "text": "The accepted state is a validated DEK envelope, complete journal mapping, and referenced ciphertext records. Tag failures reject reads; malformed envelopes/checkpoints reject opens. AES-GCM covers backing-store reads under the mount credential; AEAD/HMAC detects tamper but not denial of service; whole-directory replay fails closed only after a TPM anchor advances; recovery evidence covers selected data/journal/checkpoint and daemon/app cut points. This is not a formal crash proof or physical power-loss certificate; xattr atomicity and directory durability remain lower-filesystem duties."
+      "text": "The accepted state is a validated DEK envelope, complete journal mapping, and referenced ciphertext. GCM nonce uniqueness is a generation-high-water invariant under one per-file DEK: the 96-bit nonce is \\(\\mathrm{LE32}(\\texttt{AQG1})\\) followed by \\(\\mathrm{LE64}(\\mathit{generation})\\), and AAD binds file identifier, logical block, generation, and length. The fault matrix reports no duplicate nonce pair; reserved-but-unpublished generations raise the recovered high-water mark and are skipped before the next write. Tag failures reject reads, malformed envelopes/checkpoints reject opens, and whole-directory replay fails closed only after a TPM anchor advances. Recovery evidence covers selected data/journal/checkpoint and daemon/app cut points, not a formal crash proof or physical power-loss certificate."
     },
     {
       "categories": [
@@ -122,25 +124,42 @@
         "posix_scope_boundary"
       ],
       "covered": true,
-      "line": 20,
+      "line": 37,
       "path": "Paper/8_Security_Analysis.tex",
       "section": "security",
-      "text": "The source tree contains two anchor modes, neither a complete rollback-resistance lifecycle. The file mode is only an integrity witness; copying the directory copies the witness. The crash/replay run therefore reports four of four file-backed snapshot restores as \\emph{rollback visible}, not as successful protection."
+      "text": "AEGIS-Q implements two anchor modes, and the evaluation assigns them different roles rather than treating either one as a complete rollback-resistance lifecycle. The file-backed anchor produces the deliberately negative result: restoring the backing directory also restores the witness, so the crash/replay run reports four of four stale snapshots as \\emph{rollback visible}. That row is useful because it shows that an on-disk witness alone is not an external freshness source."
     },
     {
       "categories": [
+        "correctness-boundary",
+        "security-recovery-claim"
+      ],
+      "claim_ids": [
+        "tpm_freshness_boundary",
+        "posix_scope_boundary"
+      ],
+      "covered": true,
+      "line": 39,
+      "path": "Paper/8_Security_Analysis.tex",
+      "section": "security",
+      "text": "The hardware mode moves only the committed-prefix witness outside the backing directory. It stores an authenticated prefix record in an owner-authorized TPM NV index created outside the daemon. The evaluated claim is replay-after-advance evidence, not full rollback resistance: remount fails closed when the TPM sequence is ahead of reconstructed local state, while a TPM anchor behind local state is only a lagging witness. Missing index, authorization failure, TPM I/O failure, digest mismatch, or TPM-ahead state fail closed. Local checkpoint commit can precede anchor advance; a later TPM I/O failure can return \\texttt{EIO}; staging plus matching-clear logic make retries idempotent without becoming a lowerfs+TPM two-phase commit."
+    },
+    {
+      "categories": [
+        "correctness-boundary",
         "negative-claim",
         "security-recovery-claim"
       ],
       "claim_ids": [
         "tpm_freshness_boundary",
+        "posix_scope_boundary",
         "claim_firewalls"
       ],
       "covered": true,
-      "line": 22,
+      "line": 41,
       "path": "Paper/8_Security_Analysis.tex",
       "section": "security",
-      "text": "The hardware mode stores an authenticated prefix record in an owner-authorized TPM NV index; administrators create and rotate the index outside the daemon. PCR binding is a transient probe, so software or PCR changes require reprovisioning. Missing index, authorization failure, TPM I/O failure, digest mismatch, or a TPM sequence ahead of local state fail closed; a TPM anchor behind local state is a lagging witness. The evaluated claim is replay-after-advance fail-closed behavior, including SQLite same-store replay; it does not claim persistent PCR binding or define NV rollover, backup, migration, and recovery policy."
+      "text": "PCR evidence is scoped even more narrowly. PCR binding is a transient probe rather than a persistent filesystem policy, and it is not a claim that the persistent filesystem anchor itself is PCR-sealed; software update or PCR change therefore requires explicit reprovisioning/resealing. Backup or migration cannot copy only the backing directory; it needs an authorized anchor bootstrap or explicit reprovisioning/resealing. Lost mount credentials are unrecoverable in this prototype. AEGIS-Q does not claim persistent PCR-bound freshness, NV rollover/backup/migration policy, or hardware-backed key release, and full rollback resistance is not claimed. In short, there is no persistent PCR-bound lifecycle claim in this revision."
     },
     {
       "categories": [
@@ -152,7 +171,7 @@
         "posix_scope_boundary"
       ],
       "covered": true,
-      "line": 29,
+      "line": 48,
       "path": "Paper/8_Security_Analysis.tex",
       "section": "security",
       "text": "Likewise, the clean-remount test validates one encrypted 128~KiB round trip through the final binary. It does not certify SQLite WAL under every mode, shared \\texttt{mmap}/\\texttt{msync}, locking, crash recovery across every cut point, or the complete POSIX contract. The current security evidence is local to the edge runtime: FUSE self-tests, clean remount, managed-memory smoke, and GPU integrity parity show the implemented boundary, not statistical security, cloud/privacy economics, or remote key-management behavior."
@@ -165,7 +184,7 @@
         "crash_and_recovery_boundary"
       ],
       "covered": true,
-      "line": 31,
+      "line": 50,
       "path": "Paper/8_Security_Analysis.tex",
       "section": "security",
       "text": "Application semantics are separated from storage-record integrity. AEGIS-Q can reject a corrupted block tag, but it cannot infer whether an application-level transaction was acknowledged unless the experiment supplies an external oracle. The daemon power-fault matrix adds final-binary \\texttt{SIGKILL} at selected one-block storage boundaries, while the SQLite rows supply application commit oracles. A complete database certification would need broader workloads, multiple cache modes, physical power loss, kernel crash, and drive-cache timing."
@@ -222,7 +241,7 @@
       "line": 14,
       "path": "Paper/4_Evaluation.tex",
       "section": "recovery",
-      "text": "RQ1 asks how much strict authenticated publication costs relative to the available lowerfs, gocryptfs, and dm-crypt rows. RQ2 asks when CPU, GPU, and PQC work should be placed on each lane. RQ3 asks whether the mounted runtime handles Jetson-style data workloads beyond fio. RQ4 asks which committed states are exposed after remount, tamper, replay, and daemon-cutpoint tests. RQ5 asks how storage-visible QoS trades foreground tail latency against elastic background progress across SQLite, streaming/logging/vector rows, and physical TensorRT/YOLO co-run pressure. Each RQ maps to one measurement group: frozen baselines for RQ1, placement microbenchmarks and mounted rekey for RQ2, workload breadth for RQ3, remount/replay oracles for RQ4, and QoS/co-run sensitivity for RQ5."
+      "text": "RQ1 measures strict publication cost against lowerfs, gocryptfs, and dm-crypt. RQ2 asks when CPU, GPU, and PQC work should be placed on each lane. RQ3 checks Jetson-style workloads beyond fio. RQ4 asks which committed states appear after remount, tamper, replay, and daemon-cutpoint tests. RQ5 measures storage-visible QoS across SQLite, streaming/logging/vector rows, and physical TensorRT/YOLO pressure."
     },
     {
       "categories": [
@@ -256,21 +275,7 @@
       "line": 210,
       "path": "Paper/4_Evaluation.tex",
       "section": "recovery",
-      "text": "The POSIX compatibility envelope is narrow but explicit. Ordinary read/write/\\texttt{fsync}, scoped rename, directory \\texttt{fsync}, no-open hard links, symlinks, open-fd truncate/fallocate, user xattrs, and bounded writer races pass; shared encrypted-file \\texttt{mmap}/\\texttt{msync}, arbitrary byte-range transactions, lower-filesystem xattr atomicity, and full crash-time POSIX visibility are outside scope. The workload suite therefore uses explicit file-publication paths--fio \\texttt{fdatasync}, append logs, cache manifests, SQLite file I/O, multimedia outputs, sensor bags, and vector spill batches--rather than a drop-in POSIX claim."
-    },
-    {
-      "categories": [
-        "security-recovery-claim"
-      ],
-      "claim_ids": [
-        "tpm_freshness_boundary",
-        "crash_and_recovery_boundary"
-      ],
-      "covered": true,
-      "line": 212,
-      "path": "Paper/4_Evaluation.tex",
-      "section": "recovery",
-      "text": "The daemon campaign kills the binary at data, journal, checkpoint, anchor, \\texttt{fsync}, remount, and authenticated-read cut points; the hardware replay matrix checks TPM replay-after-advance behavior. X1 lower-block \\texttt{error} rows for \\texttt{.pqcdata} and \\texttt{.pqcmeta} recover the previous committed payload before commit and the latest committed payload after \\texttt{fsync}. These rows assume P1--P3 and exercise the selected daemon/lower-block model, not arbitrary xattr semantics, physical power loss, kernel crash, or device-cache certification."
+      "text": "The POSIX compatibility envelope is narrow but explicit. Ordinary read/write/\\texttt{fsync}, scoped rename, directory \\texttt{fsync}, no-open hard links, symlinks, open-fd truncate/fallocate, user xattrs, and bounded writer races pass; shared encrypted-file \\texttt{mmap}/\\texttt{msync}, arbitrary byte-range transactions, lower-filesystem xattr atomicity, and full crash-time POSIX visibility are outside scope. The workload suite therefore uses explicit file-publication paths rather than a drop-in POSIX claim."
     },
     {
       "categories": [
@@ -296,7 +301,7 @@
         "controller_parameter_table"
       ],
       "covered": true,
-      "line": 241,
+      "line": 257,
       "path": "Paper/4_Evaluation.tex",
       "section": "recovery",
       "text": "QoS hysteresis & 0.70/0.60; hold 2 & 0.90/0.80; hold 1--2 & throttle flips\\\\"
@@ -309,7 +314,7 @@
         "mechanism_ablation_attribution"
       ],
       "covered": true,
-      "line": 252,
+      "line": 268,
       "path": "Paper/4_Evaluation.tex",
       "section": "recovery",
       "text": "Together, the ablations attribute strict-write cost to authenticated publication barriers, SQLite tail recovery to elastic-write throttling, key-plane speedup to slack-gated GPU maintenance, and replay refusal to the external anchor."
@@ -472,7 +477,10 @@
         "Simple ctrl.",
         "AEGIS-Q & storage class",
         "ionice",
-        "IOWeight"
+        "IOWeight",
+        "IOWriteBandwidthMax",
+        "IODeviceLatencyTargetSec",
+        "io.cost"
       ]
     },
     {
@@ -1148,7 +1156,7 @@
       ]
     }
   ],
-  "generated_utc": "2026-07-02T12:30:00Z",
+  "generated_utc": "2026-07-02T23:58:29Z",
   "incomplete_evidence_rules": [],
   "numeric_claim_candidates": [
     {
@@ -1160,7 +1168,6 @@
       "claim_ids": [
         "sqlite_hero_repeated_medians",
         "frozen_filesystem_contract_rows",
-        "primitive_and_keyplane_placement",
         "platform_and_resource_context",
         "claim_firewalls"
       ],
@@ -1170,61 +1177,13 @@
         "18.14",
         "21.71",
         "8.15",
-        "9",
+        "9 ",
         "3.02",
         "9.62",
         "6.98"
       ],
       "path": "Paper/main.tex",
-      "text": "The core result is asymmetric placement under edge pressure. AES-GCM file records remain CPU-first; ML-KEM/cuPQC work uses the GPU only when it is independent, batched, and slack-tolerant; storage-visible QoS throttles elastic writes rather than weakening publication order. On a \\mbox{Jetson AGX Thor Developer Kit}, AEGIS-Q's full data/journal/checkpoint frozen write path reaches 18.14~MiB/s against gocryptfs at 21.71~MiB/s, while the sync ablation quantifies the cost of stronger publication barriers. Under mounted SQLite pressure, AEGIS-Q reports 8.15~ms p99, zero median misses, and 3.02~MB/s background writes, while unthrottled secure-storage pressure reports 9.62~ms and 6.98~MB/s. The same mounted path exercises lower-filesystem-scoped remount/tamper checks, generation faults, rekey fallback, selected app-crash timing, and telemetry-to-FUSE throttling. This is a scoped edge file-encryption runtime result, not deployed-filesystem or peak-throughput superiority."
-    },
-    {
-      "categories": [
-        "numeric-performance"
-      ],
-      "claim_ids": [
-        "frozen_filesystem_contract_rows"
-      ],
-      "covered": true,
-      "line": 77,
-      "numbers": [
-        "30.24"
-      ],
-      "path": "Paper/1_Introduction.tex",
-      "text": "space. Under the same frozen write contract, plaintext reports 30.24~MiB/s"
-    },
-    {
-      "categories": [
-        "baseline-boundary",
-        "numeric-performance"
-      ],
-      "claim_ids": [
-        "frozen_filesystem_contract_rows",
-        "kernel_baseline_unavailable_rows"
-      ],
-      "covered": true,
-      "line": 78,
-      "numbers": [
-        "21.71",
-        "9.95"
-      ],
-      "path": "Paper/1_Introduction.tex",
-      "text": "median, gocryptfs 21.71~MiB/s, dm-crypt 9.95~MiB/s, and AEGIS-Q's full"
-    },
-    {
-      "categories": [
-        "numeric-performance"
-      ],
-      "claim_ids": [
-        "frozen_filesystem_contract_rows"
-      ],
-      "covered": true,
-      "line": 79,
-      "numbers": [
-        "18.14"
-      ],
-      "path": "Paper/1_Introduction.tex",
-      "text": "data/journal/checkpoint publication path reports 18.14~MiB/s. The result shows"
+      "text": "On a \\mbox{Jetson AGX Thor Developer Kit}, AEGIS-Q's full data/journal/checkpoint write path reaches 18.14~MiB/s against gocryptfs at 21.71~MiB/s; the sync ablation attributes the gap to publication barriers rather than GPU placement. Under mounted SQLite pressure, AEGIS-Q reports 8.15~ms p99 with 3.02~MB/s background writes, versus 9.62~ms and 6.98~MB/s for unthrottled secure-storage pressure. The same mounted path exercises remount/tamper checks, generation faults, rekey fallback, app-crash timing, telemetry-to-FUSE throttling, sidecar growth/reclaim, and deterministic admission. The result is a scoped edge file-encryption runtime, not peak-throughput filesystem superiority."
     },
     {
       "categories": [
@@ -1233,15 +1192,33 @@
       ],
       "claim_ids": [
         "frozen_filesystem_contract_rows",
-        "generation_and_tamper_safety"
+        "generation_and_tamper_safety",
+        "tpm_freshness_boundary"
       ],
       "covered": true,
-      "line": 31,
+      "line": 26,
       "numbers": [
-        "4"
+        "4",
+        "96",
+        "0",
+        "3 ",
+        "2",
+        "1475141",
+        "4",
+        "11 ",
+        "4",
+        "28",
+        "0",
+        "7",
+        "8",
+        "15",
+        "16",
+        "23",
+        "24",
+        "27"
       ],
       "path": "Paper/3_Design.tex",
-      "text": "Writes are coalesced only when they are contiguous. For each affected 4~KiB logical block, AEGIS-Q reads the current authenticated block if necessary, applies the modification on the CPU AES-GCM path, assigns a strictly increasing generation, and derives the GCM nonce from \\((\\mathit{fileID},\\mathit{block},\\mathit{generation})\\). The file identifier, generation, logical block number, and plaintext length are AES-GCM associated data, preventing valid records from moving to different logical positions. The commit order is:"
+      "text": "Writes are coalesced only when they are contiguous. For each affected 4~KiB logical block, AEGIS-Q reads the current authenticated block if necessary, applies the modification on the CPU AES-GCM path, and assigns a strictly increasing per-file generation. AEGIS-Q does not compress \\((\\mathit{fileID},\\mathit{block},\\mathit{generation})\\) into the 96-bit GCM nonce. Because each file has its own DEK, nonce uniqueness is per DEK: bytes 0--3 are \\(\\mathrm{LE32}(0x31475141)\\), spelling \\texttt{AQG1}; bytes 4--11 are \\(\\mathrm{LE64}(\\mathit{generation})\\); and generation zero is invalid. The 28-byte AAD stores \\(\\mathit{fileID}\\), \\(\\mathit{block}\\), \\(\\mathit{generation}\\), and \\(\\mathit{length}\\) as little-endian fields at byte ranges 0--7, 8--15, 16--23, and 24--27. Thus generation-high-water state prevents nonce reuse under the same DEK, while AAD rejects ciphertext moved to another file, block, generation, or plaintext length. The commit order is:"
     },
     {
       "categories": [
@@ -1251,54 +1228,12 @@
         "generation_and_tamper_safety"
       ],
       "covered": true,
-      "line": 65,
+      "line": 60,
       "numbers": [
-        "4",
         "1"
       ],
       "path": "Paper/3_Design.tex",
-      "text": "The generation transition is per-file. A publish-ticket serializes reservation turns; before encryption, near wraparound fails with \\texttt{EFBIG} if the affected block count would pass \\texttt{UINT64\\_MAX}. Otherwise AEGIS-Q reserves \\([\\mathit{next}+1,\\mathit{next}+n]\\) in checkpoint/high-water state, may skip interrupted reservations, advances committed generation only after publication, recovers only mappings reachable through the validated boundary, and rejects duplicate epoch records for the same file, block, and generation. Same-file writers therefore serialize, disjoint files proceed independently, and ABA reuse is rejected by AAD plus checkpoint reachability. Misuse-resistant SIV-style AEAD would trade this state obligation for extra passes; AEGIS-Q instead tests older-generation replay while keeping the selected crash model explicit."
-    },
-    {
-      "categories": [
-        "security-claim",
-        "security-recovery-claim"
-      ],
-      "claim_ids": [
-        "kdf_parameters",
-        "tpm_freshness_boundary"
-      ],
-      "covered": true,
-      "line": 67,
-      "numbers": [
-        "32",
-        "32768",
-        "8",
-        "1",
-        "64",
-        "56 "
-      ],
-      "path": "Paper/3_Design.tex",
-      "text": "The envelope path is deliberately narrower than a full key-management system. New roots use OpenSSL scrypt in versioned \\texttt{.pqc\\_kdf} metadata (random 32-byte per-filesystem salt; \\(N=32768\\), \\(r=8\\), \\(p=1\\), 64~MiB max memory); roots lacking it use the legacy PBKDF2-HMAC-SHA256 compatibility path. The password-derived mount key is never hardware-released, and open-file rekey is an HMAC envelope refresh rather than a persistent credential-rotation protocol."
-    },
-    {
-      "categories": [
-        "numeric-performance",
-        "security-claim",
-        "security-recovery-claim"
-      ],
-      "claim_ids": [
-        "primitive_and_keyplane_placement",
-        "kdf_parameters",
-        "tpm_freshness_boundary"
-      ],
-      "covered": true,
-      "line": 111,
-      "numbers": [
-        "32"
-      ],
-      "path": "Paper/3_Design.tex",
-      "text": "The evaluated key-plane workflow applies this rule by batching open-file descriptors for ML-KEM envelope refresh, encapsulating on the selected executor, installing 32-byte refreshed DEK material, and rewriting the HMAC-authenticated envelope. When the configured policy can admit GPU batches, the rekey worker warms the CUDA/cuPQC module before the first admitted maintenance batch; CPU-only policies skip that path, and any execution failure still falls back to CPU. It is not a persistent KEM hierarchy or hardware-backed credential lifecycle."
+      "text": "The generation transition is per-file. A publish-ticket serializes reservation turns; before encryption, near wraparound fails with \\texttt{EFBIG}. Otherwise AEGIS-Q writes a checkpoint reservation with max-generation \\(\\mathit{next}+n\\) while keeping the old logical size, encrypts the batch with generations \\([\\mathit{next}+1,\\mathit{next}+n]\\), and then publishes journal mappings and the final checkpoint. If the daemon dies after reservation but before a reachable commit, remount loads both high-water sources--the journal maximum for exposed mappings and the checkpoint max-generation for reserved generations--and sets the next generation to the larger value. The next writer therefore skips the reserved-but-unpublished range instead of reusing a GCM nonce. Committed generation advances only after publication; recovery exposes only mappings reachable through the validated boundary; epoch replay rejects duplicate file/block/generation records. Same-file writers serialize, disjoint files proceed independently, and ABA reuse is rejected by AAD plus checkpoint reachability."
     },
     {
       "categories": [
@@ -1381,7 +1316,7 @@
         "telemetry_and_sensitivity"
       ],
       "covered": true,
-      "line": 236,
+      "line": 252,
       "numbers": [
         "16 ",
         "128",
@@ -1399,7 +1334,7 @@
         "controller_parameter_table"
       ],
       "covered": true,
-      "line": 238,
+      "line": 254,
       "numbers": [
         "1.73",
         "0.10",
@@ -1419,7 +1354,7 @@
         "telemetry_and_sensitivity"
       ],
       "covered": true,
-      "line": 239,
+      "line": 255,
       "numbers": [
         "1",
         "64",
@@ -1438,7 +1373,7 @@
         "sqlite_hero_repeated_medians"
       ],
       "covered": true,
-      "line": 14,
+      "line": 15,
       "numbers": [
         "3",
         "16.22",
@@ -1457,7 +1392,7 @@
         "sqlite_hero_repeated_medians"
       ],
       "covered": true,
-      "line": 15,
+      "line": 16,
       "numbers": [
         "10",
         "12.57",
@@ -1482,7 +1417,7 @@
         "1"
       ],
       "path": "Paper/7_Implementation_Details.tex",
-      "text": "The key-envelope path generates a random DEK, wraps it under the mount key, HMAC-authenticates the envelope, and rejects failed authentication before ciphertext is read. ML-KEM is optional batched maintenance: ordinary mounts with no rekey trigger allocate no ML-KEM object, KEM keypair, background rekey worker, CUDA AES executor, elastic admission state, scheduler accounting, QoS monitor, external anchor, or managed GPU buffer. Forced or interval rekey can refresh open-file DEK material and persist new HMAC envelopes, but the format does not pretend that a KEM benchmark is a persistent per-file key hierarchy. The worker collects up to 128 envelopes with a 1~ms default window, skips admission setup until the candidate batch reaches the GPU byte gate, and suppresses successful per-batch logs unless diagnostic verbosity is requested."
+      "text": "The key-envelope path generates a random DEK, wraps it under the mount key, HMAC-authenticates the envelope, and rejects failed authentication before ciphertext is read. ML-KEM is optional batched maintenance: ordinary mounts with no rekey trigger allocate no KEM worker, CUDA executor, admission state, QoS monitor, external anchor, or managed GPU buffer. Forced or interval rekey refreshes open-file envelope metadata around the same committed DEK; it does not rotate transactional data keys without re-encrypting old blocks or treat a KEM benchmark as a persistent key hierarchy. The worker collects up to 128 envelopes with a 1~ms default window and skips admission setup until the candidate batch reaches the GPU byte gate."
     },
     {
       "categories": [
@@ -1501,7 +1436,28 @@
         "4"
       ],
       "path": "Paper/7_Implementation_Details.tex",
-      "text": "The space cost follows from that inspectable layout. A 4~KiB plaintext block becomes an authenticated ciphertext record plus journal mapping state; overwritten records may remain in the data sidecar until file deletion or truncation makes the sidecar reclaimable. Checkpoint/epoch compaction removes replay work from committed prefixes, but the prototype does not claim online data-sidecar garbage collection. The evaluation therefore reports sidecar bytes and daemon RSS directly, and long-running compaction policy remains an engineering item rather than a hidden throughput result."
+      "text": "The space cost follows from that inspectable layout. A 4~KiB plaintext block becomes an authenticated ciphertext record plus journal mapping state; overwritten records may remain in the data sidecar until file deletion or truncation makes the sidecar reclaimable. Checkpoint/epoch compaction removes replay work from committed prefixes, but the prototype does not claim online data-sidecar garbage collection. The evaluation therefore reports sidecar bytes, overwrite growth, unlink reclaim, and daemon RSS directly; online compaction cadence remains an engineering item rather than a hidden throughput result."
+    },
+    {
+      "categories": [
+        "correctness-boundary",
+        "security-recovery-claim"
+      ],
+      "claim_ids": [
+        "generation_and_tamper_safety",
+        "tpm_freshness_boundary",
+        "crash_and_recovery_boundary",
+        "posix_scope_boundary"
+      ],
+      "covered": true,
+      "line": 13,
+      "numbers": [
+        "96",
+        "2",
+        "4"
+      ],
+      "path": "Paper/8_Security_Analysis.tex",
+      "text": "The accepted state is a validated DEK envelope, complete journal mapping, and referenced ciphertext. GCM nonce uniqueness is a generation-high-water invariant under one per-file DEK: the 96-bit nonce is \\(\\mathrm{LE32}(\\texttt{AQG1})\\) followed by \\(\\mathrm{LE64}(\\mathit{generation})\\), and AAD binds file identifier, logical block, generation, and length. The fault matrix reports no duplicate nonce pair; reserved-but-unpublished generations raise the recovered high-water mark and are skipped before the next write. Tag failures reject reads, malformed envelopes/checkpoints reject opens, and whole-directory replay fails closed only after a TPM anchor advances. Recovery evidence covers selected data/journal/checkpoint and daemon/app cut points, not a formal crash proof or physical power-loss certificate."
     },
     {
       "categories": [
@@ -1513,7 +1469,7 @@
         "posix_scope_boundary"
       ],
       "covered": true,
-      "line": 29,
+      "line": 48,
       "numbers": [
         "128"
       ],
@@ -1543,7 +1499,7 @@
     }
   ],
   "overall_pass": true,
-  "pages": 14,
+  "pages": 13,
   "schema_version": 1,
   "scope": [
     "main-paper numeric claim candidates in content files",

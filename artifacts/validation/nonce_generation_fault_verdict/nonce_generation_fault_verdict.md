@@ -1,6 +1,6 @@
 # Nonce/Generation Fault Verdict
 
-- Generated: `2026-06-29T08:31:41Z`
+- Generated: `2026-07-02T23:32:02Z`
 - Overall pass: `true`
 - Strict matrix: `artifacts/validation/generation_fault_matrix/generation_fault_matrix.json`
 - Epoch matrix: `artifacts/validation/publication_protocol_fault_matrix/epoch_replay_fault_matrix.json`
@@ -23,9 +23,9 @@
 - `epoch_duplicate_append_fail_closed`: `true` - epoch replay rejects duplicate generation records instead of exposing data
 - `epoch_stale_journal_repair`: `true` - epoch replay repairs a deliberately lost strict journal from the committed epoch prefix
 - `epoch_normal_committed_prefix`: `true` - normal epoch remount compacts the committed prefix without duplicate generations
-- `source_invariant_guard`: `true` - nonce/AAD bind file_id, block, generation; strict replay chooses highest committed generation; epoch replay rejects duplicate keys
-- `paper_negative_claim_guard`: `true` - paper states duplicate-generation invariant and residual power-loss/PCR/crash-proof limits
+- `source_invariant_guard`: `true` - per-file generation nonce plus AAD tuple binding; strict replay chooses highest committed generation; epoch replay rejects duplicate keys
+- `paper_negative_claim_guard`: `true` - paper states per-file nonce-generation invariant and residual power-loss/PCR/crash-proof limits
 
 ## Claim Boundary
 
-C3 proves nonce/generation safety only for the retained final-binary strict and epoch fault models. Strict evidence is per-file sidecar (block,generation) evidence; epoch replay additionally checks (file_id,block,generation) duplicate records. This does not prove physical power-loss, kernel-crash, drive-cache, PCR-bound rollback resistance, or complete POSIX crash certification.
+C3 proves nonce/generation safety only for the retained final-binary strict and epoch fault models. The implementation uses a per-file DEK with an injective generation nonce and AAD tuple binding; strict evidence is per-file sidecar (block,generation) evidence, and epoch replay additionally checks (file_id,block,generation) duplicate records. This does not prove physical power-loss, kernel-crash, drive-cache, PCR-bound rollback resistance, or complete POSIX crash certification.

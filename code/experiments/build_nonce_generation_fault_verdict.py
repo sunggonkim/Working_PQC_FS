@@ -264,9 +264,12 @@ def build_checks(strict: dict[str, Any], epoch: dict[str, Any]) -> list[Check]:
 
     source_checks = (
         source_contains(ROOT / "code" / "crypto" / "pqc_crypto.c", [
-            "memcpy(nonce_seed, &file_id, sizeof(file_id));",
-            "memcpy(nonce_seed + 8, &block, sizeof(block));",
-            "memcpy(nonce_seed + 16, &generation, sizeof(generation));",
+            "store_u32_le(nonce, UINT32_C(0x31475141));",
+            "store_u64_le(nonce + 4, generation);",
+            "store_u64_le(aad, file_id);",
+            "store_u64_le(aad + 8, block);",
+            "store_u64_le(aad + 16, generation);",
+            "store_u32_le(aad + 24, length);",
             "pqc_crypto_build_block_aad(aad, file_id, block, generation, length);",
         ]) and
         source_contains(ROOT / "code" / "storage" / "pqc_journal.c", [
@@ -284,24 +287,27 @@ def build_checks(strict: dict[str, Any], epoch: dict[str, Any]) -> list[Check]:
     checks.append(Check(
         "source_invariant_guard",
         source_checks,
-        "nonce/AAD bind file_id, block, generation; strict replay chooses highest committed generation; epoch replay rejects duplicate keys",
+        "per-file generation nonce plus AAD tuple binding; strict replay chooses highest committed generation; epoch replay rejects duplicate keys",
     ))
 
     text = paper_text()
     duplicate_guard = (
         "no duplicate generated" in text or
-        "no generated \\((\\mathit{block},\\mathit{generation})\\) duplicates" in text
+        "no generated \\((\\mathit{block},\\mathit{generation})\\) duplicates" in text or
+        "no generated duplicate nonce pair" in text
     )
     paper_checks = (
         duplicate_guard and
-        "not physical power-loss" in text and
-        "not a formal proof of crash consistency" in text and
+        "generation-high-water invariant" in text and
+        "rather than a truncated hash" in text and
+        "not a formal crash proof" in text and
+        "physical power-loss certificate" in text and
         "persistent PCR-bound freshness" in text
     )
     checks.append(Check(
         "paper_negative_claim_guard",
         paper_checks,
-        "paper states duplicate-generation invariant and residual power-loss/PCR/crash-proof limits",
+        "paper states per-file nonce-generation invariant and residual power-loss/PCR/crash-proof limits",
     ))
 
     return checks
@@ -364,9 +370,11 @@ def main() -> int:
         "overall_pass": all(check.ok for check in checks),
         "claim_boundary": (
             "C3 proves nonce/generation safety only for the retained final-binary "
-            "strict and epoch fault models. Strict evidence is per-file sidecar "
-            "(block,generation) evidence; epoch replay additionally checks "
-            "(file_id,block,generation) duplicate records. This does not prove "
+            "strict and epoch fault models. The implementation uses a per-file "
+            "DEK with an injective generation nonce and AAD tuple binding; strict "
+            "evidence is per-file sidecar (block,generation) evidence, and epoch "
+            "replay additionally checks (file_id,block,generation) duplicate records. "
+            "This does not prove "
             "physical power-loss, kernel-crash, drive-cache, PCR-bound rollback "
             "resistance, or complete POSIX crash certification."
         ),

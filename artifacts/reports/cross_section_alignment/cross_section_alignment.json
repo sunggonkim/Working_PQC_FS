@@ -137,7 +137,7 @@
   ],
   "source_anchors": {
     "abstract": {
-      "line": 98,
+      "line": 83,
       "path": "Paper/main.tex",
       "present": true,
       "text": "The core result is asymmetric placement under edge pressure. AES-GCM file records remain CPU-first; ML-KEM/cuPQC work uses the GPU only when it is independent, batched, and slack-tolerant; storage-visible QoS throttles elastic writes rather than weakening publication order. On a \\mbox{Jetson AGX Thor Developer Kit}, AEGIS-Q's full data/journal/checkpoint frozen write path reaches 18.14~MiB/s against gocryptfs at 21.71~MiB/s, while the sync ablation quantifies the cost of stronger publication barriers. Under mounted SQLite pressure, AEGIS-Q reports 8.15~ms p99, zero median misses, and 3.02~MB/s background writes, while unthrottled secure-storage pressure reports 9.62~ms and 6.98~MB/s. The same mounted path exercises lower-filesystem-scoped remount/tamper checks, generation faults, rekey fallback, selected app-crash timing, and telemetry-to-FUSE throttling. This is a scoped edge file-encryption runtime result, not deployed-filesystem or peak-throughput superiority."
@@ -149,7 +149,7 @@
       "text": "AEGIS-Q treats secure edge file encryption as a placement, QoS, and recovery-aware runtime under secure-storage pressure, not blanket GPU offload. Its format keeps AES-GCM writes on CPU, admits ML-KEM/cuPQC maintenance only with slack, and reaches 18.14~MiB/s on the full data/journal/checkpoint frozen write path against gocryptfs at 21.71~MiB/s while attributing the remaining gap to synchronous publication barriers. It also reports 8.15~ms SQLite p99 with 3.02~MB/s background progress on Thor. Accelerator throughput matters only after publication order, QoS, and replay behavior are explicit."
     },
     "design": {
-      "line": 120,
+      "line": 117,
       "path": "Paper/3_Design.tex",
       "present": true,
       "text": "The mounted interface exposes \\texttt{user.pqc\\_qos\\_class}: latency files are traced but never daemon-slept, elastic files are throttle-eligible, and SQLite sidecars inherit the base-file class. This is mounted-FUSE throttling, not an external application scheduler. Throttling can delay an elastic flush, but it cannot skip publication, change generations, or make a GPU record visible earlier. Figure~\\ref{fig:first_page_qos} therefore reports the frozen full data/journal/checkpoint write path across baseline filesystems, while Section~\\ref{sec:eval_qos} carries the SQLite-tail QoS result."
@@ -161,7 +161,7 @@
       "text": "Figure~\\ref{fig:sync_ablation} isolates the cost of making encrypted writes publishable after \\texttt{fsync}. Removing durable publication gives a diagnostic upper bound of 101.90~MiB/s, data \\texttt{fdatasync} alone reaches 31.62~MiB/s, and data+journal \\texttt{fdatasync} reaches 18.74~MiB/s. The full data/journal/checkpoint row reaches 18.14~MiB/s and records 1.76M mounted-operation \\texttt{fdatasync} calls split across data, journal, and marker-metadata sites. This sync-cost attribution shows that the remaining baseline gap is dominated by publication barriers, not by GPU placement."
     },
     "introduction": {
-      "line": 76,
+      "line": 85,
       "path": "Paper/1_Introduction.tex",
       "present": true,
       "text": "Figure~\\ref{fig:first_page_qos} anchors the first constraint in this design"

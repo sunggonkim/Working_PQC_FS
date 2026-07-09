@@ -104,21 +104,32 @@ int pqc_crypto_gcm_compute_tag(const uint8_t key[32],
     return 0;
 }
 
+static void store_u64_le(uint8_t out[8], uint64_t value)
+{
+    for (unsigned int i = 0; i < 8; ++i)
+        out[i] = (uint8_t)(value >> (8U * i));
+}
+
+static void store_u32_le(uint8_t out[4], uint32_t value)
+{
+    for (unsigned int i = 0; i < 4; ++i)
+        out[i] = (uint8_t)(value >> (8U * i));
+}
+
 int pqc_crypto_derive_block_nonce(uint64_t file_id, uint64_t block,
                                   uint64_t generation,
                                   uint8_t nonce[PQC_AEAD_NONCE_SIZE])
 {
-    uint8_t digest[32];
-    uint8_t nonce_seed[24];
-
-    memcpy(nonce_seed, &file_id, sizeof(file_id));
-    memcpy(nonce_seed + 8, &block, sizeof(block));
-    memcpy(nonce_seed + 16, &generation, sizeof(generation));
-    if (!SHA256(nonce_seed, sizeof(nonce_seed), digest))
-        return -EIO;
-    memcpy(nonce, digest, PQC_AEAD_NONCE_SIZE);
-    OPENSSL_cleanse(digest, sizeof(digest));
-    OPENSSL_cleanse(nonce_seed, sizeof(nonce_seed));
+    /*
+     * Nonce uniqueness is scoped to one per-file DEK. file_id and block are
+     * authenticated in AAD below instead of being compressed into 96 bits.
+     */
+    (void)file_id;
+    (void)block;
+    if (!nonce || generation == 0)
+        return -EINVAL;
+    store_u32_le(nonce, UINT32_C(0x31475141)); /* "AQG1" domain */
+    store_u64_le(nonce + 4, generation);
     return 0;
 }
 
@@ -126,10 +137,10 @@ void pqc_crypto_build_block_aad(uint8_t aad[28], uint64_t file_id,
                                 uint64_t block, uint64_t generation,
                                 uint32_t length)
 {
-    memcpy(aad, &file_id, 8);
-    memcpy(aad + 8, &block, 8);
-    memcpy(aad + 16, &generation, 8);
-    memcpy(aad + 24, &length, 4);
+    store_u64_le(aad, file_id);
+    store_u64_le(aad + 8, block);
+    store_u64_le(aad + 16, generation);
+    store_u32_le(aad + 24, length);
 }
 
 static uint64_t crypto_block_desc_total_bytes(

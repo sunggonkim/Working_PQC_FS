@@ -1,7 +1,7 @@
 # Paper spine gate
 
 - Overall pass: `True`
-- Page count: `14`
+- Page count: `13`
 - Figure source: `artifacts/results/paper_spine_gate/first_page_frozen_baseline_data.json`
 
 ## First-page figure data

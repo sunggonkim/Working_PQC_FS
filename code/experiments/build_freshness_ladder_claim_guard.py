@@ -369,9 +369,14 @@ def build_ladder() -> tuple[list[dict[str, Any]], dict[str, Any]]:
         (async_merkle is None or async_merkle.get("overall_pass") is True) and
         tpm_epoch_probe_ok
     )
+    paper = paper_text()
     full_rollback_nonclaim_ok = (
-        "full rollback resistance is not claimed" in paper_text() and
-        "offline rollback resistance를 완전 보장한다고 주장하지 않는다" in paper_text()
+        "full rollback resistance is not claimed" in paper and
+        (
+            "comprehensive rollback resistance" in paper or
+            "offline rollback resistance" in paper or
+            "rollback resistance, or a deployed NV/PCR recovery procedure" in paper
+        )
     )
     app_replay_ok = (
         sqlite_replay.get("verdict") == "fail_closed" and
@@ -501,7 +506,9 @@ def build_paper_checks() -> dict[str, bool]:
     text = paper_text()
     required = {
         "file_anchor_negative_control": "file-backed anchor produces the deliberately negative result" in text,
-        "tpm_replay_after_advance_scope": "This is replay-after-advance evidence" in text,
+        "tpm_replay_after_advance_scope":
+            "replay-after-advance evidence" in text and
+            "not full rollback resistance" in text,
         "pcr_transient_scope": "PCR binding is a transient probe rather than a persistent filesystem policy" in text,
         "persistent_pcr_nonclaim": "persistent PCR-bound freshness" in text and "does not claim" in text,
         "full_rollback_nonclaim": "full rollback resistance is not claimed" in text,

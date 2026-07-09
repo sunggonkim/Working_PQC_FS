@@ -11,9 +11,12 @@
 - SQLite p99 uniqueness claim allowed: `true`
 - Paper mentions ionice: `true`
 - Paper mentions systemd IOWeight: `true`
+- Paper mentions blk-throttle/write bandwidth: `true`
+- Paper mentions io.latency: `true`
+- Paper mentions io.cost boundary: `true`
 - Paper states repetition mismatch: `true`
 - Paper states no-uniqueness boundary: `true`
-- Paper SQLite/p99 candidate lines: `11`
+- Paper SQLite/p99 candidate lines: `12`
 
 ## Comparison Rows
 
@@ -25,9 +28,12 @@
 | `aegis_policy` | `hero_mode` | 8.15053043 | 0.0 | 3.0160640171203785 | 5 |
 | `kernel_ionice_idle` | `kernel_baseline` | 16.217910019999998 | 6.0 | 7.248431018854942 | 3 |
 | `kernel_systemd_io_weight` | `kernel_baseline` | 12.574790109999999 | 7.0 | 6.73069491922091 | 3 |
+| `kernel_systemd_write_bw` | `kernel_baseline` | 8.58605402 | 0.0 | 22.816728084344657 | 3 |
+| `kernel_systemd_latency` | `kernel_baseline` | 9.41990844 | 0.0 | 21.65811090797503 | 3 |
+| `io_cost_unavailable` | `environment_blocked` | None | None | None | None |
 
 ## Conservative Boundary
 
 - The kernel-control rows currently have retained repetitions shown in the comparison table.
 - The repeated hero artifact and kernel baselines may still have different repetition counts and foreground sample counts, so paper text must avoid broad superiority wording.
-- The table includes both kernel controls, but no broad SQLite p99 uniqueness claim is allowed without broader platform and workload coverage.
+- The table includes kernel weight, bandwidth, latency-target, and unsupported cost rows, but no broad SQLite p99 uniqueness claim is allowed without broader platform and workload coverage.

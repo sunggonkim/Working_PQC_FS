@@ -37,82 +37,77 @@
   "high_risk_pcr_mentions": [
     {
       "accepted_scope_context": "true",
-      "context": "The per-file envelope is authenticated and block records are AEAD-protected, but the mount password remains the root credential. The implementation has no hardware-backed credential release, audited rotation protocol, privileged-attacker defense, or side-channel evaluation. File anchors are replayable. TPM mode requires an administrator-provisioned index; retained probes cover fail-closed replay-after-advance and transient PCR-policy behavior, not persistent PCR-bound key release.",
-      "needle": "PCR-policy"
-    },
-    {
-      "accepted_scope_context": "true",
-      "context": "The per-file envelope is authenticated and block records are AEAD-protected, but the mount password remains the root credential. The implementation has no hardware-backed credential release, audited rotation protocol, privileged-attacker defense, or side-channel evaluation. File anchors are replayable. TPM mode requires an administrator-provisioned index; retained probes cover fail-closed replay-after-advance and transient PCR-policy behavior, not persistent PCR-bound key release.",
+      "context": "The trust model remains kernel/FUSE-daemon trust plus backing-format checks. The mount password remains the root credential; privileged-local attacks, GPU side channels, no hardware-backed credential release, sealed mount-key release, and persistent PCR-bound key release are outside scope. TPM support is fail-closed replay-after-advance evidence; AEGIS-Q does not claim persistent PCR-bound freshness, rollback resistance, or a deployed NV/PCR recovery procedure.",
       "needle": "PCR-bound"
     },
     {
       "accepted_scope_context": "true",
-      "context": "The paper is intentionally conservative about unsupported mechanisms. It does not claim verified \\texttt{O\\_DIRECT} NVMe-to-UVM DMA, an \\texttt{io\\_uring}/eBPF completion bypass, GPU constant-time execution, persistent PCR-bound freshness, true power-loss crash certification, or portability beyond the tested stack. These exclusions are not a substitute for contributions; they define the boundary within which the measured system should be read.",
+      "context": "The trust model remains kernel/FUSE-daemon trust plus backing-format checks. The mount password remains the root credential; privileged-local attacks, GPU side channels, no hardware-backed credential release, sealed mount-key release, and persistent PCR-bound key release are outside scope. TPM support is fail-closed replay-after-advance evidence; AEGIS-Q does not claim persistent PCR-bound freshness, rollback resistance, or a deployed NV/PCR recovery procedure.",
       "needle": "PCR-bound"
     },
     {
       "accepted_scope_context": "true",
-      "context": "\\begin{table*}[t] \\centering \\caption{Formal storage-protocol invariants, implementation loci, retained evidence, and claim boundaries.} \\scriptsize \\setlength{\\tabcolsep}{3pt} \\begin{tabularx}{\\textwidth}{P{0.20\\textwidth}|P{0.27\\textwidth}|P{0.25\\textwidth}|Y} \\toprule \\textbf{Invariant} & \\textbf{Implementation locus} & \\textbf{Retained evidence} & \\textbf{Claim boundary}\\\\ \\midrule Envelope authentication before DEK use & \\texttt{metadata\\_load()} verifies the HMAC-protected envelope before ",
+      "context": "The trust model remains kernel/FUSE-daemon trust plus backing-format checks. The mount password remains the root credential; privileged-local attacks, GPU side channels, no hardware-backed credential release, sealed mount-key release, and persistent PCR-bound key release are outside scope. TPM support is fail-closed replay-after-advance evidence; AEGIS-Q does not claim persistent PCR-bound freshness, rollback resistance, or a deployed NV/PCR recovery procedure.",
+      "needle": "PCR"
+    },
+    {
+      "accepted_scope_context": "true",
+      "context": "The remaining work follows from those boundaries. The current multi-writer/RSS gap comes from FUSE serialization, sidecar/journal metadata, and retained overwritten ciphertext records; online sidecar compaction, sharded publication workers, broader adversarial telemetry studies, GPU maintenance beyond ML-KEM, and kernel assistance that preserves data/journal/checkpoint semantics remain future work. Jetson/CUDA/TPM dependencies limit portability, thermal logs are observations rather than energy c",
+      "needle": "PCR"
+    },
+    {
+      "accepted_scope_context": "true",
+      "context": "AEGIS-Q is intentionally aimed at explicit edge file-publication paths. It does not provide shared \\texttt{mmap}/\\texttt{msync}, arbitrary POSIX namespace races, or GPU constant-time execution; it provides no \\texttt{O\\_DIRECT} NVMe-to-UVM DMA and no \\texttt{io\\_uring}/eBPF completion bypass. It also does not claim PCR-bound persistent freshness, comprehensive rollback resistance, physical power-loss certification, or portability outside Jetson-style accelerated UMA edge storage.",
       "needle": "PCR-bound"
     },
     {
       "accepted_scope_context": "true",
-      "context": "\\begin{figure*}[t] \\centering \\scriptsize \\begin{tikzpicture}[ node distance=0.45cm and 0.55cm, state/.style={draw, rounded corners, align=center, minimum width=1.65cm, minimum height=0.48cm, inner sep=2pt}, edge/.style={->, thick} ] \\node[state] (clean) {clean\\\\mount}; \\node[state, right=of clean] (data) {data record\\\\durable}; \\node[state, right=of data] (journal) {journal mapping\\\\durable}; \\node[state, right=of journal] (ckpt) {checkpoint/\\\\xattr exposed}; \\node[state, right=of ckpt] (anchor",
+      "context": "\\noindent\\textbf{External replay anchor.} The external-anchor path is optional and narrower than full rollback protection. The file anchor is an authenticated on-disk record; restoring the backing directory restores the witness, so the harness treats file-backed rollback as a negative control. The optional hardware backend refuses to mount when its TPM NV index was not administrator-provisioned and never creates persistent TPM state implicitly. A checkpoint first records the local committed pref",
+      "needle": "PCR-bound"
+    },
+    {
+      "accepted_scope_context": "true",
+      "context": "\\noindent\\textbf{External replay anchor.} The external-anchor path is optional and narrower than full rollback protection. The file anchor is an authenticated on-disk record; restoring the backing directory restores the witness, so the harness treats file-backed rollback as a negative control. The optional hardware backend refuses to mount when its TPM NV index was not administrator-provisioned and never creates persistent TPM state implicitly. A checkpoint first records the local committed pref",
       "needle": "PCR"
     },
     {
       "accepted_scope_context": "true",
-      "context": "The TPM artifacts record anchor latency, fixed properties, PCR reads, NV public attributes for index \\texttt{0x01500010}, and a transient PCR-policy probe that unseals under the current PCR digest but rejects a drifted digest. The replay-after-advance harness restores a stale backing-directory snapshot after the TPM-backed anchor advances and observes \\texttt{fail\\_closed} at payload read time. This is replay-after-advance evidence, not a claim that the persistent filesystem anchor itself is PCR",
-      "needle": "PCR"
-    },
-    {
-      "accepted_scope_context": "true",
-      "context": "The TPM artifacts record anchor latency, fixed properties, PCR reads, NV public attributes for index \\texttt{0x01500010}, and a transient PCR-policy probe that unseals under the current PCR digest but rejects a drifted digest. The replay-after-advance harness restores a stale backing-directory snapshot after the TPM-backed anchor advances and observes \\texttt{fail\\_closed} at payload read time. This is replay-after-advance evidence, not a claim that the persistent filesystem anchor itself is PCR",
-      "needle": "PCR-policy"
-    },
-    {
-      "accepted_scope_context": "true",
-      "context": "The TPM artifacts record anchor latency, fixed properties, PCR reads, NV public attributes for index \\texttt{0x01500010}, and a transient PCR-policy probe that unseals under the current PCR digest but rejects a drifted digest. The replay-after-advance harness restores a stale backing-directory snapshot after the TPM-backed anchor advances and observes \\texttt{fail\\_closed} at payload read time. This is replay-after-advance evidence, not a claim that the persistent filesystem anchor itself is PCR",
-      "needle": "PCR"
-    },
-    {
-      "accepted_scope_context": "true",
-      "context": "The TPM artifacts record anchor latency, fixed properties, PCR reads, NV public attributes for index \\texttt{0x01500010}, and a transient PCR-policy probe that unseals under the current PCR digest but rejects a drifted digest. The replay-after-advance harness restores a stale backing-directory snapshot after the TPM-backed anchor advances and observes \\texttt{fail\\_closed} at payload read time. This is replay-after-advance evidence, not a claim that the persistent filesystem anchor itself is PCR",
-      "needle": "PCR-sealed"
-    },
-    {
-      "accepted_scope_context": "true",
-      "context": "\\begin{table}[t] \\centering \\caption{Recovery/freshness outcomes and their interpretation.} \\scriptsize \\setlength{\\tabcolsep}{3pt} \\begin{tabularx}{\\columnwidth}{P{0.28\\columnwidth}|P{0.30\\columnwidth}|Y} \\toprule \\textbf{Retained result} & \\textbf{Interpretation} & \\textbf{Still missing}\\\\ \\midrule Clean FUSE remount & Envelope/key hierarchy can recover the written file after clean unmount/remount & Crash timing across all D/J/C boundaries\\\\ Metadata HMAC tamper & Unauthenticated envelope meta",
+      "context": "GPU/storage systems validate different contracts. FlashNeuron/Fastensor stage large GPU workloads~\\cite{flashneuron, fastensor}; SnuQS manages out-of-core capacity~\\cite{snuqs_storage}; Speculative GPU encryption/fscrypt-GPU paths optimize throughput-oriented encryption~\\cite{spec_gpu_cfs}; and GPUstore, GPUfs, GeminiFS, GPU4FS, and GPUDirect Storage expose GPU-side execution or movement~\\cite{gpustore,gpufs,geminifs,gpu4fs,gpudirect_storage}. They motivate UMA pressure and DMA-isolation caution",
       "needle": "PCR policy"
     },
     {
       "accepted_scope_context": "true",
-      "context": "AEGIS-Q is an evidence-first hybrid cryptographic-storage prototype: a remountable FUSE encrypted-block format with CPU-first AES-GCM, optional batched GPU key-plane maintenance, TPM replay-after-advance evidence, SQLite/\\texttt{dbm.dumb} recovery artifacts, and mounted-FUSE throttle traces on a Jetson AGX Thor. It still does not claim direct NVMe-to-UVM DMA, eBPF/io\\_uring completion bypass, GPU constant-time behavior, persistent PCR-bound freshness, power-loss crash certification, foreground A",
+      "context": "The older \\texttt{pqc\\_file\\_key.*} epoch/grace helper remains source-only and is not linked into \\texttt{pqc\\_fuse}; evaluated epochs are open-file refresh bookkeeping, not stale-handle, rollback, or TPM/PCR-bound rollback proof.",
       "needle": "PCR-bound"
     },
     {
       "accepted_scope_context": "true",
-      "context": "The older \\texttt{pqc\\_file\\_key.*} epoch/grace helper remains source-only and is not linked into \\texttt{pqc\\_fuse}; evaluated epochs are open-file refresh bookkeeping, not stale-handle, rollback, or TPM/PCR-bound freshness proof.",
-      "needle": "PCR-bound"
-    },
-    {
-      "accepted_scope_context": "true",
-      "context": "The hardware mode stores an authenticated prefix record in an owner-authorized TPM NV index: administrators create and rotate the index outside the daemon, and AEGIS-Q reads or writes only that record. PCR binding is a transient probe rather than a persistent filesystem policy; a software update or PCR change therefore requires explicit reprovisioning/resealing. Backup or migration cannot copy only the backing directory; it needs a fresh authorized anchor bootstrap. Lost mount credentials are un",
-      "needle": "PCR binding"
-    },
-    {
-      "accepted_scope_context": "true",
-      "context": "The hardware mode stores an authenticated prefix record in an owner-authorized TPM NV index: administrators create and rotate the index outside the daemon, and AEGIS-Q reads or writes only that record. PCR binding is a transient probe rather than a persistent filesystem policy; a software update or PCR change therefore requires explicit reprovisioning/resealing. Backup or migration cannot copy only the backing directory; it needs a fresh authorized anchor bootstrap. Lost mount credentials are un",
+      "context": "PCR evidence is scoped even more narrowly. PCR binding is a transient probe rather than a persistent filesystem policy, and it is not a claim that the persistent filesystem anchor itself is PCR-sealed; software or PCR changes therefore require reprovisioning. AEGIS-Q does not claim persistent PCR-bound freshness, NV rollover/backup/migration policy, or hardware-backed key release, and full rollback resistance is not claimed. In short, there is no persistent PCR-bound lifecycle claim in this revi",
       "needle": "PCR"
     },
     {
       "accepted_scope_context": "true",
-      "context": "The hardware mode stores an authenticated prefix record in an owner-authorized TPM NV index: administrators create and rotate the index outside the daemon, and AEGIS-Q reads or writes only that record. PCR binding is a transient probe rather than a persistent filesystem policy; a software update or PCR change therefore requires explicit reprovisioning/resealing. Backup or migration cannot copy only the backing directory; it needs a fresh authorized anchor bootstrap. Lost mount credentials are un",
+      "context": "PCR evidence is scoped even more narrowly. PCR binding is a transient probe rather than a persistent filesystem policy, and it is not a claim that the persistent filesystem anchor itself is PCR-sealed; software or PCR changes therefore require reprovisioning. AEGIS-Q does not claim persistent PCR-bound freshness, NV rollover/backup/migration policy, or hardware-backed key release, and full rollback resistance is not claimed. In short, there is no persistent PCR-bound lifecycle claim in this revi",
       "needle": "PCR binding"
     },
     {
       "accepted_scope_context": "true",
-      "context": "\\begin{document} \\begin{abstract} Unified-memory edge devices increasingly co-locate foreground inference, local databases, and long-lived encrypted state on the same DRAM and storage fabric. A secure-storage system for this setting must therefore do more than encrypt blocks: it must place cryptographic work where it does not disrupt latency-sensitive tenants, publish durable authenticated state without nonce reuse, and avoid relying on undocumented accelerator/storage semantics. AEGIS-Q is a FU",
+      "context": "PCR evidence is scoped even more narrowly. PCR binding is a transient probe rather than a persistent filesystem policy, and it is not a claim that the persistent filesystem anchor itself is PCR-sealed; software or PCR changes therefore require reprovisioning. AEGIS-Q does not claim persistent PCR-bound freshness, NV rollover/backup/migration policy, or hardware-backed key release, and full rollback resistance is not claimed. In short, there is no persistent PCR-bound lifecycle claim in this revi",
+      "needle": "PCR-sealed"
+    },
+    {
+      "accepted_scope_context": "true",
+      "context": "PCR evidence is scoped even more narrowly. PCR binding is a transient probe rather than a persistent filesystem policy, and it is not a claim that the persistent filesystem anchor itself is PCR-sealed; software or PCR changes therefore require reprovisioning. AEGIS-Q does not claim persistent PCR-bound freshness, NV rollover/backup/migration policy, or hardware-backed key release, and full rollback resistance is not claimed. In short, there is no persistent PCR-bound lifecycle claim in this revi",
+      "needle": "PCR"
+    },
+    {
+      "accepted_scope_context": "true",
+      "context": "PCR evidence is scoped even more narrowly. PCR binding is a transient probe rather than a persistent filesystem policy, and it is not a claim that the persistent filesystem anchor itself is PCR-sealed; software or PCR changes therefore require reprovisioning. AEGIS-Q does not claim persistent PCR-bound freshness, NV rollover/backup/migration policy, or hardware-backed key release, and full rollback resistance is not claimed. In short, there is no persistent PCR-bound lifecycle claim in this revi",
+      "needle": "PCR-bound"
+    },
+    {
+      "accepted_scope_context": "true",
+      "context": "PCR evidence is scoped even more narrowly. PCR binding is a transient probe rather than a persistent filesystem policy, and it is not a claim that the persistent filesystem anchor itself is PCR-sealed; software or PCR changes therefore require reprovisioning. AEGIS-Q does not claim persistent PCR-bound freshness, NV rollover/backup/migration policy, or hardware-backed key release, and full rollback resistance is not claimed. In short, there is no persistent PCR-bound lifecycle claim in this revi",
       "needle": "PCR-bound"
     }
   ],
@@ -138,9 +133,9 @@
   "schema_version": 1,
   "scope": "The persistent filesystem anchor is not PCR-bound in this revision. PCR evidence is retained only as a transient policy probe; persistent freshness evidence is limited to pre-provisioned TPM NV replay-after-advance fail-closed behavior.",
   "source_artifacts": [
-    "pqc_anchor.c",
-    "experiments/run_tpm_pcr_policy_probe.py",
-    "experiments/build_tpm_freshness_policy_manifest.py",
+    "code/storage/pqc_anchor.c",
+    "code/experiments/run_tpm_pcr_policy_probe.py",
+    "code/experiments/build_tpm_freshness_policy_manifest.py",
     "artifacts/validation/tpm_pcr_policy_probe/tpm_pcr_policy_probe.json",
     "artifacts/validation/tpm_freshness_policy/tpm_freshness_policy.json",
     "artifacts/validation/tpm_provisioning_probe_sudo/tpm_provisioning_probe.json",
@@ -154,5 +149,5 @@
     "tpm_policy_manifest_declares_nonclaim": true,
     "tpm_policy_script_preserves_nonclaim": true
   },
-  "timestamp_utc": "2026-06-27T08:47:58.985257+00:00"
+  "timestamp_utc": "2026-07-02T22:17:05.630188+00:00"
 }

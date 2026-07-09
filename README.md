@@ -119,8 +119,9 @@ Current high-value validation groups:
 - `kernel_baseline_feasibility/`: fscrypt environment verdict.
 - `publication_protocol_fault_matrix/`, `generation_fault_matrix/`,
   `sqlite_recovery_oracle/`: selected recovery/replay/fault evidence.
-- `qos_sqlite_hero_bundle/` and `qos_sensitivity_analysis/`: SQLite QoS and
-  controller sensitivity data.
+- `qos_sqlite_hero_bundle/`, `sqlite_mode_matrix/`, and
+  `qos_sensitivity_analysis/`: SQLite QoS, WAL/DELETE durability-mode breadth,
+  and controller sensitivity data.
 
 ### `artifacts/results/` and `artifacts/probes/`
 

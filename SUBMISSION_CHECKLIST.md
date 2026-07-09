@@ -44,6 +44,12 @@ Previous-paper writing lock:
 - Write the paper like the accepted prior papers: problem pressure first, failed
   naive approaches second, one design insight third, then figure-indexed
   mechanisms and graph-indexed evaluation.
+- Keep the submission anonymized unless the venue phase explicitly requires
+  camera-ready metadata: no real author names, emails, affiliations, or
+  author-named editing macros in `Paper/main.tex`.
+- Use `Paper/Previous paper` as the standing style reference for section shape,
+  dense graph placement, and `\noindent\textbf{...}` topic blocks inside a
+  subsection instead of drifting into long unlabeled paragraphs.
 - Do not let reviewer-defense vocabulary drive the main text.  Words such as
   claim, boundary, evidence, contract, artifact, and audit should be rare in
   Introduction/Background/Design/Evaluation; use them mainly in Security,
@@ -57,6 +63,75 @@ Previous-paper writing lock:
 - The default stance is positive systems writing: "AEGIS-Q does X under Y" comes
   before "AEGIS-Q does not claim Z."  Put limitations after the mechanism/result
   they qualify, not before the reader understands the contribution.
+- Keep section roles separated.  Abstract states problem, one insight, and
+  headline numbers only; Introduction builds pressure and contributions;
+  Design names components and invariants from the architecture figure;
+  Evaluation explains graph-backed answers.  Do not repeat the same thesis
+  paragraph across all four sections.
+- Prefer deleting duplicated thesis sentences over adding new disclaimer text.
+  If a point already appears in Abstract or Introduction, later sections should
+  reference the mechanism/result rather than restating the whole motivation.
+
+Previous-paper logic grammar:
+
+The accepted previous papers repeat their core insight deliberately.  They do
+not avoid repetition; they change the role of the repeated point.  ScaleQsim
+keeps returning to distributed full-state simulation, and AURORA keeps returning
+to tiered-memory execution beyond GPU capacity.  The repetition works because
+each section adds a new payload: pressure, failed baseline, mechanism, or
+number.  AEGIS-Q must follow the same grammar.
+
+| Section | Allowed repetition role | AEGIS-Q payload | Forbidden shape |
+| --- | --- | --- | --- |
+| Abstract | Thesis as a result | Edge secure files need one mounted runtime that combines selective encryption, CPU data publication, elastic GPU/PQC maintenance, QoS, and scoped recovery; give headline numbers. | Background tour, limitation ledger, or the same design paragraph copied from Introduction. |
+| Introduction | Thesis as a problem/insight | Build the pressure ladder: Jetson edge data is local and sensitive; existing layers split encryption, placement, QoS, and recovery; the mounted FUSE runtime is the central-policy insight; then list contributions. | Starting with D/J/C, TPM, POSIX caveats, artifact names, or implementation flags. |
+| Background/Motivation | Thesis as empirical pressure | Show why GPU-everything, CPU-only, block encryption, and app-level hooks are insufficient using UMA contention, 4 KiB records, AES-GCM CPU/GPU sweep, ML-KEM batch behavior, and edge workload shape. | Re-explaining the architecture or defending every reviewer objection. |
+| Design | Thesis as component contracts | Start from the overall architecture figure; each subsection is a named box/algorithm with input, decision rule, invariant, fallback, and evaluation closure. | Repeating motivation paragraphs or introducing scripts, environment variables, and one-off fixes as design contributions. |
+| Evaluation | Thesis as measured answers | Setup locks hardware/workloads/baselines/exclusions first; each RQ is graph-first and closes one design component with numbers and cause explanation. | Table-heavy proof ledger, artifact inventory, or claims not traceable to figures/logs. |
+| Discussion/Limitations | Thesis as bounded scope | After the positive results, state what AEGIS-Q intentionally does not claim: full POSIX, physical power-loss certification, cross-SoC portability, fscrypt completion, or TPM lifecycle automation. | Letting limitations become the paper's first impression or rewriting the thesis as a filesystem-conformance paper. |
+
+Core-insight repetition budget:
+
+1. Abstract repeats the key point once as a compact result claim.
+2. Introduction repeats it as the reason existing approaches fail.
+3. Design repeats it as the component decomposition from the architecture
+   figure.
+4. Evaluation repeats it only as measured answers to RQ1--RQ5.
+5. Discussion repeats it as scope control, not apology.
+
+The repeated nouns may stay stable: selective mounted runtime, CPU data path,
+elastic GPU/PQC lane, storage-visible QoS, and scoped recovery.  The verbs must
+change by section: Abstract "provides/measures"; Introduction
+"motivates/requires"; Design "implements/enforces/falls back"; Evaluation
+"quantifies/attributes/compares"; Discussion "bounds/excludes".
+
+AEGIS-Q paper skeleton to preserve:
+
+1. Abstract: one edge-data pressure sentence; one split-layer limitation
+   sentence; one AEGIS-Q mechanism sentence; one headline-result sentence.
+2. Introduction: edge secure-file pressure; why mature encryption layers miss
+   placement/QoS/recovery visibility; why app/library hooks cannot centralize
+   cross-process policy; Figure 1/Table 1 evidence; AEGIS-Q insight; concise
+   contributions and scoped non-goals.
+3. Background/Motivation: secure storage layers, FUSE as a selective namespace,
+   UMA placement pressure, AES-GCM negative control through 1 MiB, ML-KEM
+   maintenance opportunity, and edge workload requirements.
+4. Design: overall architecture first; then exactly the major boxes:
+   foreground CPU data plane and publication, elastic admission controller and
+   GPU lane, storage-visible QoS controller, recovery oracle and external
+   anchor.
+5. Evaluation: setup/hardware/workloads/baselines/exclusions; strict baseline
+   and sync ablation; placement and GPU maintenance; Jetson workload breadth;
+   recovery; QoS/resource/sensitivity.
+
+Figure/table discipline from the previous papers:
+
+- Intro tables are for capability positioning only.
+- Evaluation tables are for setup, parameters, or compact boundary summaries.
+- Performance claims use figures with graph interpretation paragraphs.
+- Design figures define component names; section titles must reuse those names.
+- `\noindent\textbf{...}` blocks inside subsections should name one local
+  topic, not act as hidden subsubsection sprawl.
 
 Persistent figure/evaluation strategy:
 
@@ -71,6 +146,9 @@ Persistent figure/evaluation strategy:
   particular, preserve separated panels for evaluation summary, sync ablation,
   Jetson workload breadth, I/O/resource matrix, primitive placement, and
   recovery/QoS/admission detail.
+- Keep subfigure spacing tight: use width fractions that nearly fill the column,
+  avoid decorative blank space between panels, and prefer `%` line joins or
+  minimal `\hfill` only when it prevents overlap.
 - Use ordinary one-column `figure` environments for paper figures.  Do not use
   `figure*`/full-width floats for evaluation panels unless a venue-specific
   camera-ready rule explicitly requires it.
@@ -239,9 +317,9 @@ contradiction.
 | Block/coalescing sensitivity | 4 KiB records are the format; bounded coalescing changes amortization only. | Pretend tuning removes data/journal/checkpoint barrier cost. |
 | POSIX envelope is narrow | Treat POSIX as mounted-workload guardrails. | Chase shared mmap/full rename/link semantics as the main thesis. |
 | Important POSIX modes unsupported | State the compatibility envelope directly: AEGIS-Q is for explicit read/write/fsync edge data paths; apps requiring shared encrypted-file mmap/msync, arbitrary byte-range transactions, or full namespace crash semantics should use mature baseline filesystem encryption. | Present AEGIS-Q as a drop-in POSIX filesystem. |
-| No physical power-loss | Claim daemon cutpoints, data/journal/checkpoint matrices, remount oracles, and lower-block interruption only. | Call it power-loss/kernel-crash/drive-cache certification. |
+| No physical power-loss | Claim daemon cutpoints, data/journal/checkpoint matrices, remount oracles, and lower-block interruption only. A bounded power-fault harness with explicit write-cache policy is useful future evidence, not something to imply from current rows. | Call it power-loss/kernel-crash/drive-cache certification. |
 | Single Jetson | Jetson-class accelerated UMA is the representative edge target. | Add cross-platform work unless the claim changes. |
-| fscrypt missing | Keep environment proof; no measured fscrypt speedup is claimed. | Delete baselines or invent rows. |
+| fscrypt missing | Keep environment proof; no measured fscrypt speedup is claimed. Do not substitute a "predicted fscrypt" row for a measured baseline: a prediction cannot close the baseline matrix, and fscrypt does not implement AEGIS-Q's data/journal/checkpoint publication contract. | Delete baselines, invent rows, or present a microbenchmark prediction as a completed filesystem baseline. |
 | Baselines | Keep plaintext/lowerfs, gocryptfs, dm-crypt, AEGIS-Q; treat GPU-storage/PQC-only systems as boundary related work. | Remove uncomfortable baselines. |
 
 ## Latest Review Delta (2026-07-02)
@@ -267,13 +345,18 @@ co-run evidence.
 | ML-KEM workflow looks synthetic | Explain the operational cadence: device enrollment, tenant/camera-group rotation, model-cache credential rollover, and incident-response rewraps create batched envelope refresh work. | Pretend ML-KEM is used for every block or every foreground write. |
 | Telemetry may be noisy/adversarial | State that telemetry is not trusted security input: stale/noisy telemetry can lose elastic progress, force CPU fallback, or throttle too much; this is a DoS/background-progress risk, not a plaintext-exposure or publication-bypass risk. | Present telemetry as a secure scheduler, ML policy, or integrity oracle. |
 | Frozen p99 looks surprising | State fio methodology: fio 3.36, psync, 4 KiB randrw 70/30, direct=0, fdatasync=1, iodepth=1, numjobs=1, precreated 1 GiB file, one warmup, five measured warm-cache reps, p99=max(read/write clat percentile). | Hide the setup or mix unsupported cold-cache/device-cache rows into the warm-cache result. |
+| SQLite confidence | Keep the current confidence boundary explicit: SQLite QoS is a five-run hero median, kernel-control rows are bounded controls, and the separate DB-mode matrix has 40 fresh mounted runs across DELETE/WAL, FULL/NORMAL, and small/large DBs. More repetitions can strengthen confidence but are not a new claim unless actually rerun. | Present the SQLite hero as exhaustive DBMS evidence or imply unmeasured mmap/concurrent-WAL behavior. |
 | Concurrency/ABA semantics | Paper now states per-file publish-ticket serialization, disjoint-file independence, file/block/generation/length AAD, checkpoint reachability, and duplicate-generation rejection. | Claim broad POSIX byte-range transactions or arbitrary app-level concurrency. |
-| TPM/PCR lifecycle incomplete | Keep replay-after-advance as the result; persistent PCR-bound key release, update/rollover, backup/restore, and rollback resistance are future hardening. | Claim hardware-backed credential release. |
-| P1--P3 lower-fs assumptions | Treat P1--P3 as explicit preconditions for the selected daemon/lower-block recovery model; the paper shows previous/latest committed exposure under those assumptions. | Call this physical power-loss, kernel-crash, drive-cache, or arbitrary-xattr certification. |
+| TPM/PCR lifecycle incomplete | Keep replay-after-advance as the result: TPM NV is admin-provisioned, local checkpoint may commit before anchor advance, repeated anchor flushes are idempotent by staged/matching-clear state, and anchor I/O/auth/digest/sequence failures fail closed. Persistent PCR-bound key release, update/rollover, backup/restore, and rollback resistance are future hardening. | Claim hardware-backed credential release, automatic TPM provisioning, or a two-phase lowerfs+TPM commit. |
+| P1--P3 lower-fs assumptions | Treat P1--P3 as explicit preconditions for the selected daemon/lower-block recovery model; the paper shows previous/latest committed exposure under those assumptions and reports the ext4/f2fs/XFS kernel-boundary matrix. | Call this physical power-loss, kernel-crash, drive-cache, or arbitrary-xattr certification. |
+| Bounded power-fault suggestion | Discussion now names a bounded physical power-fault harness with explicit write-cache policy as future evidence. Do not run or describe it as completed unless the harness actually interrupts power/reboot/device-cache behavior and feeds a new figure. | Rebrand daemon `SIGKILL`, clean-remount, or lower-block fault injection as physical power-fault evidence. |
+| Kernel journaling/FSCQ comparison | Position AEGIS-Q on the safety-performance spectrum: stronger than byte-only encryption for mounted publication/remount exposure, weaker than kernel journaling or FSCQ-style verified crash consistency because it assumes P1--P3 and does not control every namespace/writeback/device-cache state. | Claim FSCQ-equivalent proof, full crash consistency, or kernel-filesystem replacement. |
+| Kernel I/O/QoS controls | Evaluation must keep the last-ablation comparison against measured Linux controls: `ionice -c 3`, `IOWeight=10`, `IOWriteBandwidthMax`, and `IODeviceLatencyTargetSec`; `io.cost` is an environment boundary on this user-scope kernel.  The argument is file-class/checkpoint-state visibility for this mounted runtime, not that kernel QoS is weak in general. | Stop at `ionice`/`IOWeight`, imply universal scheduler superiority, or hide unsupported `io.cost`. |
 | External anchor overread | Say exactly "replay-after-advance fail-closed"; file anchor is a negative control, TPM NV is admin-provisioned, and PCR binding is not a persistent lifecycle. | Claim comprehensive rollback resistance, automatic TPM provisioning, sealed key release, migration/backup policy, or persistent PCR freshness. |
 | Read-heavy/multi-writer/resource breadth | Use the targeted I/O matrix: 50/70/90/100 read-ratio fio, 1/2/4 writer clients, and 70/30 daemon RSS/CPU for gocryptfs and AEGIS-Q. | Pretend bounded writer stress alone is a scaling study or infer resource efficiency from thermal observations. |
 | Multi-writer/RSS root cause | State the cause: FUSE crossings, per-file publication serialization, append-only sidecar/journal traffic, checkpoint metadata, and retained overwritten records. | Blame GPU admission or imply mature multi-writer scaling. |
-| Sidecar/journal space overhead | Report sidecar bytes/RSS and state no online data-sidecar GC claim; unlink/truncate reclaim, checkpoint/epoch compaction reduces replay work, long-running compaction is future engineering. | Hide overwritten ciphertext tails or claim production compaction without implementation. |
+| Sidecar/journal space overhead | Report sidecar bytes/RSS plus the long-run overwrite row: 512 same-block 4 KiB overwrite+`fsync` operations grow data sidecars by 4096 B/overwrite and journal sidecars by 192 B/overwrite; unlink reclaims 100% of data+journal sidecar bytes. Still state no online data-sidecar GC/compaction cadence claim. | Hide overwritten ciphertext tails or claim production compaction beyond measured unlink/truncate reclaim. |
+| GPU admission false positives/negatives | Paper now includes a deterministic admission-interface long-run: 512 randomized samples, expected=actual CPU/GPU counts 469/43, zero FP/FN, zero target mismatches, zero reason-bit mismatches against the documented policy oracle. This is policy-consistency evidence, not adversarial telemetry integrity. | Claim secure scheduling, adversarial-telemetry robustness, or foreground AES-GCM GPU placement. |
 | Accelerator DMA/IOMMU risk | Security must say managed buffers are executor-local, no GPUDirect/RDMA or lowerfs-page registration is used, and compromised kernel/driver/IOMMU/SVA/PASID confused-deputy paths are out of scope. | Claim GPU isolation or storage-DMA safety. |
 | Hybrid GPU pipelines and other GPU maintenance | Treat larger async AES-GCM pipelines, integrity-tree recomputation, and large re-encryption windows as future candidates that must preserve the same publication oracle. | Move foreground writes to GPU without a measured crossover and data/journal/checkpoint-compatible recovery proof. |
 | POSIX/crash envelope narrow | Keep mounted workload guardrails and selected daemon/data/journal/checkpoint/lower-block model. | Chase mmap, full rename semantics, kernel crash, physical power loss, or drive-cache certification as the current paper. |
@@ -289,17 +372,20 @@ of turning into a general filesystem checklist.
 | 4 KiB `fdatasync` loss: format vs implementation? | Evaluation now makes this a baseline-plus-ablation result: AEGIS-Q full publication is close to gocryptfs under the frozen contract, and the sync ablation identifies durable publication barriers as the dominant remaining cost. | Improve profiles/implementation only if data/journal/checkpoint publication remains intact; do not hide the row or invent a percentage breakdown. |
 | Surprising frozen p99? | Evaluation now names the fio profile and percentile definition, and keeps cold-cache/device-cache rows out of the warm-cache plot. | Use an unlabeled p99 or compare different queueing semantics. |
 | Batched ML-KEM cadence? | Background/Evaluation now connect envelope refresh to edge lifecycle events: enrollment, group rotation, credential rollover, and incident-response rewraps. | Treat KEM as per-block encryption or as a mandatory foreground path. |
-| SQLite modes, page sizes, other DBs/logging? | Current Figure 8 reports a Jetson workload suite: fio 4 KiB fsync, GStreamer frame ingest, FFmpeg/SVT-AV1 encode, OpenCV frame archive, MCAP sensor bag, vector spill, SQLite DELETE/FULL QoS, SQLite WAL/FULL recovery samples, `dbm.dumb` replay, model-cache manifest, secure append log, and physical TensorRT/YOLO co-run. | Add more breadth only as real measured rows; do not turn this into a broad POSIX certification matrix. |
+| SQLite modes, page sizes, other DBs/logging? | Evaluation now separates SQLite QoS hero from a measured DB-mode matrix: 40 fresh mounted AEGIS-Q runs over DELETE/WAL, FULL/NORMAL, and small/large preloaded DBs, plus `dbm.dumb` replay, model-cache manifest, secure append log, and Jetson streaming/sensor/vector rows. | Add more breadth only as real measured rows; do not turn this into shared mmap/WAL, broad DBMS, or POSIX certification. |
+| Physical power-fault tests? | Recovery is currently daemon cutpoints, generation faults, lower-block injection, remount oracles, and TPM replay-after-advance. Discussion labels bounded physical power-fault testing as future strengthening, not a current requirement for the edge-runtime claim. | Claim forced-cache or physical power-fault evidence without a measured harness. |
+| fscrypt baseline completion? | Scope-out/baseline boundary, not a blocker for the edge-runtime thesis. The paper keeps fscrypt as environment-blocked on this host and does not use a prediction as a replacement for a measured row. Add it only on a supported host with the same frozen fio contract. | Treat a non-Jetson prediction as equivalent to a measured baseline or make fscrypt central to the claim. |
 | Noisy/adversarial telemetry and DoS? | Security states telemetry is not trusted: perturbation can over-throttle, defer GPU maintenance, or force CPU fallback, but cannot expose plaintext or bypass publication. | Keep mitigation conservative: fail closed to CPU/delay, not secure scheduling claims. |
 | Concurrency/ABA and lock bottlenecks? | Design states per-file publish-ticket serialization, disjoint-file independence, AAD/checkpoint reachability, and duplicate-generation rejection; evaluation reports bounded writer stress. | Do not claim arbitrary app-level concurrency or byte-range transactions. |
+| GCM nonce precision? | Design/Security now state the implementation-level layout: nonce is `LE32("AQG1") || LE64(generation)` under one per-file DEK; AAD is `LE64(fileID) || LE64(block) || LE64(generation) || LE32(length)`. Reserved-but-unpublished generations are recorded in the checkpoint high-water mark, skipped on remount, and checked by the no-duplicate-nonce fault verdict. | Do not say fileID/block/generation are squeezed into 96 bits or imply misuse resistance beyond generation-high-water enforcement. |
 | Read-heavy and resource metrics? | Paper now includes Figure `fig:io_resource_matrix`: AEGIS-Q read-heavy throughput improves at 90/100% reads, writer scaling remains below gocryptfs, and AEGIS-Q has higher peak RSS but lower daemon CPU in the 70/30 row. | Do not present this short targeted matrix as a long-duration production scaling study. |
-| Space amplification and GC? | Implementation states append-sidecar overhead, retained overwritten records, no online data-sidecar GC claim, and direct sidecar/RSS reporting. | Claim production GC/compaction beyond measured behavior. |
+| Space amplification and GC? | Implementation states append-sidecar overhead, retained overwritten records, no online data-sidecar GC claim, and direct sidecar/RSS reporting. The new long-run row measures same-block overwrite growth and unlink reclaim; steady-state online compaction and fragmentation cadence remain future work. | Claim production GC/compaction or steady-state space bounds beyond measured behavior. |
 | Accelerator DMA confused deputy? | Security now states no lowerfs-page GPU registration, no GPUDirect/RDMA, no SVA/PASID security reliance, and compromised kernel/driver/IOMMU paths out of scope. | Claim GPU isolation or DMA safety without a driver/IOMMU proof. |
-| TPM PCR/rollover policy? | Security frames TPM as admin-provisioned replay-after-advance only; Discussion lists TPM NV/PCR rollover and backup policy as separate future hardening. | No persistent PCR-bound key-release claim without a real lifecycle design. |
+| TPM PCR/rollover policy? | Security frames TPM as admin-provisioned replay-after-advance only: software/PCR changes require reprovisioning or resealing, backup/migration cannot copy only the backing directory, and lost mount credentials are unrecoverable. Discussion lists TPM NV/PCR rollover and backup policy as separate future hardening. | No persistent PCR-bound key-release claim without a real lifecycle design. |
 | Hybrid CPU/GPU AES-GCM for 256 KiB--1 MiB? | Negative-control graph keeps foreground AES-GCM on CPU through 1 MiB; larger pipelines are future only if publication oracle is unchanged. | Measure before claiming crossover; preserve data/journal/checkpoint publication. |
 | Other GPU maintenance beyond ML-KEM? | Paper limits evaluated GPU lane to ML-KEM envelope refresh; Discussion allows GPU maintenance beyond ML-KEM as future work. | Do not imply unmeasured integrity-tree or re-encryption speedups. |
 | Portability beyond Jetson/CUDA? | Evaluation says Jetson AGX Thor is representative for placement/QoS, not cross-SoC evidence; Discussion lists portability limits. | Cross-platform rows only if actual host data exists. |
-| `fsync`/dir-`fsync`, rename, xattr durability? | Design and Security define data-before-journal sidecar order, checkpoint/xattr visibility, scoped directory-`fsync`, and lower-fs assumptions; Evaluation keeps unsupported modes scoped. | Do not promote to physical power-loss/kernel-crash certification. |
+| `fsync`/dir-`fsync`, rename, xattr durability? | Design and Security define data-before-journal sidecar order, checkpoint/xattr visibility, scoped directory-`fsync`, and lower-fs assumptions; Security reports ext4 passing the clean-remount D/J sync, xattr, and rename+dir probes while f2fs/XFS are not configured on this Jetson kernel. | Do not promote to physical power-loss/kernel-crash certification or imply f2fs/XFS were measured. |
 | Code/harness release? | Evaluation says retained pipeline regenerates figures from JSON; Discussion names packaged artifact release as future hardening. | Prepare release bundle separately; do not let artifact work displace paper evidence. |
 
 ## Closed Gate Register
@@ -320,6 +406,7 @@ Keep these closed unless the paper deliberately expands its claim:
 | X11 | ML-KEM/cuPQC break-even explains bounded mounted workflow gain. |
 | X13 | Measured baselines stay visible; fscrypt remains unsupported until a real host row exists. |
 | X14 | Related work separates storage encryption, GPU-storage, PQC cost models, TEEs, and FUSE overhead by boundary. |
+| X15 | Kernel QoS ablation includes `ionice`, `IOWeight`, write-bandwidth, latency-target, and `io.cost` boundary rows without claiming universal scheduler superiority. |
 
 ## Baseline And Competitor Strategy
 
